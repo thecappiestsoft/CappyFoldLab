@@ -2,6 +2,8 @@
 
 Laboratorium geometrii z kartki papieru. Uczniowie składają prawdziwy kwadrat, a ekran pokazuje ten sam krok w 3D, rysuje wzór zgięć i mierzy kąty, długości, pola i warstwy. Dla klas 4–8 i liceum. Działa w przeglądarce, bez internetu, bez konta i bez instalacji, po polsku i angielsku.
 
+**Aplikacja:** https://app.cappysoft.pl/CappyFoldLab/
+
 ## Co potrafi
 
 - **Sześć lekcji:** Połowy i ćwiartki, Przekątna i 45°, Trójkąt równoboczny z kwadratu, Trzy równe części bez linijki (twierdzenie Hagi), Kapibara z kwadratu, Trysekcja kąta.

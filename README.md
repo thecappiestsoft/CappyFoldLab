@@ -1,5 +1,7 @@
 # CappyFoldLab
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyFoldLab na CappySoft.pl](https://cappysoft.pl/2026/12/26/cappyfoldlab/)
+
 Laboratorium geometrii z kartki papieru. Uczniowie składają prawdziwy kwadrat, a ekran pokazuje ten sam krok w 3D, rysuje wzór zgięć i mierzy kąty, długości, pola i warstwy. Dla klas 4–8 i liceum. Działa w przeglądarce, bez internetu, bez konta i bez instalacji, po polsku i angielsku.
 
 **Aplikacja:** https://app.cappysoft.pl/CappyFoldLab/

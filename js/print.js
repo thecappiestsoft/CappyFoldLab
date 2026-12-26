@@ -1,0 +1,36 @@
+/* CappyFoldLab – arkusze A4: kwadrat 180 mm, karta zadań, szablon 15 cm. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, FO = F.fold, D = F.draw, t = F.t, tr = F.tr, esc = D.esc, n = D.n2, INK = '#1b1410';
+  const page = (inner, cls = '') => `<section class="page ${cls}">${inner}</section>`, svg = s => `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Helvetica, sans-serif">${s}</svg>`;
+  const txt = (x, y, s, f = 4, o = '') => `<text x="${n(x)}" y="${n(y)}" font-size="${f}" fill="${INK}" ${o}>${esc(s)}</text>`;
+  const scissors = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${INK}" stroke-width=".45"><circle cx="0" cy="1.7" r="1.25"/><circle cx="0" cy="-1.7" r="1.25"/><path d="M1.1 1.1L6.5 -1.9M1.1 -1.1L6.5 1.9"/></g>`;
+  const ruler = (x, y) => `<path d="M${x} ${y}H${x + 100}M${x} ${y - 2}v4M${x + 50} ${y - 1.2}v2.4M${x + 100} ${y - 2}v4" stroke="${INK}" stroke-width=".3" fill="none"/>` + txt(x + 103, y + 1.3, t('check100'), 3.4) + txt(15, y + 7, t('scaleNote'), 3);
+  const lines = (s, max) => { const o = []; let l = ''; for (const w of s.split(' ')) { if ((l + ' ' + w).length > max && l) { o.push(l); l = w; } else l = l ? l + ' ' + w : w; } o.push(l); return o; };
+  const legend = (x, y, ks) => { const N = { V: t('valley') + ' (' + t('valleyT') + ')', M: t('mountain') + ' (' + t('mountainT') + ')', F: t('helper') }; let s = ''; for (const k of ks) { s += D.line([x, y - 1], [x + 14, y - 1], k, k === 'F' ? .25 : .4) + txt(x + 16, y, N[k], 3.1); y += 5; } return s; };
+
+  /* Kwadrat do składania. o: {variant: 'blank' | 'all' | 'to', to, nums} */
+  function square(lesson, o, custom) {
+    const S = lesson && FO.run(lesson), N = lesson ? o.variant === 'all' ? lesson.steps.length : o.variant === 'to' ? o.to : 0 : 0, st = S && S[N]; let list = custom ? custom.map(c => ({ a: c.a, b: c.b, k: c.k })) : N ? D.stateCreases(st.faces, N) : [];
+    const pts = custom ? {} : Object.assign({}, N ? st.points : lesson.points), fig = D.pattern(list, pts, { x: 15, y: 20, size: 180, w: .4, border: .5, numbers: o.nums && !custom, labelsIn: true, dot: 1, font: 5 }), ks = [...new Set(list.map(c => c.k))].sort((a, b) => 'VMF'.indexOf(a) - 'VMF'.indexOf(b)), title = custom ? t('fromEditor') : tr(lesson.title);
+    let s = txt(105, 13, t('cut'), 3.4, 'text-anchor="middle"') + scissors(8, 24) + fig + `<rect x="15" y="205" width="180" height="60" fill="none" stroke="${INK}" stroke-width=".25" stroke-dasharray="1 1"/>` + txt(20, 216, title, 6.2, 'font-weight="700"') + txt(20, 223.5, custom ? '' : N ? t('step') + ': ' + (o.variant === 'all' ? '1–' + N : N) : t('step') + ': ______', 4) + txt(20, 239, t('name') + ': ______________________________', 4.2) + txt(20, 250, t('klass') + ': ____________   ' + t('date') + ': ____________', 4.2) + legend(120, 222, ks) + txt(20, 260.5, 'CappyFoldLab · © 2026 CappySoft.pl', 3) + ruler(15, 277);
+    return page(svg(s));
+  }
+  /* Szablon: kreski na brzegach tam, gdzie zagięcia dochodzą do boku. Wymiary przeliczone na 150 mm. */
+  function template(lesson) {
+    const S = FO.run(lesson).at(-1), L = D.stateCreases(S.faces), x0 = 30, y0 = 38, s = 150; let o = `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="${INK}" stroke-width=".5"/>`; const seen = [];
+    for (const c of L) for (const p of [c.a, c.b]) { if (seen.some(q => G.same(p, q, 1e-5))) continue; const e = p[0] < 1e-6 ? [-1, 0] : p[0] > 1 - 1e-6 ? [1, 0] : p[1] < 1e-6 ? [0, 1] : p[1] > 1 - 1e-6 ? [0, -1] : null; if (!e || (Math.min(p[0], 1 - p[0]) < 1e-6 && Math.min(p[1], 1 - p[1]) < 1e-6)) continue; const side = seen.filter(q => q.e + '' === e + ''), pos = e[0] ? p[1] : p[0], far = side.some(q => Math.abs((e[0] ? q[1] : q[0]) - pos) < .035 && !q.far) ? 9 : 0, m = [p[0], p[1]]; m.e = e; m.far = far; seen.push(m); const X = [x0 + p[0] * s, y0 + (1 - p[1]) * s], l = 6 + far, v = F.measure.dec(pos * 150, 1, F.lang).replace(/[,.]0$/, ''); o += `<path d="M${n(X[0])} ${n(X[1])}l${e[0] * l} ${e[1] * l}" stroke="${INK}" stroke-width=".35"/>` + txt(X[0] + e[0] * (l + 1.2), X[1] + e[1] * (l + (e[1] < 0 ? 1.2 : 4)) + (e[0] ? 1.2 : 0), v, 3.4, `text-anchor="${e[0] < 0 ? 'end' : e[0] ? 'start' : 'middle'}"`); }
+    for (const [k, p] of Object.entries({ A: [0, 0], B: [1, 0], C: [1, 1], D: [0, 1] })) o += txt(x0 + p[0] * s + (p[0] ? 3 : -3), y0 + (1 - p[1]) * s + (p[1] ? -2 : 5), k, 5.5, `font-weight="700" text-anchor="${p[0] ? 'start' : 'end'}"`);
+    o += txt(105, 14, t('shTpl'), 6, 'text-anchor="middle" font-weight="700"') + txt(105, 21, tr(lesson.title), 4.4, 'text-anchor="middle"'); lines(t('tplP'), 84).forEach((l, i) => { o += txt(30, 212 + i * 5.6, l, 4); }); return page(svg(o + ruler(15, 277)));
+  }
+  /* Rysunek kroku: stan przed zgięciem, linia i strzałka; przy rozkładaniu stan po */
+  function diagram(lesson, S, k) { const st = lesson.steps[k - 1], s = S[k], T = s.tr, faces = T.open ? s.faces : T.before, A = D.arrow(st, s), prev = S[k - 1].points, w = faces.flatMap(FO.world), names = T.open ? D.stepPoints(st) : [...new Set(D.stepPoints(Object.assign({}, st, { question: null, segments: null, newPoints: [] })))], seen = new Map(); for (const x of names) { const p = (T.open ? s.points : prev)[x]; if (!p) continue; const q = FO.place(faces, p).p, key = q.map(v => v.toFixed(3)).join(); if (seen.has(key)) seen.get(key)[0] += ',' + x; else seen.set(key, [x, q]); } const c = w.reduce((a, p) => G.add(a, G.mul(p, 1 / w.length)), [0, 0]); return D.wrap(D.fold3d(faces, { current: k, arrow: A, shade: false, w: .55, points: [...seen.values()], center: c }), 4); }
+  function card(lesson, easy) {
+    const S = FO.run(lesson), N = lesson.steps.length, head = `<header><div><b>${esc(tr(lesson.title))}</b><span>CappyFoldLab · ${t('shCard')}</span></div><p>${t('name')}: <i></i> ${t('klass')}: <i class="s"></i> ${t('date')}: <i class="s"></i></p></header>`, foot = '<footer>© 2026 CappySoft.pl · CappyFoldLab</footer>';
+    const figs = lesson.steps.map((s, i) => `<figure><div>${diagram(lesson, S, i + 1)}</div><figcaption><b>${i + 1}</b> <span>${esc(easy ? short(tr(s.text)) : tr(s.text))}</span></figcaption></figure>`), last = lesson.steps[N - 1], end = `<figure class="end"><div>${D.wrap(D.fold3d(S[N].faces, { w: .55, decor: last.decor ? D.DECOR[last.decor] : null }), 4)}</div><figcaption><b>✓</b> <span>${t('finished')}</span></figcaption></figure>`;
+    const qs = lesson.steps.map((s, i) => [s, i + 1]).filter(([s]) => s.question), Q = qs.map(([s, k]) => `<div class="q"><p><b>${t('step')} ${k}.</b> ${esc(tr(s.question))}</p><div class="f"><span>${t('hyp')}</span><span>${t('prot')}</span><span>${t('app')}</span></div>${easy ? '' : `<div class="w"><span>${t('why')}:</span></div>`}</div>`).join('');
+    if (!easy) return page(head + `<div class="figs c${N + 1 > 6 ? 5 : 4}">${figs.join('')}${end}</div><div class="qs">${Q}</div>` + foot, 'card'); return page(head + `<div class="figs c3">${figs.join('')}${end}</div>` + foot, 'card easy') + page(head + `<div class="qs">${Q}</div>` + foot, 'card easy');
+  }
+  const short = s => (s.match(/^.*?[.:](?= |$)/) || [s])[0].replace(/:$/, '.');
+  F.print = { square, template, card };
+})(window.CFL);

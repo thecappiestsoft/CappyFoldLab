@@ -1,0 +1,3 @@
+/* Ikona z prawdziwego modelu „Kapibara z kwadratu”: zapisuje icon.svg */
+const path = require('path'), fs = require('fs'), R = path.join(__dirname, '..'); for (const f of ['geom', 'axioms', 'fold', 'measure', 'lessons', 'pattern', 'draw']) require(path.join(R, 'js', f + '.js'));
+const D = globalThis.CFL.draw, k = D.kapi('x="8" y="26" width="84" height="54"'); fs.writeFileSync(path.join(R, 'icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4h70l22 22v70H4z" fill="#12574e"/><path d="M74 4l22 22H74z" fill="#ffce3a"/><path d="M28 4v92M52 4v92M76 26v70M4 28h70M4 52h92M4 76h92" stroke="#9fdccb" stroke-opacity=".25" fill="none"/>${k}</svg>\n`);

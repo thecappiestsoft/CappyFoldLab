@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<!--
+CappyFoldLab. Bez zewnętrznych bibliotek.
+
+MIT License
+
+Copyright (c) 2026 CappySoft.pl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CappyFoldLab</title>
+<meta name="description" content="CappyFoldLab: laboratorium geometrii origami. Składanie kwadratu krok po kroku w 3D z pomiarem kątów, długości, pól i warstw. Za darmo, bez konta, działa bez internetu.">
+<meta name="theme-color" content="#0b3934">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNCA0aDcwbDIyIDIydjcwSDR6IiBmaWxsPSIjMTI1NzRlIi8+PHBhdGggZD0iTTc0IDRsMjIgMjJINzR6IiBmaWxsPSIjZmZjZTNhIi8+PHBhdGggZD0iTTI4IDR2OTJNNTIgNHY5Mk03NiAyNnY3ME00IDI4aDcwTTQgNTJoOTJNNCA3Nmg5MiIgc3Ryb2tlPSIjOWZkY2NiIiBzdHJva2Utb3BhY2l0eT0iLjI1IiBmaWxsPSJub25lIi8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0zIC0xMjMgMTM2LjcxIDg4LjUiIHg9IjgiIHk9IjI2IiB3aWR0aD0iODQiIGhlaWdodD0iNTQiPjxwb2x5Z29uIHBvaW50cz0iMTgsLTYxLjUgMCwtNTYuMjUgMjUsLTM3LjUiIGZpbGw9IiNmN2VlZGIiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjAsLTU2LjI1IDE4LC02MS41IDI1LC0zNy41IiBmaWxsPSIjYjA3ZDUwIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIyNSwtMzcuNSAxOCwtNjEuNSAwLC01Ni4yNSIgZmlsbD0iI2Y5ZjJlMyIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMCwtNTYuMjUgMTgsLTYxLjUgMjUsLTM3LjUiIGZpbGw9IiNiNTg0NWEiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEzMC42NSwtMTA5LjY4IDEyNS40NywtMTA2LjE5IDEzMC43MSwtOTguNDEiIGZpbGw9IiNmN2VlZGIiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEyNS40NywtMTA2LjE5IDEzMC42NSwtMTA5LjY4IDEzMC43MSwtOTguNDEiIGZpbGw9IiNiMDdkNTAiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEzLjA0LC03OS43OCAyNC45OCwtNzYuMDYgMjguNzUsLTEwNSAxMS44MSwtODcuMzIiIGZpbGw9IiNmOWYyZTMiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjI0Ljk4LC03Ni4wNiAxMy4wNCwtNzkuNzggMTEuODEsLTg3LjMyIDI4Ljc1LC0xMDUiIGZpbGw9IiNiNTg0NWEiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEzLjA0LC03OS43OCAyNi43NSwtODkuNjggMjguNzUsLTEwNSAxMS44MSwtODcuMzIiIGZpbGw9IiNmN2VlZGIiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjI4Ljc1LC0xMDUgMjYuNzUsLTg5LjY4IDEzLjA0LC03OS43OCAxMS44MSwtODcuMzIiIGZpbGw9IiNiMDdkNTAiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjIwLjkxLC05Ni44MiAyNi43NSwtODkuNjggMjguNzUsLTEwNSIgZmlsbD0iI2Y5ZjJlMyIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjYuNzUsLTg5LjY4IDIwLjkxLC05Ni44MiAyOC43NSwtMTA1IiBmaWxsPSIjYjU4NDVhIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIwLC03NSAyNC45OCwtNzYuMDYgMjMuOTYsLTEwMCIgZmlsbD0iI2Y3ZWVkYiIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjQuOTgsLTc2LjA2IDI4Ljc1LC0xMDUgMjMuOTYsLTEwMCIgZmlsbD0iI2YzZThkMSIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjMuOTYsLTEwMCAyNC45OCwtNzYuMDYgMCwtNzUiIGZpbGw9IiNhMjcwNDUiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjI0Ljk4LC03Ni4wNiAyMy45NiwtMTAwIDI4Ljc1LC0xMDUiIGZpbGw9IiNiNTg0NWEiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEwMCwtNzUgMCwtNzUgMCwtNTYuMjUgMjUsLTM3LjUgMTAwLC0zNy41IiBmaWxsPSIjZjdlZWRiIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIwLC03NSAxMDAsLTc1IDEwMCwtMzcuNSAyNSwtMzcuNSAwLC01Ni4yNSIgZmlsbD0iI2IwN2Q1MCIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTAwLC0zNy41IDEwMCwtMTAwIDIzLjk2LC0xMDAgMCwtNzUgMCwtNTYuMjUgMjUsLTM3LjUiIGZpbGw9IiNmOWYyZTMiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjIzLjk2LC0xMDAgMTAwLC0xMDAgMTAwLC0xMTcuMzkgMjguNzUsLTEwNSIgZmlsbD0iI2VmZTNjOSIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMCwtNTYuMjUgMCwtNzUgMjMuOTYsLTEwMCAxMDAsLTEwMCAxMDAsLTM3LjUgMjUsLTM3LjUiIGZpbGw9IiNhOTc2NGEiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjI4Ljc1LC0xMDUgMTAwLC0xMTcuMzkgMTAwLC0xMDAgMjMuOTYsLTEwMCIgZmlsbD0iI2IwN2Q1MCIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjAuOTEsLTk2LjgyIDcwLC02MCAxMTUsLTEyMCAyOC43NSwtMTA1IiBmaWxsPSIjZjlmMmUzIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxMTUsLTEyMCA3MCwtNjAgMjAuOTEsLTk2LjgyIDI4Ljc1LC0xMDUiIGZpbGw9IiNiNTg0NWEiIHN0cm9rZT0iIzRiMzQyMyIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjEzMC42NSwtMTA5LjY4IDExNSwtMTIwIDI4Ljc1LC0xMDUgMTEuODEsLTg3LjMyIDExNS4yMywtNzQuOTMgMTMwLjcxLC05OC40MSIgZmlsbD0iI2Y3ZWVkYiIgc3Ryb2tlPSIjNGIzNDIzIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMjguNzUsLTEwNSAxMTUsLTEyMCAxMzAuNjUsLTEwOS42OCAxMzAuNzEsLTk4LjQxIDExNS4yMywtNzQuOTMgMTEuODEsLTg3LjMyIiBmaWxsPSIjYjA3ZDUwIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxMS44MSwtODcuMzIgMTE1LjIzLC03NC45MyAxMDAsLTExNy4zOSAyOC43NSwtMTA1IiBmaWxsPSIjZjlmMmUzIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIyOC43NSwtMTA1IDEwMCwtMTE3LjM5IDExNS4yMywtNzQuOTMgMTEuODEsLTg3LjMyIiBmaWxsPSIjYjU4NDVhIiBzdHJva2U9IiM0YjM0MjMiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIxMDMuNTQsLTExMS45MSAxMDMuMTksLTExMy4xMSAxMDIuNTgsLTExNC4xOCAxMDEuNzUsLTExNS4wNSAxMDAuNzcsLTExNS42NSA5OS42OSwtMTE1Ljk1IDk4LjU5LC0xMTUuOTMgOTcuNTQsLTExNS41OSA5Ni42MywtMTE0Ljk0IDk1LjksLTExNC4wNCA5NS40MSwtMTEyLjk1IDk1LjE5LC0xMTEuNzQgOTUuMjYsLTExMC40OSA5NS42MSwtMTA5LjI5IDk2LjIyLC0xMDguMjIgOTcuMDUsLTEwNy4zNSA5OC4wMywtMTA2Ljc1IDk5LjExLC0xMDYuNDUgMTAwLjIxLC0xMDYuNDcgMTAxLjI2LC0xMDYuODEgMTAyLjE3LC0xMDcuNDYgMTAyLjksLTEwOC4zNiAxMDMuMzksLTEwOS40NSAxMDMuNjEsLTExMC42NiAxMDMuNTQsLTExMS45MSIgZmlsbD0iIzZkNDUyNiIgc3Ryb2tlPSIjM2YyNjE0IiBzdHJva2Utd2lkdGg9IjEiLz48cG9seWdvbiBwb2ludHM9IjEwMS43NywtMTEwLjk0IDEwMS41OSwtMTExLjU5IDEwMS4yOSwtMTEyLjE3IDEwMC44OCwtMTEyLjY1IDEwMC40LC0xMTIuOTkgOTkuODksLTExMy4xNiA5OS4zNiwtMTEzLjE2IDk4Ljg2LC0xMTIuOTkgOTguNDMsLTExMi42NSA5OC4xLC0xMTIuMTcgOTcuODcsLTExMS41OSA5Ny43OCwtMTEwLjk0IDk3LjgzLC0xMTAuMjYgOTguMDEsLTEwOS42MSA5OC4zMSwtMTA5LjAzIDk4LjcyLC0xMDguNTUgOTkuMiwtMTA4LjIxIDk5LjcxLC0xMDguMDQgMTAwLjI0LC0xMDguMDQgMTAwLjc0LC0xMDguMjEgMTAxLjE3LC0xMDguNTUgMTAxLjUsLTEwOS4wMyAxMDEuNzMsLTEwOS42MSAxMDEuODIsLTExMC4yNiAxMDEuNzcsLTExMC45NCIgZmlsbD0iIzRhMmMxOCIvPjxwb2x5Z29uIHBvaW50cz0iMTE3LjksLTEwOC42IDExNy44MiwtMTA5LjMgMTE3LjU5LC0xMDkuOTUgMTE3LjIzLC0xMTAuNTEgMTE2Ljc1LC0xMTAuOTQgMTE2LjIsLTExMS4yMSAxMTUuNiwtMTExLjMgMTE1LC0xMTEuMjEgMTE0LjQ1LC0xMTAuOTQgMTEzLjk3LC0xMTAuNTEgMTEzLjYxLC0xMDkuOTUgMTEzLjM4LC0xMDkuMyAxMTMuMywtMTA4LjYgMTEzLjM4LC0xMDcuOSAxMTMuNjEsLTEwNy4yNSAxMTMuOTcsLTEwNi42OSAxMTQuNDUsLTEwNi4yNiAxMTUsLTEwNS45OSAxMTUuNiwtMTA1LjkgMTE2LjIsLTEwNS45OSAxMTYuNzUsLTEwNi4yNiAxMTcuMjMsLTEwNi42OSAxMTcuNTksLTEwNy4yNSAxMTcuODIsLTEwNy45IDExNy45LC0xMDguNiIgZmlsbD0iIzIyMTYwZSIvPjxwb2x5Z29uIHBvaW50cz0iMTE3LjA2LC0xMDkuNSAxMTcuMDMsLTEwOS43MyAxMTYuOTYsLTEwOS45NSAxMTYuODQsLTExMC4xNCAxMTYuNjgsLTExMC4yOCAxMTYuNSwtMTEwLjM3IDExNi4zLC0xMTAuNCAxMTYuMSwtMTEwLjM3IDExNS45MiwtMTEwLjI4IDExNS43NiwtMTEwLjE0IDExNS42NCwtMTA5Ljk1IDExNS41NywtMTA5LjczIDExNS41NCwtMTA5LjUgMTE1LjU3LC0xMDkuMjcgMTE1LjY0LC0xMDkuMDUgMTE1Ljc2LC0xMDguODYgMTE1LjkyLC0xMDguNzIgMTE2LjEsLTEwOC42MyAxMTYuMywtMTA4LjYgMTE2LjUsLTEwOC42MyAxMTYuNjgsLTEwOC43MiAxMTYuODQsLTEwOC44NiAxMTYuOTYsLTEwOS4wNSAxMTcuMDMsLTEwOS4yNyAxMTcuMDYsLTEwOS41IiBmaWxsPSIjZmZmIi8+PHBvbHlnb24gcG9pbnRzPSIxMjkuMjksLTEwNS41MSAxMjkuMjEsLTEwNiAxMjkuMDUsLTEwNi40NCAxMjguODQsLTEwNi44MSAxMjguNTgsLTEwNy4wOSAxMjguMywtMTA3LjI1IDEyOC4wMSwtMTA3LjI5IDEyNy43MywtMTA3LjIgMTI3LjQ5LC0xMDYuOTggMTI3LjI5LC0xMDYuNjYgMTI3LjE2LC0xMDYuMjUgMTI3LjA5LC0xMDUuNzggMTI3LjExLC0xMDUuMjkgMTI3LjE5LC0xMDQuOCAxMjcuMzUsLTEwNC4zNiAxMjcuNTYsLTEwMy45OSAxMjcuODIsLTEwMy43MSAxMjguMSwtMTAzLjU1IDEyOC4zOSwtMTAzLjUxIDEyOC42NywtMTAzLjYgMTI4LjkxLC0xMDMuODIgMTI5LjExLC0xMDQuMTQgMTI5LjI0LC0xMDQuNTUgMTI5LjMxLC0xMDUuMDIgMTI5LjI5LC0xMDUuNTEiIGZpbGw9IiMzZjI2MTQiLz48cG9seWxpbmUgcG9pbnRzPSIxMjMuMTEsLTk0LjU2IDEyMy4xOSwtOTQuMzQgMTIzLjMxLC05NC4xMyAxMjMuNDcsLTkzLjk1IDEyMy42OCwtOTMuNzggMTIzLjkyLC05My42MyAxMjQuMTksLTkzLjUxIDEyNC41LC05My40MSAxMjQuODMsLTkzLjM0IDEyNS4xOCwtOTMuMyAxMjUuNTUsLTkzLjI5IDEyNS45MywtOTMuMyAxMjYuMzIsLTkzLjM1IDEyNi43LC05My40MiAxMjcuMDksLTkzLjUxIDEyNy40NiwtOTMuNjQgMTI3LjgyLC05My43OCAxMjguMTYsLTkzLjk1IDEyOC40OCwtOTQuMTQgMTI4Ljc2LC05NC4zNSAxMjkuMDIsLTk0LjU3IDEyOS4yNCwtOTQuOCAxMjkuNDIsLTk1LjA0IDEyOS41NywtOTUuMjggMTI5LjY2LC05NS41MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2YyNjE0IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+PC9zdmc+Cg==" type="image/svg+xml">
+<style>
+/* CappyFoldLab: stół z matą do cięcia, papier i zagięte rogi. © 2026 CappySoft.pl, MIT */
+:root{--mat:#0b3934;--mat2:#12574e;--line:#2c7468;--ink:#17302c;--soft:#4d635e;--paper:#fbfcf8;--rim:#cfdbd5;--fold:#d9402a;--foldD:#b52f1c;--sun:#ffce3a;--blue:#1455c7;--dog:14px;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.45}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:flex;flex-direction:column;min-height:100%;background:var(--mat) repeating-linear-gradient(0deg,transparent 0 47px,#ffffff0d 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff0d 47px 48px);background-color:var(--mat)}
+h1,h2,p,dl,dd,ul,ol,figure{margin:0;padding:0}[hidden]{display:none!important}a{color:inherit}
+#skip{position:absolute;left:-999px;z-index:9;background:#fff;padding:.6em 1em}#skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #0b2320}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none}
+/* przycisk z zagiętym rogiem */
+button,.b{--bg:#fff;--fg:var(--ink);--ear:#dfe8e3;font:inherit;font-weight:600;color:var(--fg);background:linear-gradient(225deg,var(--mat2) 0 calc(var(--dog)*.7071),var(--ear) calc(var(--dog)*.7071) calc(var(--dog)*1.4142),var(--bg) calc(var(--dog)*1.4142));border:0;padding:.5em 1.25em .5em .9em;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.45em;cursor:pointer;text-decoration:none;clip-path:polygon(0 0,calc(100% - var(--dog)) 0,100% var(--dog),100% 100%,0 100%);transition:--dog .16s,transform .12s}
+@property --dog{syntax:"<length>";inherits:true;initial-value:14px}
+button:hover:not(:disabled),.b:hover{--dog:20px}button:active:not(:disabled),.b:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}
+.go{--bg:var(--fold);--fg:#fff;--ear:#ffb3a2}.go:hover{--bg:var(--foldD)}button[aria-pressed=true]{--bg:var(--sun);--ear:#fff1bd}
+button.ghost{background:none;color:#e9f5f1;clip-path:none;padding:.4em .7em}button.ghost:hover{text-decoration:underline}.sq{padding:.4em .7em;min-width:44px}
+button:focus-visible,.b:focus-visible{clip-path:none}
+select,input[type=text]{font:inherit;min-height:44px;padding:.3em .5em;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:0;max-width:100%}
+input[type=range]{appearance:none;-webkit-appearance:none;height:32px;background:none;margin:0;cursor:pointer;width:100%}input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--sun) var(--p,0%),#ffffff55 var(--p,0%))}input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--sun) var(--p,0%),#ffffff55 var(--p,0%))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;background:linear-gradient(135deg,#ad7a4d 50%,#f8efdc 50%);border:2px solid #fff}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:0;background:linear-gradient(135deg,#ad7a4d 50%,#f8efdc 50%);border:2px solid #fff}input[type=range]:disabled{opacity:.4}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--fold);flex:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px;color:#fff;flex:none}.logo{display:flex;align-items:center;gap:.5em;text-decoration:none;font-size:1.35rem;letter-spacing:-.01em}.logo svg{width:38px;height:38px;transition:transform .5s}.logo:hover svg{transform:rotateX(180deg)}.logo b{font-weight:800}
+#nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}#nav a{padding:.5em .8em;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}#nav a:hover{border-color:#ffffff66}#nav a[aria-current]{border-color:var(--sun)}
+main{flex:1;min-height:0;outline:0;display:flex;flex-direction:column}.foot{display:flex;justify-content:center;gap:1.5em;color:#d4e9e2;font-size:.85rem;padding:6px 16px;flex:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#fff;border-left:8px solid var(--line);padding:.7em 1.1em;box-shadow:0 8px 30px #0006;max-width:min(620px,92vw);opacity:0;transition:.25s;pointer-events:none;z-index:20}#toast.on{transform:translate(-50%,0);opacity:1}#toast.bad{border-color:var(--fold)}
+dialog{border:0;padding:1.4em 1.8em;color:var(--ink);max-width:min(560px,92vw)}dialog::backdrop{background:#04201ccc}dialog dl{display:grid;grid-template-columns:auto 1fr;gap:.45em 1.1em;margin:1em 0 1.3em}kbd{font:600 .85em ui-monospace,Consolas,monospace;border:1.5px solid currentColor;padding:.05em .4em;white-space:nowrap}
+
+/* biblioteka */
+.lib{max-width:1240px;margin:0 auto;padding:10px 22px 30px;width:100%}.hero{display:grid;grid-template-columns:1fr minmax(180px,300px);align-items:center;gap:30px;color:#fff;padding:14px 0 18px}.hero h1{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;text-wrap:balance}.hero p{font-size:1.15rem;max-width:56ch;margin-top:.7em;color:#d9ece6}.hero .kapi svg{width:100%;filter:drop-shadow(10px 14px 0 #0004);animation:sit 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes sit{from{transform:translateY(-26px) rotate(-4deg);opacity:0}}
+.filter{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#fff;margin-bottom:16px}.filter span{font-weight:600;margin-right:.3em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}.cardL{background:var(--paper);display:flex;flex-direction:column;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);position:relative}.cardL::after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:linear-gradient(45deg,#ad7a4d 50%,transparent 50%)}
+.thumb{display:block;background:#cfe3da;overflow:hidden}.thumb svg{display:block;width:100%;height:176px}.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.body h2{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}.body h2 a{text-decoration:none}.body h2 a:hover{text-decoration:underline}.meta{display:flex;flex-wrap:wrap;gap:.25em 1.1em;color:var(--soft);font-size:.95rem}.meta b{color:var(--foldD)}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.act .b{--ear:#cfe0d8;background:linear-gradient(225deg,var(--paper) 0 calc(var(--dog)*.7071),var(--ear) calc(var(--dog)*.7071) calc(var(--dog)*1.4142),var(--bg) calc(var(--dog)*1.4142));--bg:#e4eee9}.act .go{--bg:var(--fold);--ear:#ffb3a2}
+
+/* lekcja: zawsze mieści się w oknie */
+.r-lekcja{height:100%;overflow:hidden}.r-lekcja .foot{padding:2px 16px;font-size:.78rem}.les{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1.86fr) minmax(330px,1fr);gap:0 14px;padding:0 14px}
+.stage{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:var(--mat2);user-select:none;-webkit-user-select:none}.stage.drag{cursor:grabbing}.stage canvas,.ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tools{position:absolute;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;cursor:default;pointer-events:none}.tools>*{pointer-events:auto}.tools.top{top:10px}.tools.mt{top:62px;align-items:center}.grp{display:flex;gap:3px;align-items:stretch}.tools button{min-height:42px;font-size:.92rem;padding-left:.7em;padding-right:1em;--dog:10px}.tools button:hover{--dog:14px}.mbtn{margin-left:auto}.spread{display:flex;align-items:center;gap:.5em;background:#0b3934d9;color:#fff;padding:0 .8em;font-size:.88rem;font-weight:600}.spread input{width:74px}#mh{background:#0b3934d9;color:#fff;padding:.5em .8em;font-size:.95rem}
+.tg{cursor:pointer;outline:0}.tg .hit{stroke:transparent;fill:transparent;stroke-width:22}.tg line.see{stroke:#ffce3a;stroke-width:4;opacity:0}.tg circle.see{fill:#ffce3a;stroke:#1b1410;stroke-width:1.5}.tg.f polygon{fill:#ffce3a;fill-opacity:0}.tg:hover line.see,.tg:focus-visible line.see{opacity:.75}.tg.on line.see{opacity:1;stroke-width:7}.tg:hover circle.see,.tg.on circle.see,.tg:focus-visible circle.see{r:10}.tg.f:hover polygon,.tg.f:focus-visible polygon{fill-opacity:.35}.tg:focus-visible{outline:0;box-shadow:none}.pt,.mark,.arrow,.seg,.tick{pointer-events:none}
+.guide{position:absolute;left:8px;right:10px;bottom:6px;display:flex;align-items:flex-end;pointer-events:none}.guide>*{pointer-events:auto}.kp{order:-1;background:none;clip-path:none;padding:0;width:clamp(84px,9vw,138px);flex:none;transition:transform .2s;filter:drop-shadow(4px 5px 0 #0004)}.kp:hover{transform:translateY(-3px)}.kp svg{width:100%;display:block}.guide.talk .kp{animation:nod .5s cubic-bezier(.3,1.6,.5,1)}.guide.hop .kp{animation:hop .55s}.guide.has:not(.talk) .kp::after{content:"?";position:absolute;right:-6px;top:-22px;background:var(--sun);font-weight:800;padding:0 .5em;font-size:1.3rem}
+@keyframes nod{0%{transform:rotate(0)}40%{transform:rotate(-6deg) translateY(-6px)}}@keyframes hop{30%{transform:translateY(-22px) rotate(-5deg)}60%{transform:translateY(0) scaleY(.93)}}
+.bubble{background:#fff;flex:0 1 auto;max-width:900px;padding:.65em .9em .7em 1.1em;margin:0 0 12px 16px;position:relative;box-shadow:0 8px 24px #0004;animation:pop .28s cubic-bezier(.2,1.3,.5,1);cursor:default}.bubble::before{content:"";position:absolute;left:-15px;bottom:18px;border:8px solid transparent;border-right-color:#fff;border-bottom-color:#fff}@keyframes pop{from{transform:scale(.8);opacity:0;transform-origin:0 100%}}.bubble .q{font-size:clamp(1.1rem,1.7vw,1.6rem);font-weight:700;line-height:1.25;text-wrap:pretty;flex:1}.qr{display:flex;align-items:center;gap:1em}.qr button{flex:none}.ar{display:flex;gap:1.2em;align-items:center;border-top:2px solid var(--rim);padding-top:.35em;margin-top:.5em}.ans{flex:none}.ans span{display:block}.ans span{color:var(--soft);font-size:.95rem}.ans b{font-size:clamp(1.5rem,2.4vw,2.2rem);color:var(--foldD);font-variant-numeric:tabular-nums}.why{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.35}.bubble button{background:linear-gradient(225deg,#fff 0 calc(var(--dog)*.7071),var(--ear) calc(var(--dog)*.7071) calc(var(--dog)*1.4142),var(--bg) calc(var(--dog)*1.4142));--bg:#e4eee9}.bubble button.go{--bg:var(--fold)}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--paper);clip-path:polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%);position:relative;overflow:hidden}.side::after{content:"";position:absolute;right:0;top:0;width:38px;height:38px;background:linear-gradient(45deg,#ad7a4d 50%,transparent 50%)}
+.ins{padding:12px 20px 8px;flex:none}.num{color:var(--foldD);font-weight:700;font-size:1.05rem;padding-right:30px}.txt{font-size:clamp(28px,2.15vw,42px);line-height:1.18;font-weight:700;letter-spacing:-.015em;margin:.1em 0 .35em;text-wrap:pretty}.txt.in{animation:slip .35s ease-out}@keyframes slip{from{transform:translateX(18px);opacity:0}}.ax{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#e4eee9;padding:.22em .65em;font-size:.95rem}.chip.valley{border-bottom:3px dashed var(--blue)}.chip.mountain{border-bottom:3px dotted var(--fold)}.goal{font-size:1.1rem}
+.cp{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 16px 10px}.cph{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;border-top:2px solid var(--rim);padding-top:4px}.cph h2{font-size:1rem}.leg{display:flex;gap:.9em;font-size:.88rem;color:var(--soft);margin-right:auto}.leg span{display:inline-flex;gap:.35em;align-items:center}#cp{flex:1;min-height:0;display:flex;justify-content:center}#cp svg{height:100%;width:100%}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;font-weight:600;padding:.35em .6em;min-height:38px}.menu summary::-webkit-details-marker{display:none}.menu summary:hover{background:#e4eee9}.menu>div{position:absolute;right:0;top:100%;background:#fff;box-shadow:0 10px 30px #0005;z-index:5;width:max-content;max-width:300px;display:grid}.menu>div button{background:#fff;clip-path:none;justify-content:flex-start;text-align:left}.menu>div button:hover{background:#e4eee9}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:9px 0 5px;color:#fff}.big{min-height:56px;font-size:1.12rem;padding-left:1.1em}.big .ic{width:1.6em;height:1.6em}.dots{display:flex;list-style:none;gap:4px;flex:0 1 auto}.dots button{--dog:8px;min-width:44px;min-height:44px;padding:.2em .5em;--bg:#2c7468;--fg:#fff;--ear:#5d9d92;font-size:1.05rem;background:linear-gradient(225deg,var(--mat) 0 calc(var(--dog)*.7071),var(--ear) calc(var(--dog)*.7071) calc(var(--dog)*1.4142),var(--bg) calc(var(--dog)*1.4142))}.dots button.past{--bg:#ad7a4d;--ear:#dcb893}.dots button[aria-current]{--bg:var(--sun);--fg:var(--ink);--ear:#fff1bd;--dog:14px}.slide{flex:1;display:flex;align-items:center;gap:12px;min-width:220px}.slide label{flex:1;display:flex;align-items:center;gap:.8em;font-weight:600;font-size:.95rem;white-space:nowrap}output{font-weight:700;font-size:1.25rem;min-width:3.2em;font-variant-numeric:tabular-nums}
+.nogl .stage{cursor:auto;touch-action:auto;background:var(--mat2);display:flex;flex-direction:column;padding:16px 20px;gap:10px}.warn{background:#fff;border-left:8px solid var(--sun);padding:.6em 1em}.warn h2{font-size:1.2rem}.bigcp{flex:1;min-height:0;display:flex}.bigcp svg{width:100%;height:100%}.nogl .guide{position:static}.nogl .slide{visibility:hidden}
+
+/* edytor */
+.r-edytor,.r-druk{min-height:100%}.ed{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);gap:16px;padding:0 16px 8px}.board{min-height:0;display:flex;align-items:center;justify-content:center}.board svg{width:100%;height:calc(100vh - 118px);min-height:420px;touch-action:none;cursor:crosshair}.sheet{fill:#fffdf7}.rim{fill:none;stroke:#17302c;stroke-width:6}.gr{stroke:#9db8af;stroke-width:1.5;fill:none}.gr.half{stroke-width:3}.gp{fill:#9db8af}.fan{stroke:#ffb400;stroke-width:2;fill:none}.hot{fill:#ffce3a;stroke:#17302c;stroke-width:3}.cur{fill:none;stroke:#d9402a;stroke-width:5}.vx{cursor:pointer}.vx circle,.vx rect{stroke:#fff;stroke-width:4}.vx.ok circle{fill:#13795a}.vx.bad rect{fill:#c8291a}.vx path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.vx text{font-size:34px;font-weight:800;fill:#17302c;stroke:#fffdf7;stroke-width:9px;paint-order:stroke}.wedge{fill-opacity:.38}.w0{fill:#1455c7}.w1{fill:#ffb400}.w2{fill:#8a9a95}.deg{font-size:32px;font-weight:700;text-anchor:middle;fill:#17302c;stroke:#fffdf7;stroke-width:9px;paint-order:stroke}
+.edp,.prp{background:var(--paper);padding:16px 18px;display:flex;flex-direction:column;gap:12px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}.edp h1,.prp h1{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;padding-right:26px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.tl button,.io button,.io .b{font-size:.93rem;padding:.35em .85em .35em .6em;min-height:42px}.row label{white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;font-weight:600}.edp button,.edp .b,.prp button{--bg:#e4eee9;background:linear-gradient(225deg,var(--paper) 0 calc(var(--dog)*.7071),var(--ear) calc(var(--dog)*.7071) calc(var(--dog)*1.4142),var(--bg) calc(var(--dog)*1.4142))}.edp button[aria-pressed=true]{--bg:var(--sun)}.prp .go{--bg:var(--fold)}.edp select{max-width:100%;min-width:0;flex:1}.edp .row label:has(#smp){flex:1 1 100%;min-width:0}.hint{color:var(--soft)}.small{font-size:.88rem;color:var(--soft)}.vs{border-top:2px solid var(--rim);padding-top:8px}.vs h2{font-size:1.1rem}.vs ul{list-style:none;margin:6px 0}.vs li{border-bottom:1px solid var(--rim)}.vs li button{background:none;clip-path:none;width:100%;justify-content:flex-start;padding:.2em 0;min-height:40px;font-weight:500}.vs li i{font-style:normal;color:#fff;width:1.6em;height:1.6em;display:grid;place-items:center}.vs .ok i{background:#13795a;border-radius:50%}.vs .bad i{background:#c8291a}.vs dl{padding:2px 0 10px 2.4em}.vs dt{font-weight:700}.vs dt.y{color:#0f6349}.vs dt.n{color:var(--foldD)}.vs em{font-style:normal;font-weight:600}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--sun)}
+
+/* druk */
+.prn{flex:1;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;padding:0 16px 16px}.prp label:not(.rad){display:grid;gap:.25em;font-weight:600}.rad{display:flex;align-items:center;gap:.55em;min-height:38px;flex-wrap:wrap}fieldset{border:0;border-top:2px solid var(--rim);margin:0;padding:6px 0 0}legend{font-weight:700;padding:0 .6em 0 0}.prev{overflow:auto;display:flex;justify-content:center}#sheets{zoom:.78;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+.page{width:210mm;height:297mm;background:#fff;color:#1b1410;overflow:hidden;position:relative;box-shadow:0 10px 34px #0006;flex:none}.page>svg{display:block}.card{padding:11mm 12mm 9mm;font:3.7mm/1.3 Arial,Helvetica,sans-serif;display:flex;flex-direction:column;gap:3mm}.card header{border-bottom:.6mm solid;padding-bottom:2mm}.card header div{display:flex;justify-content:space-between;align-items:baseline}.card header b{font-size:6.4mm}.card header p{margin-top:3mm;font-size:4mm}.card header i{display:inline-block;border-bottom:.25mm solid;width:62mm;margin-right:4mm}.card header i.s{width:22mm}.figs{display:grid;gap:2mm 4mm}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}.figs figure{display:flex;flex-direction:column;gap:1mm}.figs figure>div{height:33mm;display:flex;justify-content:center}.figs svg{max-width:100%;height:100%}.figs figcaption{font-size:3.1mm;line-height:1.25}.figs figcaption b{font-size:3.8mm}.qs{flex:1;display:flex;flex-direction:column;gap:2.5mm;min-height:0}.card .q{flex:1;display:flex;flex-direction:column;gap:1.2mm;min-height:0;max-height:52mm}.q p{font-size:3.9mm}.f{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.f span,.w{border:.3mm solid #1b1410;font-size:2.9mm;padding:.8mm 1.4mm;height:12mm;color:#333}.w{flex:1;min-height:9mm;border-style:none none dotted;height:auto}.card footer{font-size:2.8mm;text-align:center}
+.easy{font:5mm/1.5 Verdana,Arial,sans-serif;letter-spacing:.02em}.easy .figs{gap:4mm 6mm}.easy .figs figure>div{height:46mm}.easy .figs figcaption{font-size:3.9mm;line-height:1.35}.card.easy .q{max-height:40mm;justify-content:center}.easy .q p{font-size:5mm}.easy .f span{height:17mm;font-size:3.6mm}
+
+@media (max-width:1180px){.spread span{display:none}.slide label span{display:none}.bar{gap:8px}}
+@media (max-height:680px){.txt{margin-bottom:.2em}.ins{padding-top:8px}.big{min-height:48px}}
+@media (max-width:900px){.r-lekcja{height:auto;overflow:auto}.les{display:flex;flex-direction:column;gap:10px;padding:0 8px}.stage{height:62vh;min-height:380px;flex:none}.side{overflow:visible;clip-path:none}.side::after{display:none}#cp svg{height:auto;max-height:70vh}.bar{position:sticky;bottom:0;background:var(--mat);flex-wrap:wrap;padding:8px 0;z-index:4;order:5}.dots{order:-1;width:100%;flex-wrap:wrap}.slide{min-width:0;flex-basis:120px}.ed,.prn{grid-template-columns:minmax(0,1fr)}.board svg{height:auto;min-height:0;aspect-ratio:1}.edp,.prp{max-height:none}.hero{grid-template-columns:1fr}.hero .kapi{display:none}.cards{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap;padding:6px 10px}#sheets{zoom:.42}.mbtn{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{height:auto!important;min-height:0!important;background:#fff!important;overflow:visible!important;display:block!important}.top,.foot,.prp,#toast,#skip,dialog{display:none!important}main,.prn,.prev{display:block!important;padding:0!important;overflow:visible!important}#sheets{zoom:1!important;display:block!important}.page{box-shadow:none;break-after:page;break-inside:avoid;height:296.8mm}.page:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+@media (min-width:901px){.r-edytor{height:100%;overflow:hidden}.r-edytor .ed{grid-template-rows:minmax(0,1fr)}.r-edytor .board svg{height:100%;min-height:0}.r-edytor .edp{max-height:100%;gap:9px;padding-top:12px}.r-edytor .foot{padding:2px 16px;font-size:.78rem}}
+
+</style>
+<style id="ovcss">
+.pt circle{fill:#fff;stroke:#1b1410;stroke-width:2}.pt text,.mark text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;text-anchor:middle}.pt text{fill:#fff;stroke:#0b2320;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}.pt.hid circle{fill:none;stroke:#fff;stroke-dasharray:3 3}.pt.hid text{fill:#cfe5de}
+.arrow polyline{fill:none;stroke:#ffce3a;stroke-width:6;stroke-linecap:round}.arrow .halo{stroke:#1b1410;stroke-width:10;stroke-opacity:.55}.arrow polygon{fill:#ffce3a;stroke:#1b1410;stroke-width:2}.arrow.mountain polyline:not(.halo){stroke-dasharray:14 10}.arrow.mountain polygon{fill:#fff}
+.mark .fill{fill:#ffce3a;fill-opacity:.38;stroke:none}.mark .ray,.mark .arc{fill:none;stroke:#ffce3a;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.mark .dot{fill:#ffce3a;stroke:#1b1410;stroke-width:2}.mark rect{fill:#fff;stroke:#1b1410;stroke-width:2}.mark text{fill:#1b1410}.mark .sub{font-weight:500;fill:#40514d}
+.seg{stroke:#ff7a59;stroke-width:6;stroke-linecap:round}.tick{stroke:#fff;stroke-width:4;stroke-linecap:round}
+</style>
+</head>
+<body>
+<a id="skip" href="#main" onclick="document.getElementById('main').focus();return false">Przejdź do treści</a>
+<header class="top"><a class="logo" href="#lekcje"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 4h36v36z" fill="#f8efdc"/><path d="M4 4l36 36H4z" fill="#ad7a4d"/><path d="M4 40V22l18 18z" fill="#d9402a"/></svg><span>Cappy<b>FoldLab</b></span></a><nav id="nav"></nav></header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot"><span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span><span id="lic">Licencja MIT</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script>
+/* CappyFoldLab – geometria 2D: wektory, proste, izometrie, podział wielokąta wypukłego, obrys sumy wielokątów. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const EPS = 1e-9;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0], len = a => Math.hypot(a[0], a[1]);
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const same = (a, b, e = 1e-7) => Math.abs(a[0] - b[0]) < e && Math.abs(a[1] - b[1]) < e;
+
+  /* Prosta: n·p = d, n ma długość 1 */
+  function line(p, q) { const v = sub(q, p), l = len(v); if (l < EPS) throw new Error('prosta: punkty się pokrywają'); const n = [-v[1] / l, v[0] / l]; return { n, d: dot(n, mid(p, q)) }; }
+  const lineN = (n, p) => { const l = len(n); n = [n[0] / l, n[1] / l]; return { n, d: dot(n, p) }; };
+  const side = (L, p) => dot(L.n, p) - L.d;
+  const dir = L => [L.n[1], -L.n[0]];
+  const base = L => mul(L.n, L.d);
+  const reflect = (L, p) => { const s = 2 * side(L, p); return [p[0] - s * L.n[0], p[1] - s * L.n[1]]; };
+  const bisector = (p, q) => lineN(sub(q, p), mid(p, q));
+  function meet(L, M) { const D = cross(L.n, M.n); return Math.abs(D) < EPS ? null : [(L.d * M.n[1] - M.d * L.n[1]) / D, (L.n[0] * M.d - M.n[0] * L.d) / D]; }
+  const sameLine = (L, M, e = 1e-7) => Math.abs(cross(L.n, M.n)) < e && Math.abs(L.d - Math.sign(dot(L.n, M.n)) * M.d) < e;
+
+  /* Izometria [a,b,c,d,e,f]: x' = ax + cy + e, y' = bx + dy + f */
+  const ID = [1, 0, 0, 1, 0, 0];
+  const apply = (T, p) => [T[0] * p[0] + T[2] * p[1] + T[4], T[1] * p[0] + T[3] * p[1] + T[5]];
+  const compose = (S, T) => [S[0] * T[0] + S[2] * T[1], S[1] * T[0] + S[3] * T[1], S[0] * T[2] + S[2] * T[3], S[1] * T[2] + S[3] * T[3], S[0] * T[4] + S[2] * T[5] + S[4], S[1] * T[4] + S[3] * T[5] + S[5]];
+  const mirror = L => { const [x, y] = L.n, d = L.d; return [1 - 2 * x * x, -2 * x * y, -2 * x * y, 1 - 2 * y * y, 2 * d * x, 2 * d * y]; };
+  const invert = T => { const e = T[4], f = T[5]; return [T[0], T[2], T[1], T[3], -(T[0] * e + T[1] * f), -(T[2] * e + T[3] * f)]; }; /* macierz ortogonalna: odwrotność = transpozycja */
+  const sameT = (S, T, e = 1e-7) => S.every((v, i) => Math.abs(v - T[i]) < e);
+
+  const area = P => { let s = 0; for (let i = 0; i < P.length; i++) s += cross(P[i], P[(i + 1) % P.length]); return s / 2; };
+  const perimeter = P => P.reduce((s, p, i) => s + dist(p, P[(i + 1) % P.length]), 0);
+  const centroid = P => { const o = P[0]; let a = 0, x = 0, y = 0; for (let i = 1; i + 1 < P.length; i++) { const u = sub(P[i], o), v = sub(P[i + 1], o), c = cross(u, v); a += c; x += c * (u[0] + v[0]) / 3; y += c * (u[1] + v[1]) / 3; } return Math.abs(a) < 1e-15 ? o : [o[0] + x / a, o[1] + y / a]; };
+  /* Czy p leży w wielokącie wypukłym (dowolna orientacja); m > 0 wymaga odstępu od krawędzi */
+  function inside(P, p, m = 0) { const s = Math.sign(area(P)); for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], l = dist(a, b); if (l > 1e-12 && s * cross(sub(b, a), sub(p, a)) / l < m) return false; } return true; }
+
+  /* Podział wielokąta wypukłego. dists[i] to odległość ze znakiem i-tego wierzchołka od prostej; tags[i] opisuje krawędź i → i+1.
+     Zwraca {pos, neg}: {poly, tags} albo null. Wierzchołki bliżej niż eps leżą na prostej, więc nie powstają skrawki. */
+  function split(poly, dists, tags, cutTag = null, eps = EPS) {
+    const n = poly.length, s = dists.map(d => d > eps ? 1 : d < -eps ? -1 : 0);
+    if (!s.includes(-1)) return s.includes(1) ? { pos: { poly, tags }, neg: null } : { pos: null, neg: null };
+    if (!s.includes(1)) return { pos: null, neg: { poly, tags } };
+    const half = k => {
+      const p = [], t = [];
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        if (s[i] === k) { p.push(poly[i]); t.push(tags[i]); if (s[j] === -k) { p.push(lerp(poly[i], poly[j], dists[i] / (dists[i] - dists[j]))); t.push(cutTag); } }
+        else if (s[i] === 0) { if (s[j] === k) { p.push(poly[i]); t.push(tags[i]); } else if (s[(i + n - 1) % n] === k) { p.push(poly[i]); t.push(cutTag); } }
+        else if (s[j] === k) { p.push(lerp(poly[i], poly[j], dists[i] / (dists[i] - dists[j]))); t.push(tags[i]); }
+      }
+      return { poly: p, tags: t };
+    };
+    return { pos: half(1), neg: half(-1) };
+  }
+
+  /* Słownik wierzchołków z tolerancją: ten sam punkt policzony dwiema drogami dostaje jeden numer */
+  class Verts {
+    constructor(e = 1e-6) { this.e = e; this.list = []; this.cells = new Map(); }
+    id(p) {
+      const x = Math.round(p[0] / this.e / 4), y = Math.round(p[1] / this.e / 4);
+      for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const v of this.cells.get((x + i) + ',' + (y + j)) || []) if (same(this.list[v], p, this.e)) return v;
+      const k = x + ',' + y; if (!this.cells.has(k)) this.cells.set(k, []); this.cells.get(k).push(this.list.length); this.list.push(p); return this.list.length - 1;
+    }
+  }
+
+  /* Obrys sumy wielokątów wypukłych: odcinki z wnętrzem po lewej. Każdą krawędź tnie się w miejscach przecięć,
+     a kawałek zostaje, gdy tylko jedna jego strona jest przykryta papierem. */
+  function outline(polys) {
+    const P = polys.map(p => area(p) < 0 ? p.slice().reverse() : p), box = P.map(p => [Math.min(...p.map(v => v[0])), Math.min(...p.map(v => v[1])), Math.max(...p.map(v => v[0])), Math.max(...p.map(v => v[1]))]);
+    const covered = q => P.some((p, i) => q[0] > box[i][0] && q[0] < box[i][2] && q[1] > box[i][1] && q[1] < box[i][3] && inside(p, q, 1e-9));
+    const V = new Verts(), seen = new Set(), segs = [];
+    for (let i = 0; i < P.length; i++) for (let e = 0; e < P[i].length; e++) {
+      const a = P[i][e], b = P[i][(e + 1) % P[i].length], l = dist(a, b); if (l < 1e-7) continue; const u = mul(sub(b, a), 1 / l), ts = [0, l];
+      for (let j = 0; j < P.length; j++) {
+        if (j === i || box[j][0] > Math.max(a[0], b[0]) + 1e-7 || box[j][2] < Math.min(a[0], b[0]) - 1e-7 || box[j][1] > Math.max(a[1], b[1]) + 1e-7 || box[j][3] < Math.min(a[1], b[1]) - 1e-7) continue;
+        for (let k = 0; k < P[j].length; k++) {
+          const c = P[j][k], d = P[j][(k + 1) % P[j].length], sc = cross(u, sub(c, a)), sd = cross(u, sub(d, a));
+          if (Math.abs(sc) < 1e-7) ts.push(dot(u, sub(c, a))); if (sc * sd < 0 && Math.abs(sc - sd) > 1e-9) ts.push(dot(u, sub(lerp(c, d, sc / (sc - sd)), a)));
+        }
+      }
+      ts.sort((x, y) => x - y);
+      for (let k = 0; k + 1 < ts.length; k++) {
+        const s = Math.max(0, ts[k]), t = Math.min(l, ts[k + 1]); if (t - s < 1e-7) continue;
+        const m = add(a, mul(u, (s + t) / 2)), nn = [-u[1] * 1e-6, u[0] * 1e-6]; if (covered(sub(m, nn)) || !covered(add(m, nn))) continue;
+        const p = V.id(add(a, mul(u, s))), q = V.id(add(a, mul(u, t))), key = p + '>' + q; if (p !== q && !seen.has(key)) { seen.add(key); segs.push([p, q]); }
+      }
+    }
+    /* łączenie w pętle i sklejanie współliniowych */
+    const from = new Map(); segs.forEach((s, i) => { if (!from.has(s[0])) from.set(s[0], []); from.get(s[0]).push(i); });
+    const used = new Set(), loops = [];
+    segs.forEach((s0, i0) => {
+      if (used.has(i0)) return; const L = []; let i = i0;
+      while (i !== undefined && !used.has(i)) {
+        used.add(i); L.push(V.list[segs[i][0]]); const p = V.list[segs[i][0]], q = V.list[segs[i][1]], u = sub(q, p);
+        i = (from.get(segs[i][1]) || []).filter(k => !used.has(k)).map(k => { const w = sub(V.list[segs[k][1]], q); return { k, a: Math.atan2(cross(u, w), dot(u, w)) }; }).sort((x, y) => y.a - x.a).map(x => x.k)[0];
+      }
+      const M = L.filter((p, k) => { const a = L[(k + L.length - 1) % L.length], b = L[(k + 1) % L.length]; return Math.abs(cross(sub(p, a), sub(b, p))) > 1e-9 || dot(sub(p, a), sub(b, p)) < 0; }); if (M.length > 2) loops.push(M);
+    });
+    let A = 0, O = 0; for (const [p, q] of segs) { A += cross(V.list[p], V.list[q]) / 2; O += dist(V.list[p], V.list[q]); }
+    return { area: A, perimeter: O, loops };
+  }
+
+  F.geom = { EPS, sub, add, mul, dot, cross, len, dist, mid, lerp, same, line, lineN, side, dir, base, reflect, bisector, meet, sameLine, ID, apply, compose, mirror, invert, sameT, area, perimeter, centroid, inside, split, Verts, outline };
+})(typeof window === 'undefined' ? (globalThis.CFL = globalThis.CFL || {}) : (window.CFL = window.CFL || {}));
+
+</script>
+<script>
+/* CappyFoldLab – siedem aksjomatów Huzity–Hatoriego. Każda funkcja zwraca listę możliwych linii zgięcia. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, { dot, cross, sub, add, mul, dist } = G;
+  /* Pierwiastki rzeczywiste a t³ + b t² + c t + d, rosnąco, dopracowane metodą Newtona */
+  function roots(a, b, c, d) {
+    const m = Math.max(Math.abs(a), Math.abs(b), Math.abs(c), Math.abs(d)); if (m < 1e-14) return []; let r = [];
+    if (Math.abs(a) < 1e-12 * m) {
+      if (Math.abs(b) < 1e-12 * m) r = Math.abs(c) < 1e-12 * m ? [] : [-d / c];
+      else { const D = c * c - 4 * b * d; if (D > -1e-14 * m * m) { const s = Math.sqrt(Math.max(0, D)), q = -(c + (c < 0 ? -s : s)) / 2; r = q === 0 ? [0] : [q / b, d / q]; } }
+    } else {
+      const A = b / a, B = c / a, C = d / a, p = B - A * A / 3, q = 2 * A * A * A / 27 - A * B / 3 + C, D = q * q / 4 + p * p * p / 27, s = -A / 3;
+      if (Math.abs(p) < 1e-13 && Math.abs(q) < 1e-13) r = [s];
+      else if (D > 1e-15) { const w = Math.sqrt(D), u = Math.cbrt(-q / 2 + (q > 0 ? -w : w)); r = [s + u - (u ? p / (3 * u) : 0)]; }
+      else { const w = 2 * Math.sqrt(-p / 3), f = Math.acos(Math.max(-1, Math.min(1, 3 * q / (p * w)))) / 3; r = [0, 1, 2].map(k => s + w * Math.cos(f - 2 * Math.PI * k / 3)); }
+    }
+    r = r.map(t => { for (let i = 0; i < 8; i++) { const f = ((a * t + b) * t + c) * t + d, g = (3 * a * t + 2 * b) * t + c; if (Math.abs(g) < 1e-9 * m) break; t -= f / g; } return t; }).sort((x, y) => x - y);
+    return r.filter((t, i) => !i || t - r[i - 1] > 1e-9);
+  }
+  /* Kierunek prostej w prawo (pionowej w górę), żeby kolejność rozwiązań nie zależała od zapisu prostej */
+  const right = L => { const u = G.dir(L); return u[0] < -1e-9 || (Math.abs(u[0]) <= 1e-9 && u[1] < 0) ? mul(u, -1) : u; };
+  const A = {
+    1: (p, q) => [G.line(p, q)],
+    2: (p, q) => [G.bisector(p, q)],
+    3: (L, M) => { const k = cross(L.n, M.n), s = dot(L.n, M.n); if (Math.abs(k) < 1e-9) return [{ n: L.n, d: (L.d + Math.sign(s) * M.d) / 2 }]; const o = G.meet(L, M), a = right(L), b = right(M); return [G.line(o, add(o, add(a, b))), G.line(o, add(o, sub(a, b)))]; },
+    4: (p, L) => [G.lineN(G.dir(L), p)],
+    5: (p, c, L) => { /* p trafia na L, zgięcie przechodzi przez c */
+      const s = G.side(L, c), r = dist(p, c), h = r * r - s * s; if (h < -1e-12) return []; const f = sub(c, mul(L.n, s)), w = Math.sqrt(Math.max(0, h)), u = right(L);
+      return (w < 1e-7 ? [0] : [-w, w]).map(t => add(f, mul(u, t))).map(q => dist(p, q) < 1e-9 ? G.line(p, c) : G.bisector(p, q));
+    },
+    6: (p, L, q, M) => { /* p trafia na L, q na M: równanie trzeciego stopnia dla położenia p' = o + t·u */
+      const u = right(L), o = G.base(L), c0 = sub(o, p), k = G.side(M, q);
+      const cc = [dot(u, u), 2 * dot(u, c0), dot(c0, c0)], w = sub(q, p), wc = [dot(w, u), dot(w, c0)], nc = [dot(M.n, u), dot(M.n, c0)];
+      const g = [-cc[0], 2 * wc[0] - cc[1], 2 * wc[1] - cc[2]]; /* 2(q − m)·c, gdzie m = (p + p')/2 */
+      return roots(-g[0] * nc[0], k * cc[0] - g[0] * nc[1] - g[1] * nc[0], k * cc[1] - g[1] * nc[1] - g[2] * nc[0], k * cc[2] - g[2] * nc[1]).map(t => add(o, mul(u, t))).filter(P => dist(P, p) > 1e-7).map(P => G.bisector(p, P));
+    },
+    7: (p, L, M) => { const u = G.dir(M), k = dot(L.n, u); if (Math.abs(k) < 1e-9) return []; const t = -G.side(L, p) / k; return [Math.abs(t) < 1e-9 ? G.lineN(u, p) : G.lineN(u, add(p, mul(u, t / 2)))]; }
+  };
+  /* Kolejność rozwiązań z pick jest stała: 3 – dwie dwusieczne, 5 i 6 – według położenia obrazu na prostej */
+  F.axioms = { solve: A, roots };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – model papieru: ściany, warstwy, zgięcie proste, rozkładanie, przebieg lekcji i położenia 3D. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, OTHER = { valley: 'mountain', mountain: 'valley' }, SQUARE = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  /* Ściana: paper (wielokąt na kartce), tags (krawędzie: null = brzeg albo {step, kind}), T (kartka → stół), layer (0 = najniżej), flipped */
+  const sheet = () => [{ paper: SQUARE, tags: [null, null, null, null], T: G.ID, layer: 0, flipped: false }];
+  const world = f => f.paper.map(p => G.apply(f.T, p));
+
+  /* Wspólne krawędzie ścian: {a, b, ids:[wierzchołki], sides:[{f, i}]} */
+  function edges(faces) {
+    const V = new G.Verts(), E = new Map();
+    faces.forEach(f => { const v = f.paper.map(p => V.id(p)); v.forEach((a, i) => { const b = v[(i + 1) % v.length], k = a < b ? a + ',' + b : b + ',' + a; if (!E.has(k)) E.set(k, { a: V.list[a], b: V.list[b], ids: [a, b], sides: [] }); E.get(k).sides.push({ f, i }); }); });
+    return { verts: V.list, list: [...E.values()], V };
+  }
+  const pack = faces => { const s = [...new Set(faces.map(f => f.layer))].sort((a, b) => a - b), m = new Map(s.map((l, i) => [l, i])); faces.forEach(f => { f.layer = m.get(f.layer); }); return faces; };
+
+  /* Zgięcie proste wszystkich warstw. sign: po której stronie prostej papier się przesuwa.
+     Wynik: before (ściany pocięte, przed ruchem), after (po ruchu), te same indeksy; moving[i]. */
+  function fold(faces, L, sign, kind, step) {
+    const before = [], moving = [];
+    for (const f of faces) {
+      const c = G.split(f.paper, world(f).map(p => sign * G.side(L, p)), f.tags);
+      for (const [part, mv] of [[c.neg, false], [c.pos, true]]) if (part) { before.push({ paper: part.poly, tags: part.tags.slice(), T: f.T, layer: f.layer, flipped: f.flipped }); moving.push(mv); }
+    }
+    if (!moving.includes(true) || !moving.includes(false)) throw new Error('zgięcie: linia nie przecina modelu');
+    const ls = k => before.filter((_, i) => moving[i] === k).map(f => f.layer), up = kind === 'valley', pick = up ? Math.max : Math.min, sum = pick(...ls(false)) + pick(...ls(true)) + (up ? 1 : -1), R = G.mirror(L);
+    const after = before.map((f, i) => moving[i] ? { paper: f.paper, tags: f.tags, T: G.compose(R, f.T), layer: sum - f.layer, flipped: !f.flipped } : { paper: f.paper, tags: f.tags, T: f.T, layer: f.layer, flipped: f.flipped });
+    before.forEach((f, i) => { f.i = i; });
+    for (const e of edges(before).list) if (e.sides.length === 2 && moving[e.sides[0].f.i] !== moving[e.sides[1].f.i]) { const t = { step, kind: e.sides[0].f.flipped ? OTHER[kind] : kind }; for (const s of e.sides) s.f.tags[s.i] = t; }
+    return { before, after: pack(after), moving, L: sign > 0 ? L : { n: G.mul(L.n, -1), d: -L.d }, kind, hinge: sum / 2 };
+  }
+  /* Rozłożenie całej kartki: zagięcia zostają */
+  const open = faces => faces.map(f => ({ paper: f.paper, tags: f.tags, T: G.ID, layer: 0, flipped: false }));
+
+  /* Zagięcia na kartce. folded: czy papier jest tu teraz złożony; now: rodzaj wynikający z ułożenia warstw */
+  function creases(faces) {
+    const out = [];
+    for (const e of edges(faces).list) {
+      if (e.sides.length !== 2) continue; const [s, r] = e.sides, t = s.f.tags[s.i] || r.f.tags[r.i]; if (!t) continue;
+      const folded = !G.sameT(s.f.T, r.f.T), lo = s.f.flipped ? r.f : s.f, hi = s.f.flipped ? s.f : r.f;
+      out.push({ a: e.a, b: e.b, kind: t.kind, step: t.step, folded, now: folded ? (hi.layer > lo.layer ? 'valley' : 'mountain') : null });
+    }
+    return out;
+  }
+  /* Sklejanie współliniowych kawałków tego samego zagięcia, do rysowania i druku */
+  function joined(list) {
+    const out = list.map(c => Object.assign({}, c));
+    for (let again = true; again;) { again = false; for (let i = 0; i < out.length && !again; i++) for (let j = i + 1; j < out.length; j++) { const p = out[i], q = out[j]; if (p.kind !== q.kind || p.step !== q.step || p.folded !== q.folded) continue; const e = [[p.a, p.b], [p.b, p.a]].flatMap(x => [[q.a, q.b], [q.b, q.a]].map(y => [x, y])).find(([x, y]) => G.same(x[1], y[0], 1e-6) && Math.abs(G.cross(G.sub(x[1], x[0]), G.sub(y[1], y[0]))) < 1e-7 && G.dot(G.sub(x[1], x[0]), G.sub(y[1], y[0])) > 0); if (e) { p.a = e[0][0]; p.b = e[1][1]; out.splice(j, 1); again = true; break; } } }
+    return out;
+  }
+
+  /* Punkt kartki → stół; ściany wspólne w tym punkcie dają ten sam wynik */
+  function place(faces, p) { let best = null, m = -Infinity; for (const f of faces) for (const e of [1e-9, -1e-7]) if (G.inside(f.paper, p, e)) { if (e > m) { m = e; best = f; } break; } if (!best) throw new Error('punkt poza kartką'); return { p: G.apply(best.T, p), f: best }; }
+  /* Stół → kartka, przez najwyższą (albo najniższą) ścianę w tym miejscu */
+  function lift(faces, w, low) { let b = null; for (const f of faces) if (G.inside(world(f), w, -1e-7) && (!b || (low ? f.layer < b.layer : f.layer > b.layer))) b = f; if (!b) throw new Error('w tym miejscu nie ma papieru'); return G.apply(G.invert(b.T), w); }
+
+  /* --- Lekcja: wykonanie kroków --- */
+  function resolver(faces, names) {
+    const pt = n => { if (!names.points[n]) throw new Error('nieznany punkt ' + n); return place(faces, names.points[n]).p; };
+    const ln = n => { if (names.lines[n]) { const [p, q] = names.lines[n], w = place(faces, p).p; let v = place(faces, q).p; if (G.dist(w, v) < 1e-7) v = place(faces, G.mid(p, q)).p; return G.line(w, v); } const m = n.match(/^([A-Z]\d?)([A-Z]\d?)$/); if (!m) throw new Error('nieznana prosta ' + n); return G.line(pt(m[1]), pt(m[2])); };
+    const ends = n => names.lines[n].map(p => place(faces, p).p).sort((p, q) => Math.abs(p[0] - q[0]) > 1e-7 ? p[0] - q[0] : p[1] - q[1]);
+    return { pt, ln, ends };
+  }
+  function solve(ax, R) {
+    const { pt, ln } = R, S = F.axioms.solve, all = { 1: () => S[1](pt(ax.p1), pt(ax.p2)), 2: () => S[2](pt(ax.p1), pt(ax.p2)), 3: () => S[3](ln(ax.l1), ln(ax.l2)), 4: () => S[4](pt(ax.p), ln(ax.l)), 5: () => S[5](pt(ax.p1), pt(ax.p2), ln(ax.l)), 6: () => S[6](pt(ax.p1), ln(ax.l1), pt(ax.p2), ln(ax.l2)), 7: () => S[7](pt(ax.p), ln(ax.l1), ln(ax.l2)) }[ax.n]();
+    const L = all[ax.pick || 0]; if (!L) throw new Error('aksjomat ' + ax.n + ' nie ma tu rozwiązania'); return L;
+  }
+  function define(def, faces, still, R, low) {
+    const [op, a, b, c] = def.split(' '); let w;
+    if (op === 'mid') w = G.mid(R.pt(a), R.pt(b));
+    else if (op === 'at') { const [p, q] = c.split('/'); w = G.lerp(R.pt(a), R.pt(b), p / q); } /* „at N W 1/4”: ćwierć drogi od N do W */
+    else if (op === 'meet') w = G.meet(R.ln(a), R.ln(b));
+    else if (op === 'land') w = R.pt(a); /* miejsce, w które trafił punkt */
+    else if (op === 'end') w = R.ends(a)[+b]; /* koniec zagięcia: 0 – lewy (niższy), 1 – prawy (wyższy) */
+    else throw new Error('nieznana definicja ' + def);
+    try { return lift(still, w, low); } catch (e) { return lift(faces, w, low); }
+  }
+  /* Lista stanów: states[0] to czysta kartka, states[k] po kroku k. Stan: {faces, points, lines, tr}. tr opisuje ruch, który do stanu doprowadził. */
+  function run(lesson, upto = Infinity) {
+    let names = { points: Object.assign({}, lesson.points), lines: {} }, faces = sheet(); const states = [{ faces, points: names.points, lines: {}, tr: null }];
+    lesson.steps.slice(0, upto).forEach((s, k) => {
+      names = { points: Object.assign({}, names.points), lines: Object.assign({}, names.lines) }; let tr;
+      if (s.open) { let from = k; while (from > 0 && !states[from].flat) from--; tr = { open: true, seq: states.slice(from + 1, k + 1).map(x => x.tr).filter(t => t && !t.back), before: faces }; faces = open(faces); const R = resolver(faces, names); for (const d of s.newPoints || []) names.points[d.name] = define(d.def, faces, faces, R, false); }
+      else {
+        const L = solve(s.axiom, resolver(faces, names)), m = G.side(L, resolver(faces, names).pt(s.move)); if (Math.abs(m) < 1e-9) throw new Error('krok ' + (k + 1) + ': punkt ruchu leży na linii zgięcia');
+        const ex = clip(faces, L); tr = fold(faces, L, Math.sign(m), s.kind, k + 1); tr.back = !!s.unfoldAfter;
+        const still = tr.after.filter((_, i) => !tr.moving[i]), R = resolver(tr.after, names), R0 = tr.back ? resolver(tr.before, names) : R; /* przy „zegnij i rozłóż” tylko „land” patrzy na złożoną kartkę */
+        names.lines['k' + (k + 1)] = ex.map(w => lift(still, w, s.kind === 'mountain'));
+        for (const d of s.newPoints || []) { const land = !tr.back || d.def.startsWith('land'); names.points[d.name] = define(d.def, land ? tr.after : tr.before, land ? still : tr.before, land ? R : R0, s.kind === 'mountain'); }
+        faces = tr.back ? tr.before : tr.after;
+      }
+      states.push({ faces, points: names.points, lines: names.lines, tr, flat: faces.every(f => G.sameT(f.T, G.ID)) });
+    });
+    return states;
+  }
+  /* Odcinek prostej leżący na modelu */
+  function clip(faces, L) {
+    const u = G.dir(L), o = G.base(L); let lo = Infinity, hi = -Infinity;
+    for (const f of faces) { const w = world(f), s = w.map(p => G.side(L, p)); w.forEach((p, i) => { const j = (i + 1) % w.length, add = q => { const t = G.dot(u, G.sub(q, o)); lo = Math.min(lo, t); hi = Math.max(hi, t); }; if (Math.abs(s[i]) < 1e-9) add(p); else if (s[i] * s[j] < 0 && Math.abs(s[j]) >= 1e-9) add(G.lerp(p, w[j], s[i] / (s[i] - s[j]))); }); }
+    return [G.add(o, G.mul(u, lo)), G.add(o, G.mul(u, hi))];
+  }
+
+  /* --- Położenie 3D. pose zwraca funkcję (punkt kartki) → [x, y, z]; ang w stopniach, eps to odstęp warstw --- */
+  function poseIn(tr, i, ang, eps) {
+    const b = tr.before[i], a = tr.after[i], z0 = b.layer * eps, k = ang / 180;
+    if (!tr.moving[i]) return p => { const w = G.apply(b.T, p); return [w[0], w[1], z0 + k * (a.layer - b.layer) * eps]; };
+    const c = Math.cos(ang * Math.PI / 180), s = Math.sin(ang * Math.PI / 180) * (tr.kind === 'valley' ? 1 : -1), H = tr.hinge * eps, zEnd = 2 * H - z0, fix = k * (a.layer * eps - zEnd), n = tr.L.n;
+    return p => { const w = G.apply(b.T, p), d = G.side(tr.L, w), e = d * c - (z0 - H) * s; return [w[0] + (e - d) * n[0], w[1] + (e - d) * n[1], H + d * s + (z0 - H) * c + fix]; };
+  }
+  const flatPose = (f, eps) => p => { const w = G.apply(f.T, p); return [w[0], w[1], f.layer * eps]; };
+  /* Klatka: lista {f, pos}. u: 0…1 składanie; przy kroku „zegnij i rozłóż” 1…2 rozkładanie. */
+  function frame(states, k, u, eps) {
+    const S = states[k], tr = S.tr; if (!tr) return { items: S.faces.map(f => ({ f, pos: flatPose(f, eps) })), angle: 0, flat: true };
+    if (tr.open) {
+      const n = tr.seq.length, x = Math.min(1, Math.max(0, u)) * n, j = Math.min(n - 1, Math.floor(x)), t = tr.seq[n - 1 - j], ang = 180 * (1 - (x - j));
+      if (u >= 1 || !n) return { items: S.faces.map(f => ({ f, pos: flatPose(f, eps) })), angle: 0, flat: true }; if (u <= 0) return { items: tr.before.map(f => ({ f, pos: flatPose(f, eps) })), angle: 180, flat: true };
+      return { items: S.faces.map(f => { const c = G.centroid(f.paper), i = t.before.findIndex(b => G.inside(b.paper, c)); return { f: t.after[i].flipped === t.before[i].flipped ? t.before[i] : t.before[i], draw: f, pos: poseIn(t, i, ang, eps) }; }), angle: ang, flat: ang === 0 || ang === 180 };
+    }
+    const ang = 180 * (u <= 1 ? Math.max(0, u) : tr.back ? Math.max(0, 2 - u) : 1), src = ang >= 180 ? tr.after : tr.before;
+    return { items: src.map((f, i) => ({ f, pos: poseIn(tr, i, ang, eps), moving: tr.moving[i] })), angle: ang, flat: ang <= 0 || ang >= 180 };
+  }
+
+  F.fold = { SQUARE, OTHER, sheet, world, edges, fold, open, creases, joined, place, lift, resolver, solve, run, clip, frame, poseIn };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – pomiary i rozpoznawanie „ładnej” postaci liczby. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, TOL = 1e-9, KS = [2, 3, 5, 6];
+  const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+  function nice(v) {
+    if (!isFinite(v)) return null;
+    for (let q = 1; q <= 64; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < TOL) return q === 1 ? String(p).replace('-', '−') : (p < 0 ? '−' : '') + Math.abs(p) + '/' + q; }
+    let best = null;
+    for (let c = 1; c <= 24; c++) for (const k of KS) for (let a = -12; a <= 12; a++) { const b = Math.round((v * c - a) / Math.sqrt(k)); if (!b || Math.abs(b) > 12 || Math.abs(v - (a + b * Math.sqrt(k)) / c) >= TOL || gcd(gcd(a, b), c) > 1) continue; const w = c * 2 + Math.abs(a) + Math.abs(b) + (a ? 2 : 0); if (!best || w < best.w) best = { w, a, b, k, c }; }
+    if (!best) return null; const { a, b, k, c } = best, r = n => (n === 1 ? '' : n) + '√' + k;
+    const s = !a ? (b < 0 ? '−' : '') + r(Math.abs(b)) : b > 0 && a < 0 ? r(b) + ' − ' + -a : (a < 0 ? '−' : '') + Math.abs(a) + (b < 0 ? ' − ' : ' + ') + r(Math.abs(b));
+    return c === 1 ? s : a ? '(' + s + ')/' + c : s + '/' + c;
+  }
+  const niceAngle = d => { for (let q = 1; q <= 4; q++) { const p = Math.round(d * q); if (Math.abs(d - p / q) < 1e-7) return p / q; } return null; };
+  const v3 = (a, b) => [b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0)], d3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const length = (a, b) => Math.sqrt(d3(v3(a, b), v3(a, b)));
+  /* atan2 zamiast samego arcus cosinusa: ta sama wartość, a przy 0° i 180° bez utraty cyfr */
+  function angle(at, p, q) { const u = v3(at, p), w = v3(at, q), c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return Math.atan2(Math.sqrt(d3(c, c)), d3(u, w)) * 180 / Math.PI; }
+  const outline = faces => G.outline(faces.map(F.fold.world));
+  const layers = (faces, w) => faces.filter(f => G.inside(F.fold.world(f), w, 1e-9)).length;
+  const maxLayers = faces => Math.max(...faces.map(f => layers(faces, G.centroid(F.fold.world(f)))), ...samples(faces).map(p => layers(faces, p)));
+  function* cuts(P) { for (let i = 0; i < P.length; i++) yield [P[i], P[(i + 1) % P.length]]; }
+  function samples(faces) { /* najgrubsze miejsce: sprawdzane są punkty tuż obok wszystkich przecięć krawędzi */
+    const E = faces.flatMap(f => [...cuts(F.fold.world(f))]), V = new G.Verts(), out = [];
+    for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const u = G.sub(E[i][1], E[i][0]), w = G.sub(E[j][1], E[j][0]), c = G.cross(u, w); if (Math.abs(c) < 1e-9) continue; const d = G.sub(E[j][0], E[i][0]), s = G.cross(d, w) / c, t = G.cross(d, u) / c; if (s > -1e-9 && s < 1 + 1e-9 && t > -1e-9 && t < 1 + 1e-9) V.id(G.add(E[i][0], G.mul(u, s))); }
+    for (const p of V.list) for (let k = 0; k < 16; k++) out.push([p[0] + 1e-4 * Math.cos((k + .37) * Math.PI / 8), p[1] + 1e-4 * Math.sin((k + .37) * Math.PI / 8)]);
+    return out;
+  }
+  /* Pomiar zapisany w lekcji, dla stanu po kroku */
+  function spec(m, state) {
+    const pt = n => F.fold.place(state.faces, state.points[n]).p;
+    if (m.kind === 'angle') return angle(pt(m.at), pt(m.from), pt(m.to));
+    if (m.kind === 'length') return length(pt(m.p1), pt(m.p2));
+    if (m.kind === 'area') return m.of === 'outline' ? outline(state.faces).area : Math.abs(G.area(m.of.map(pt)));
+    if (m.kind === 'perimeter') return outline(state.faces).perimeter;
+    if (m.kind === 'layers') return m.at === 'max' ? maxLayers(state.faces) : layers(state.faces, m.at.split(' ').map(pt).reduce((s, p, _, a) => G.add(s, G.mul(p, 1 / a.length)), [0, 0]));
+    throw new Error('nieznany pomiar ' + m.kind);
+  }
+  const dec = (v, n, lang) => { const s = (Math.abs(v) < 5e-13 ? 0 : v).toFixed(n).replace('-', '−'); return lang === 'en' ? s : s.replace('.', ','); };
+  /* Tekst wyniku: „0,333 = 1/3”, „60°” */
+  function text(kind, v, lang) {
+    if (kind === 'layers') return String(v);
+    if (kind === 'angle') { const a = niceAngle(v); return a === null ? dec(v, 2, lang) + '°' : dec(a, Number.isInteger(a) ? 0 : a * 2 % 1 ? 2 : 1, lang).replace(/(,|\.)(\d)0$/, '$1$2') + '°'; }
+    const n = nice(v); if (n && /^−?\d+$/.test(n)) return n; const d = dec(v, 3, lang); return n ? d + ' = ' + n : d;
+  }
+  F.measure = { nice, niceAngle, length, angle, outline, layers, maxLayers, spec, dec, text };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – sześć lekcji. Czyste dane (dają się zapisać jako JSON). Model „Kapibara z kwadratu” zaprojektowany dla CappySoft.pl. © 2026 CappySoft.pl, MIT
+   Krok: axiom, kind (valley – dolina, mountain – grzbiet), move (punkt po stronie, która się przesuwa), unfoldAfter (zegnij i rozłóż) albo open (rozłóż całą kartkę).
+   question.answer to wartość podana w zadaniu; aplikacja mierzy ją osobno, a testy porównują obie. */
+(function (F) {
+  'use strict';
+  const P = { A: [0, 0], B: [1, 0], C: [1, 1], D: [0, 1] }, V = 'valley', M = 'mountain', T = (pl, en) => ({ pl, en });
+  F.lessons = [
+    {
+      id: 'halves', grade: [4, 5], time: 25, title: T('Połowy i ćwiartki', 'Halves and quarters'), topic: T('Ułamki i pola', 'Fractions and areas'),
+      goal: T('Pola 1/2, 1/4 i 1/8 kartki. Dwie różne figury mogą mieć to samo pole.', 'Areas of 1/2, 1/4 and 1/8 of the sheet. Two different shapes can have the same area.'), points: P,
+      steps: [
+        { axiom: { n: 2, p1: 'D', p2: 'A' }, kind: V, move: 'D', text: T('Przyłóż róg D do rogu A i zegnij kartkę na pół.', 'Bring corner D to corner A and fold the sheet in half.'), question: Object.assign(T('Jaką częścią kartki jest prostokąt, który widzisz?', 'What fraction of the sheet is the rectangle you see?'), { measure: { kind: 'area', of: 'outline' }, answer: '1/2', why: T('Zgięcie nałożyło na siebie dwie jednakowe połowy.', 'The fold put two identical halves on top of each other.') }) },
+        { axiom: { n: 2, p1: 'B', p2: 'A' }, kind: V, move: 'B', newPoints: [{ name: 'S', def: 'meet k1 k2' }], text: T('Teraz przyłóż B do A. Powstał mały kwadrat.', 'Now bring B to A. You get a small square.'), question: Object.assign(T('Jaką częścią kartki jest mały kwadrat?', 'What fraction of the sheet is the small square?'), { measure: { kind: 'area', of: 'outline' }, answer: '1/4', why: T('Połowa z połowy: 1/2 · 1/2 = 1/4.', 'Half of a half: 1/2 · 1/2 = 1/4.') }) },
+        { axiom: { n: 2, p1: 'A', p2: 'S' }, kind: V, move: 'A', text: T('Zegnij kwadrat po przekątnej: A trafia na środek kartki S.', 'Fold the square along its diagonal: A lands on S, the centre of the sheet.'), question: Object.assign(T('Ile warstw papieru ma ten trójkąt?', 'How many layers of paper does this triangle have?'), { measure: { kind: 'layers', at: 'max' }, answer: '8', why: T('Każde zgięcie podwaja liczbę warstw: 2 · 2 · 2 = 8. Pole to 1/8 kartki.', 'Each fold doubles the layers: 2 · 2 · 2 = 8. The area is 1/8 of the sheet.') }) },
+        { open: true, newPoints: [{ name: 'M', def: 'mid A B' }, { name: 'N', def: 'mid A D' }], text: T('Rozłóż kartkę. Policz jednakowe trójkąty, które wyznaczyły zagięcia.', 'Unfold the sheet. Count the identical triangles made by the creases.'), question: Object.assign(T('Jaką częścią kartki jest trójkąt AMN?', 'What fraction of the sheet is triangle AMN?'), { measure: { kind: 'area', of: ['A', 'M', 'N'] }, answer: '1/8', why: T('Zagięcia dzielą kartkę na 8 takich samych trójkątów.', 'The creases divide the sheet into 8 identical triangles.') }) },
+        { axiom: { n: 2, p1: 'B', p2: 'D' }, kind: V, move: 'B', text: T('Zacznij od nowa: przyłóż B do D i zegnij po przekątnej.', 'Start again: bring B to D and fold along the diagonal.') },
+        { axiom: { n: 2, p1: 'A', p2: 'C' }, kind: V, move: 'A', text: T('Przyłóż A do C. Powstał mniejszy trójkąt.', 'Bring A to C. You get a smaller triangle.'), question: Object.assign(T('Co ma większe pole: ten trójkąt czy kwadrat z kroku 2?', 'Which has the larger area: this triangle or the square from step 2?'), { measure: { kind: 'area', of: 'outline' }, answer: '1/4', why: T('Pola są równe, bo oba to połowa połowy kartki. Inny jest kształt i obwód: 2 oraz 1 + √2.', 'The areas are equal: each is half of a half. The shape and perimeter differ: 2 and 1 + √2.') }) }
+      ]
+    },
+    {
+      id: 'diagonal', grade: [4, 6], time: 30, title: T('Przekątna i 45°', 'The diagonal and 45°'), topic: T('Kąty i osie symetrii', 'Angles and lines of symmetry'),
+      goal: T('Zgięcie jest osią symetrii i dzieli kąt na dwie równe części.', 'A fold is a line of symmetry and splits an angle into two equal parts.'), points: P,
+      steps: [
+        { axiom: { n: 2, p1: 'A', p2: 'C' }, kind: V, move: 'A', unfoldAfter: true, text: T('Przyłóż A do C, zegnij i rozłóż. Powstała przekątna BD.', 'Bring A to C, fold and unfold. You get diagonal BD.'), question: Object.assign(T('Jaki kąt tworzy przekątna z bokiem AB?', 'What angle does the diagonal make with side AB?'), { measure: { kind: 'angle', at: 'B', from: 'A', to: 'D' }, answer: '45°', why: T('Zgięcie podzieliło kąt prosty na dwa równe: 90° : 2 = 45°.', 'The fold split the right angle into two equal parts: 90° ÷ 2 = 45°.') }) },
+        { axiom: { n: 2, p1: 'B', p2: 'D' }, kind: V, move: 'B', unfoldAfter: true, newPoints: [{ name: 'S', def: 'meet k1 k2' }], text: T('Przyłóż B do D, zegnij i rozłóż. Przekątne przecinają się w S.', 'Bring B to D, fold and unfold. The diagonals cross at S.'), question: Object.assign(T('Pod jakim kątem przecinają się przekątne?', 'At what angle do the diagonals cross?'), { measure: { kind: 'angle', at: 'S', from: 'A', to: 'B' }, answer: '90°', why: T('Cztery kąty przy S nakładają się na siebie, więc każdy ma 360° : 4 = 90°.', 'The four angles at S fold onto each other, so each is 360° ÷ 4 = 90°.') }) },
+        { axiom: { n: 3, l1: 'AB', l2: 'k1', pick: 0 }, kind: V, move: 'A', newPoints: [{ name: 'E', def: 'end k3 0' }], text: T('Połóż bok AB na przekątnej BD i zegnij.', 'Lay side AB on diagonal BD and fold.'), question: Object.assign(T('Jaki kąt jest między nowym zgięciem a przekątną?', 'What is the angle between the new fold and the diagonal?'), { measure: { kind: 'angle', at: 'B', from: 'E', to: 'D' }, answer: '22,5°', why: T('Kąt 45° podzielił się na pół.', 'The 45° angle was split in half.') }) },
+        { axiom: { n: 3, l1: 'BC', l2: 'k1', pick: 1 }, kind: V, move: 'C', newPoints: [{ name: 'F', def: 'end k4 0' }], text: T('Tak samo połóż bok BC na przekątnej BD. Masz latawiec.', 'In the same way, lay side BC on diagonal BD. You have a kite.'), question: Object.assign(T('Bok kwadratu ma długość 1. Jak długi jest odcinek AD?', 'The side of the square is 1. How long is segment AD now?'), { measure: { kind: 'length', p1: 'A', p2: 'D' }, answer: '√2 − 1', why: T('Przekątna ma długość √2, a bok AB leżący na niej ma długość 1.', 'The diagonal is √2 long and side AB lying on it is 1.') }) },
+        { axiom: { n: 1, p1: 'B', p2: 'D' }, kind: M, move: 'F', text: T('Zegnij latawiec do tyłu wzdłuż BD. Obie połówki pokrywają się.', 'Fold the kite backwards along BD. Both halves match.'), question: Object.assign(T('Jaki kąt ma teraz latawiec przy D?', 'What is the angle of the folded kite at D?'), { measure: { kind: 'angle', at: 'D', from: 'B', to: 'E' }, answer: '45°', why: T('BD jest osią symetrii latawca, więc dzieli kąt prosty przy D na pół.', 'BD is the kite’s line of symmetry, so it halves the right angle at D.') }) }
+      ]
+    },
+    {
+      id: 'equilateral', grade: [6, 8], time: 45, title: T('Trójkąt równoboczny z kwadratu', 'An equilateral triangle from a square'), topic: T('Kąt 60° bez kątomierza', '60° without a protractor'),
+      goal: T('Kąt 60° powstaje z równych odcinków, bez kątomierza.', 'A 60° angle comes from equal segments, with no protractor.'), points: P,
+      steps: [
+        { axiom: { n: 2, p1: 'B', p2: 'A' }, kind: V, move: 'B', unfoldAfter: true, text: T('Przyłóż B do A, zegnij na pół i rozłóż. Masz linię środkową.', 'Bring B to A, fold in half and unfold. You have the centre line.') },
+        { axiom: { n: 5, p1: 'B', p2: 'A', l: 'k1', pick: 1 }, kind: V, move: 'B', newPoints: [{ name: 'P', def: 'land B' }], text: T('Zegnij przez A tak, aby róg B trafił na linię środkową. Zaznacz to miejsce: P.', 'Fold through A so that corner B lands on the centre line. Mark that place: P.') },
+        { open: true, text: T('Rozłóż kartkę. Narysuj odcinki AP i BP.', 'Unfold the sheet. Draw segments AP and BP.'), segments: ['AB', 'AP', 'BP'], question: Object.assign(T('Jaki kąt powstał przy A, między AB i AP?', 'What angle is at A, between AB and AP?'), { measure: { kind: 'angle', at: 'A', from: 'B', to: 'P' }, answer: '60°', why: T('AP to bok AB po zgięciu, więc AP = AB. P leży na linii środkowej, więc AP = BP. Trzy równe boki dają kąty po 60°.', 'AP is side AB after folding, so AP = AB. P is on the centre line, so AP = BP. Three equal sides give 60° angles.') }) },
+        { axiom: { n: 1, p1: 'A', p2: 'P' }, kind: M, move: 'D', text: T('Zegnij do tyłu wzdłuż prostej AP.', 'Fold backwards along line AP.') },
+        { axiom: { n: 1, p1: 'B', p2: 'P' }, kind: M, move: 'C', text: T('Zegnij do tyłu wzdłuż prostej BP.', 'Fold backwards along line BP.') },
+        { axiom: { n: 1, p1: 'A', p2: 'P' }, kind: M, move: 'C', text: T('Zawiń do tyłu róg, który wystaje za AP. Trójkąt gotowy.', 'Tuck back the corner sticking out past AP. The triangle is ready.'), segments: ['AB', 'AP', 'BP'], question: Object.assign(T('Jaką częścią kwadratu jest pole trójkąta?', 'What part of the square is the area of the triangle?'), { measure: { kind: 'area', of: 'outline' }, answer: '√3/4', why: T('Wysokość trójkąta to √3/2, więc pole to 1/2 · 1 · √3/2 = √3/4.', 'The height is √3/2, so the area is 1/2 · 1 · √3/2 = √3/4.') }) }
+      ]
+    },
+    {
+      id: 'haga', grade: [7, 8], time: 45, title: T('Trzy równe części bez linijki', 'Three equal parts without a ruler'), topic: T('Twierdzenie Hagi, podobieństwo', 'Haga’s theorem, similarity'),
+      goal: T('Jedno zgięcie dzieli bok w stosunku 2 : 1. Dowód: trójkąty podobne.', 'One fold divides a side in the ratio 2 : 1. Proof: similar triangles.'), points: P,
+      steps: [
+        { axiom: { n: 2, p1: 'D', p2: 'C' }, kind: V, move: 'D', unfoldAfter: true, newPoints: [{ name: 'M', def: 'mid C D' }], text: T('Przyłóż D do C, zegnij i rozłóż. M to środek górnego boku.', 'Bring D to C, fold and unfold. M is the midpoint of the top side.') },
+        { axiom: { n: 2, p1: 'A', p2: 'M' }, kind: V, move: 'A', newPoints: [{ name: 'E', def: 'end k2 0' }, { name: 'F', def: 'end k2 1' }, { name: 'T', def: 'meet CF AB' }], text: T('Przyłóż róg A do punktu M. Bok AB przecina prawy brzeg w punkcie T.', 'Bring corner A to point M. Side AB crosses the right edge at point T.'), segments: ['CT', 'CM', 'DM', 'DE'], question: Object.assign(T('Jaką częścią boku jest odcinek CT?', 'What part of the side is segment CT?'), { measure: { kind: 'length', p1: 'C', p2: 'T' }, answer: '2/3', why: T('Trójkąty EDM i MCT są podobne. DE = 3/8, DM = 1/2, MC = 1/2, więc CT = 1/2 · (1/2 : 3/8) = 2/3.', 'Triangles EDM and MCT are similar. DE = 3/8, DM = 1/2, MC = 1/2, so CT = 1/2 · (1/2 ÷ 3/8) = 2/3.') }) },
+        { open: true, text: T('Rozłóż kartkę. Punkt T zostaje na prawym brzegu.', 'Unfold the sheet. Point T stays on the right edge.'), segments: ['BT'], question: Object.assign(T('Jaką częścią boku jest odcinek BT?', 'What part of the side is segment BT?'), { measure: { kind: 'length', p1: 'B', p2: 'T' }, answer: '1/3', why: T('Cały bok to 1, a CT = 2/3, więc BT = 1/3.', 'The whole side is 1 and CT = 2/3, so BT = 1/3.') }) },
+        { axiom: { n: 4, p: 'T', l: 'BC' }, kind: V, move: 'A', text: T('Zegnij przez T, prostopadle do boku BC. Dolny brzeg idzie do góry.', 'Fold through T, perpendicular to side BC. The bottom edge goes up.') },
+        { axiom: { n: 3, l1: 'CD', l2: 'k4' }, kind: V, move: 'C', text: T('Połóż górny brzeg CD na ostatnim zgięciu.', 'Lay the top edge CD on the last fold.'), question: Object.assign(T('Jaką częścią kartki jest ten pasek?', 'What fraction of the sheet is this strip?'), { measure: { kind: 'area', of: 'outline' }, answer: '1/3', why: T('Trzy równe warstwy zakrywają się dokładnie, więc każda to 1/3 kartki.', 'Three equal layers cover each other exactly, so each is 1/3 of the sheet.') }) }
+      ]
+    },
+    {
+      id: 'capybara', grade: [4, 8], time: 40, title: T('Kapibara z kwadratu', 'A capybara from a square'), topic: T('Model i pomiary', 'A model and measurements'),
+      goal: T('Własna kapibara w 8 krokach. Ile warstw ma głowa i jaki kąt ma pyszczek?', 'Your own capybara in 8 steps. How many layers is the head and what angle is the snout?'), points: P,
+      steps: [
+        { axiom: { n: 2, p1: 'D', p2: 'A' }, kind: V, move: 'D', unfoldAfter: true, newPoints: [{ name: 'N', def: 'mid A D' }, { name: 'S', def: 'mid C D' }], text: T('Przyłóż D do A, zegnij i rozłóż. Zaznacz N i S, środki dwóch boków.', 'Bring D to A, fold and unfold. Mark N and S, the midpoints of two sides.') },
+        { axiom: { n: 2, p1: 'B', p2: 'A' }, kind: V, move: 'B', newPoints: [{ name: 'R', def: 'meet k1 k2' }, { name: 'U', def: 'mid D S' }], text: T('Przyłóż B do A. Zaznacz U, środek górnego brzegu, i R na prawym brzegu.', 'Bring B to A. Mark U, the middle of the top edge, and R on the right edge.') },
+        { axiom: { n: 2, p1: 'U', p2: 'R' }, kind: V, move: 'U', newPoints: [{ name: 'K', def: 'end k3 1' }, { name: 'W', def: 'mid R S' }], text: T('Przyłóż U do R. Powstaje głowa. W to środek odcinka RS.', 'Bring U to R. This makes the head. W is the midpoint of RS.') },
+        { axiom: { n: 1, p1: 'N', p2: 'W' }, kind: V, move: 'K', newPoints: [{ name: 'V', def: 'at N A 1/4' }, { name: 'Y', def: 'at N W 1/4' }], text: T('Zegnij wzdłuż prostej NW. To grzbiet kapibary.', 'Fold along line NW. This is the capybara’s back.'), question: Object.assign(T('Jaki kąt ma pyszczek przy S?', 'What is the angle of the snout at S?'), { measure: { kind: 'angle', at: 'S', from: 'W', to: 'K' }, answer: '90°', why: T('To róg złożonej kartki. Zginanie nie zmienia kątów papieru.', 'It is a corner of the folded sheet. Folding does not change the angles of the paper.') }) },
+        { axiom: { n: 2, p1: 'A', p2: 'V' }, kind: M, move: 'A', newPoints: [{ name: 'Q', def: 'end k5 0' }, { name: 'H', def: 'end k5 1' }], text: T('Zegnij dół do tyłu tak, aby A trafił na V. To brzuch.', 'Fold the bottom backwards so that A lands on V. This is the belly.') },
+        { axiom: { n: 1, p1: 'V', p2: 'Y' }, kind: M, move: 'N', newPoints: [{ name: 'P', def: 'at S W 1/4' }, { name: 'X', def: 'at S K 1/4' }], text: T('Zagnij do tyłu róg N wzdłuż VY. Zad się zaokrągla.', 'Fold corner N backwards along VY. The rump becomes round.') },
+        { axiom: { n: 1, p1: 'P', p2: 'X' }, kind: M, move: 'S', newPoints: [{ name: 'G', def: 'mid Q V' }, { name: 'J', def: 'at Q H 1/4' }], text: T('Zagnij do tyłu czubek S wzdłuż PX. Pyszczek jest tępy, jak u kapibary.', 'Fold tip S backwards along PX. The snout is blunt, just like a capybara’s.') },
+        { axiom: { n: 1, p1: 'G', p2: 'J' }, kind: M, move: 'Q', decor: 'capybara', text: T('Zagnij do tyłu róg Q wzdłuż GJ. Dorysuj oko, nozdrze i ucho.', 'Fold corner Q backwards along GJ. Draw an eye, a nostril and an ear.'), question: Object.assign(T('Ile warstw papieru ma głowa, w trójkącie WPK?', 'How many layers is the head, inside triangle WPK?'), { measure: { kind: 'layers', at: 'W P K' }, answer: '2', why: T('Głowa to kartka złożona tylko na pół, więc ma 2 warstwy. Przy zaokrąglonym zadzie bywa ich nawet 16.', 'The head is just the sheet folded in half, so it has 2 layers. At the rounded rump there are as many as 16.') }) }
+      ]
+    },
+    {
+      id: 'trisection', grade: [9, 12], time: 45, title: T('Trysekcja kąta', 'Trisecting an angle'), topic: T('Konstrukcja Abe', 'Abe’s construction'),
+      goal: T('Origami dzieli kąt 60° na trzy równe części. Cyrklem i linijką to niemożliwe.', 'Origami splits a 60° angle into three equal parts. Compass and straightedge cannot.'), points: Object.assign({ X: [1 / Math.sqrt(3), 1] }, P),
+      steps: [
+        { axiom: { n: 1, p1: 'A', p2: 'X' }, kind: V, move: 'D', unfoldAfter: true, text: T('Zegnij wzdłuż AX i rozłóż. Będziemy dzielić kąt BAX.', 'Fold along AX and unfold. We will divide angle BAX.'), question: Object.assign(T('Ile stopni ma kąt BAX?', 'How many degrees is angle BAX?'), { measure: { kind: 'angle', at: 'A', from: 'B', to: 'X' }, answer: '60°', why: T('Konstrukcja działa dla każdego kąta ostrego. Wybraliśmy 60°, bo kąta 20° nie da się zbudować cyrklem i linijką.', 'The construction works for any acute angle. We chose 60° because 20° cannot be built with compass and straightedge.') }) },
+        { axiom: { n: 2, p1: 'D', p2: 'A' }, kind: V, move: 'D', unfoldAfter: true, newPoints: [{ name: 'E', def: 'mid A D' }], text: T('Przyłóż D do A, zegnij i rozłóż. E to środek boku AD.', 'Bring D to A, fold and unfold. E is the midpoint of side AD.') },
+        { axiom: { n: 3, l1: 'AB', l2: 'k2' }, kind: V, move: 'A', unfoldAfter: true, newPoints: [{ name: 'G', def: 'mid A E' }], text: T('Połóż bok AB na linii środkowej, zegnij i rozłóż. G to środek odcinka AE.', 'Lay side AB on the centre line, fold and unfold. G is the midpoint of AE.') },
+        { axiom: { n: 6, p1: 'A', l1: 'k3', p2: 'E', l2: 'k1', pick: 2 }, kind: V, move: 'A', unfoldAfter: true, newPoints: [{ name: 'T', def: 'land A' }, { name: 'U', def: 'land G' }, { name: 'F', def: 'land E' }], text: T('Zegnij tak, aby A trafił na dolną linię i jednocześnie E na AX. Zaznacz T, U i F: tu trafiły A, G i E. Rozłóż.', 'Fold so that A lands on the lower line and, at the same time, E lands on AX. Mark T, U and F, where A, G and E landed. Unfold.') },
+        { axiom: { n: 1, p1: 'A', p2: 'T' }, kind: V, move: 'B', unfoldAfter: true, text: T('Zegnij wzdłuż AT i rozłóż.', 'Fold along AT and unfold.'), question: Object.assign(T('Ile stopni ma kąt BAT?', 'How many degrees is angle BAT?'), { measure: { kind: 'angle', at: 'A', from: 'B', to: 'T' }, answer: '20°', why: T('To dokładnie jedna trzecia z 60°.', 'It is exactly one third of 60°.') }) },
+        { axiom: { n: 1, p1: 'A', p2: 'U' }, kind: V, move: 'B', unfoldAfter: true, text: T('Zegnij wzdłuż AU i rozłóż. Kąt jest podzielony na trzy.', 'Fold along AU and unfold. The angle is divided into three.'), segments: ['TU', 'UF'], question: Object.assign(T('Ile stopni ma kąt między AT i AU?', 'How many degrees is the angle between AT and AU?'), { measure: { kind: 'angle', at: 'A', from: 'T', to: 'U' }, answer: '20°', why: T('U to środek odcinka TF, a AU jest do niego prostopadłe. Trzy trójkąty prostokątne przy A są przystające, więc trzy kąty są równe.', 'U is the midpoint of TF and AU is perpendicular to it. Three right triangles at A are congruent, so the three angles are equal.') }) }
+      ]
+    }
+  ];
+  F.axiomNames = {
+    1: T('Zgięcie przez dwa punkty', 'Fold through two points'), 2: T('Punkt na punkt', 'Point onto point'), 3: T('Prosta na prostą', 'Line onto line'), 4: T('Przez punkt, prostopadle do prostej', 'Through a point, perpendicular to a line'),
+    5: T('Punkt na prostą, przez drugi punkt', 'Point onto a line, through another point'), 6: T('Dwa punkty na dwie proste naraz', 'Two points onto two lines at once'), 7: T('Punkt na prostą, prostopadle do drugiej', 'Point onto a line, perpendicular to another')
+  };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – wzór zgięć jako graf: podział na odcinki, ściany, warunki Kawasakiego i Maekawy, format FOLD. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, SQ = F.fold.SQUARE, BORDER = SQ.map((p, i) => ({ a: p, b: SQ[(i + 1) % 4], k: 'B' }));
+  /* Przycięcie odcinka do kwadratu kartki */
+  function clip(a, b) {
+    let t0 = 0, t1 = 1; const d = G.sub(b, a);
+    for (const i of [0, 1]) { if (Math.abs(d[i]) < 1e-12) { if (a[i] < -1e-9 || a[i] > 1 + 1e-9) return null; continue; } const u = (0 - a[i]) / d[i], w = (1 - a[i]) / d[i]; t0 = Math.max(t0, Math.min(u, w)); t1 = Math.min(t1, Math.max(u, w)); }
+    if (t1 - t0 < 1e-9) return null; const c = p => p.map(v => Math.abs(v) < 1e-9 ? 0 : Math.abs(v - 1) < 1e-9 ? 1 : v); return [c(G.lerp(a, b, t0)), c(G.lerp(a, b, t1))];
+  }
+  /* Odcinki {a, b, k: 'M' | 'V' | 'F'} → graf bez przecięć {verts, edges: [{u, v, k}]}. Przy nakładaniu wygrywa odcinek późniejszy, brzeg zawsze. */
+  function graph(segs) {
+    const S = []; for (const s of segs) { if (s.k === 'B') continue; const c = clip(s.a, s.b); if (c && G.dist(c[0], c[1]) > 1e-6) S.push({ a: c[0], b: c[1], k: s.k }); } S.push(...BORDER);
+    const V = new G.Verts(), E = new Map();
+    for (const s of S) {
+      const l = G.dist(s.a, s.b), u = G.mul(G.sub(s.b, s.a), 1 / l), ts = [0, l], x0 = Math.min(s.a[0], s.b[0]) - 1e-6, x1 = Math.max(s.a[0], s.b[0]) + 1e-6, y0 = Math.min(s.a[1], s.b[1]) - 1e-6, y1 = Math.max(s.a[1], s.b[1]) + 1e-6;
+      for (const r of S) {
+        if (r === s || Math.max(r.a[0], r.b[0]) < x0 || Math.min(r.a[0], r.b[0]) > x1 || Math.max(r.a[1], r.b[1]) < y0 || Math.min(r.a[1], r.b[1]) > y1) continue;
+        const ca = G.cross(u, G.sub(r.a, s.a)), cb = G.cross(u, G.sub(r.b, s.a));
+        if (Math.abs(ca) < 1e-7) ts.push(G.dot(u, G.sub(r.a, s.a))); if (Math.abs(cb) < 1e-7) ts.push(G.dot(u, G.sub(r.b, s.a)));
+        if (ca * cb < 0 && Math.abs(ca) >= 1e-7 && Math.abs(cb) >= 1e-7) ts.push(G.dot(u, G.sub(G.lerp(r.a, r.b, ca / (ca - cb)), s.a)));
+      }
+      const ids = [...new Set(ts.filter(t => t > -1e-7 && t < l + 1e-7).sort((p, q) => p - q).map(t => V.id(t <= 0 ? s.a : t >= l ? s.b : G.add(s.a, G.mul(u, t)))))];
+      for (let i = 0; i + 1 < ids.length; i++) { const a = Math.min(ids[i], ids[i + 1]), b = Math.max(ids[i], ids[i + 1]), key = a + ',' + b; if (!E.has(key) || E.get(key).k !== 'B') { E.delete(key); E.set(key, { u: a, v: b, k: s.k }); } }
+    }
+    return { verts: V.list, edges: [...E.values()] };
+  }
+  const segments = g => g.edges.filter(e => e.k !== 'B').map(e => ({ a: g.verts[e.u], b: g.verts[e.v], k: e.k }));
+  const star = g => { const N = g.verts.map(() => []); g.edges.forEach((e, i) => { const d = (p, q) => Math.atan2(g.verts[q][1] - g.verts[p][1], g.verts[q][0] - g.verts[p][0]); N[e.u].push({ to: e.v, k: e.k, e: i, a: d(e.u, e.v) }); N[e.v].push({ to: e.u, k: e.k, e: i, a: d(e.v, e.u) }); }); N.forEach(n => n.sort((x, y) => x.a - y.a)); return N; };
+  /* Usuwa zbędne punkty: dwa współliniowe odcinki tego samego rodzaju stają się jednym */
+  function simplify(segs) {
+    let S = segments(graph(segs));
+    for (let again = true; again;) { again = false; const g = graph(S), N = star(g); for (const n of N) if (n.length === 2 && n[0].k === n[1].k && n[0].k !== 'B' && Math.abs(Math.sin(n[0].a - n[1].a)) < 1e-7) { const drop = new Set([n[0].e, n[1].e]); S = segments({ verts: g.verts, edges: g.edges.filter((_, i) => !drop.has(i)) }); S.push({ a: g.verts[n[0].to], b: g.verts[n[1].to], k: n[0].k }); again = true; break; } }
+    return S;
+  }
+  /* Ściany grafu, przeciwnie do ruchu wskazówek zegara */
+  function faces(g) {
+    const N = star(g), used = new Set(), out = [];
+    g.verts.forEach((_, u) => N[u].forEach(h => {
+      if (used.has(u + ',' + h.to)) return; const f = []; let a = u, b = h.to;
+      while (!used.has(a + ',' + b)) { used.add(a + ',' + b); f.push(a); const n = N[b], i = n.findIndex(x => x.to === a), nx = n[(i + n.length - 1) % n.length].to; a = b; b = nx; }
+      if (f.length > 2 && G.area(f.map(i => g.verts[i])) > 1e-12) out.push(f);
+    }));
+    return out;
+  }
+  /* Warunki w wierzchołkach wewnętrznych. Linie pomocnicze (F) się nie liczą. */
+  function check(g) {
+    const N = star(g), out = [];
+    g.verts.forEach((p, i) => {
+      if (N[i].some(n => n.k === 'B')) return; const n = N[i].filter(x => x.k !== 'F'); if (!n.length) return;
+      const angles = n.map((x, j) => { let d = (n[(j + 1) % n.length].a - x.a) * 180 / Math.PI; if (d <= 1e-9) d += 360; return d; }), M = n.filter(x => x.k === 'M').length, V = n.length - M;
+      const odd = angles.filter((_, j) => j % 2 === 0).reduce((s, a) => s + a, 0), even = 360 - odd, kaw = n.length % 2 === 0 && Math.abs(odd - 180) <= .01, mae = Math.abs(M - V) === 2;
+      out.push({ v: i, p, degree: n.length, angles, odd, even, M, V, kawasaki: kaw, maekawa: mae, ok: kaw && mae });
+    });
+    return out;
+  }
+  /* Wzór stanu lekcji: złożone zagięcia jako M/V, tylko zaznaczone jako F */
+  const fromFaces = list => list.map(c => ({ a: c.a, b: c.b, k: c.folded ? (c.now === 'mountain' ? 'M' : 'V') : 'F', mark: c.kind === 'mountain' ? 'M' : 'V', step: c.step }));
+
+  /* --- FOLD 1.1 --- */
+  function toFold(segs, meta = {}) {
+    const g = graph(segs), round = v => +v.toFixed(12) + 0, mark = new Map(segs.filter(s => s.mark).map(s => [s, 1])), O = {
+      file_spec: 1.1, file_creator: 'CappyFoldLab', file_classes: ['singleModel'], frame_title: meta.title || 'CappyFoldLab', frame_classes: ['creasePattern'], frame_attributes: ['2D'], frame_unit: 'unit',
+      vertices_coords: g.verts.map(p => p.map(round)), edges_vertices: g.edges.map(e => [e.u, e.v]), edges_assignment: g.edges.map(e => e.k), faces_vertices: faces(g)
+    };
+    if (mark.size) O['cappy:edges_marked'] = g.edges.map(e => { const m = G.mid(g.verts[e.u], g.verts[e.v]), s = segs.find(s => Math.abs(G.cross(G.sub(s.b, s.a), G.sub(m, s.a))) < 1e-7 && G.dot(G.sub(m, s.a), G.sub(m, s.b)) < 0); return e.k === 'B' || !s ? null : { kind: s.mark, step: s.step }; });
+    if (meta.steps) O['cappy:steps'] = meta.steps; return O;
+  }
+  /* Import: tylko wzór zgięć. Zwraca {segs, notes: [kody uwag]} albo rzuca błąd z polem code. */
+  function fromFold(text) {
+    const bad = code => { const e = new Error(code); e.code = code; return e; }; let O = text;
+    if (typeof text === 'string') { if (text.length > 5e6) throw bad('foldBig'); try { O = JSON.parse(text.replace(/^\uFEFF/, '')); } catch (e) { throw bad('foldJson'); } }
+    if (!O || typeof O !== 'object') throw bad('foldJson');
+    if (!O.vertices_coords && Array.isArray(O.file_frames)) O = O.file_frames.find(f => f && f.vertices_coords && f.edges_vertices) || O;
+    const vs = O.vertices_coords, es = O.edges_vertices, as = O.edges_assignment || []; if (!Array.isArray(vs) || !Array.isArray(es) || vs.length < 3) throw bad('foldEmpty'); if (es.length > 3000) throw bad('foldBig');
+    if (!vs.every(p => Array.isArray(p) && p.length >= 2 && isFinite(p[0]) && isFinite(p[1]) && typeof p[0] === 'number' && typeof p[1] === 'number') || !es.every(e => Array.isArray(e) && e.length === 2 && vs[e[0]] && vs[e[1]])) throw bad('foldBad');
+    if (vs.some(p => Math.abs(p[2] || 0) > 1e-6)) throw bad('fold3d');
+    const X = vs.map(p => p[0]), Y = vs.map(p => p[1]), lo = [Math.min(...X), Math.min(...Y)], w = Math.max(...X) - lo[0], h = Math.max(...Y) - lo[1], k = Math.max(w, h), notes = []; if (!(k > 0)) throw bad('foldEmpty');
+    if (Math.abs(w - h) > 1e-6 * k) notes.push('foldNotSquare'); const at = i => [(vs[i][0] - lo[0]) / k, (vs[i][1] - lo[1]) / k];
+    const segs = []; let odd = false;
+    es.forEach((e, i) => { const t = String(as[i] || 'U').toUpperCase(); if (t === 'B') { const a = at(e[0]), b = at(e[1]); if (![0, 1].some(j => [0, 1].some(v => Math.abs(a[j] - v) < 1e-6 && Math.abs(b[j] - v) < 1e-6))) { if (!notes.includes('foldNotSquare')) notes.push('foldNotSquare'); segs.push({ a, b, k: 'F' }); } return; } if (!'MVF'.includes(t)) odd = true; segs.push({ a: at(e[0]), b: at(e[1]), k: 'MVF'.includes(t) ? t : 'F' }); });
+    if (odd) notes.push('foldUnassigned'); return { segs: segments(graph(segs)), notes, title: typeof O.frame_title === 'string' ? O.frame_title.slice(0, 80) : '' };
+  }
+  F.pattern = { clip, graph, segments, simplify, faces, check, star, fromFaces, toFold, fromFold };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – rysunki wektorowe: wzór zgięć, miniatury 3D, Kapi. Używane na ekranie, w druku i w eksporcie SVG. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, FO = F.fold, n2 = v => String(+(+v).toFixed(2)), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const COL = { valley: '#1455c7', mountain: '#c8291a', flat: '#7b8583', ink: '#2c211a', front: '#f7eedb', rear: '#a9764a' };
+  /* Kreski w mm: dolina – kreskowana, grzbiet – kreska, kropka, kropka, pomocnicza – kropkowana */
+  const DASH = { V: '3.2 1.7', M: '5 1.3 .7 1.3 .7 1.3', F: '.5 1.2' }, KIND = { valley: 'V', mountain: 'M' };
+  const line = (a, b, k, w, col, extra = '') => `<line x1="${n2(a[0])}" y1="${n2(a[1])}" x2="${n2(b[0])}" y2="${n2(b[1])}" stroke="${col || (k === 'V' ? COL.valley : k === 'M' ? COL.mountain : COL.flat)}" stroke-width="${w}" stroke-dasharray="${DASH[k]}"${k === 'F' ? ' stroke-linecap="round"' : ''} ${extra}/>`;
+
+  /* Wzór zgięć w układzie (x0, y0, bok) w mm. list: [{a, b, k, step, now}] */
+  function pattern(list, points, o) {
+    const s = o.size, X = p => [o.x + p[0] * s, o.y + (1 - p[1]) * s], w = o.w || .4, fs = o.font || 4.2; let t = '';
+    if (o.fill) t += `<rect x="${o.x}" y="${o.y}" width="${s}" height="${s}" fill="${o.fill}"/>`; if (o.under) t += o.under(X);
+    if (o.current) for (const c of list) if (c.step === o.current) { const a = X(c.a), b = X(c.b); t += `<line x1="${n2(a[0])}" y1="${n2(a[1])}" x2="${n2(b[0])}" y2="${n2(b[1])}" stroke="#ffc928" stroke-opacity=".75" stroke-width="${w * 5}" stroke-linecap="round"/>`; }
+    for (const c of list) t += line(X(c.a), X(c.b), c.k, c.k === 'F' ? w * .65 : c.step === o.current && o.current ? w * 1.5 : w);
+    t += `<rect x="${o.x}" y="${o.y}" width="${s}" height="${s}" fill="none" stroke="${COL.ink}" stroke-width="${o.border || .5}"/>`;
+    if (o.numbers) { const done = new Map(); for (const c of list) { if (!c.step) continue; const l = G.dist(c.a, c.b), b = done.get(c.step); if (!b || l > b.l) done.set(c.step, { l, c }); } for (const [n, { c }] of done) { const m = X(G.lerp(c.a, c.b, .42 + .035 * (n % 4))); t += `<circle cx="${n2(m[0])}" cy="${n2(m[1])}" r="2.3" fill="#fff" stroke="${COL.ink}" stroke-width=".2"/><text x="${n2(m[0])}" y="${n2(m[1] + 1.1)}" font-size="3.1" text-anchor="middle" fill="${COL.ink}">${n}</text>`; } }
+    const lab = []; for (const [name, p] of Object.entries(points || {})) { const c = X(p); let d = [p[0] < .02 ? -1 : p[0] > .98 ? 1 : .75, p[1] < .02 ? 1 : p[1] > .98 ? -1 : -.8]; if (p[0] < .02 && p[1] > .02 && p[1] < .98) d = [-1, 0]; if (p[0] > .98 && p[1] > .02 && p[1] < .98) d = [1, 0]; if (p[0] > .02 && p[0] < .98 && (p[1] < .02 || p[1] > .98)) d = [0, d[1]]; if (o.labelsIn) d = [p[0] < .02 ? .9 : p[0] > .98 ? -.9 : d[0], p[1] < .02 ? -.9 : p[1] > .98 ? .9 : d[1]]; let q = [c[0] + d[0] * fs * .95, c[1] + d[1] * fs * .95 + fs * .35]; for (let i = 0; i < 4 && lab.some(l => Math.hypot(l[0] - q[0], l[1] - q[1]) < fs * .95); i++) q = [q[0] + fs * .9 * (d[0] > 0 ? 1 : -1), q[1] + (i % 2 ? fs * .5 : 0)]; lab.push(q); t += `<circle cx="${n2(c[0])}" cy="${n2(c[1])}" r="${o.dot || 1}" fill="#fff" stroke="${COL.ink}" stroke-width="${w * .8}"/><text x="${n2(q[0])}" y="${n2(q[1])}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="${COL.ink}" ${o.halo ? `stroke="${o.halo}" stroke-width="${fs * .22}" paint-order="stroke" stroke-linejoin="round"` : ''}>${esc(name)}</text>`; }
+    return t;
+  }
+  /* Zagięcia stanu lekcji do rysunku: wszystkie do kroku upto. Zwykle rodzaj z momentu zginania. */
+  const stateCreases = (faces, upto = Infinity) => FO.joined(FO.creases(faces)).filter(c => c.step <= upto).map(c => ({ a: c.a, b: c.b, step: c.step, folded: c.folded, k: KIND[c.kind] }));
+
+  /* Buźka kapibary w układzie stołu (po ostatnim kroku lekcji „Kapibara z kwadratu”) */
+  const ell = (x, y, rx, ry, r = 0, a = 0, b = 360) => { const o = []; for (let i = 0; i <= 24; i++) { const t = (a + (b - a) * i / 24) * Math.PI / 180, u = rx * Math.cos(t), v = ry * Math.sin(t); o.push([x + u * Math.cos(r) - v * Math.sin(r), y + u * Math.sin(r) + v * Math.cos(r)]); } return o; };
+  const DECOR = { capybara: [{ p: ell(.497, .556, .021, .024, .17), fill: '#6d4526', stroke: '#3f2614' }, { p: ell(.499, .553, .010, .013, .17), fill: '#4a2c18' }, { p: ell(.578, .543, .0115, .0135), fill: '#22160e' }, { p: ell(.5815, .5475, .0038, .0045), fill: '#fff' }, { p: ell(.641, .527, .0055, .0095, .1), fill: '#3f2614' }, { p: ell(.632, .477, .017, .010, .25, 180, 340), stroke: '#3f2614' }] };
+
+  /* Rysunek 3D bez WebGL: rzut równoległy z góry pod kątem, malowanie według warstw. Zwraca {svg, box}. */
+  function fold3d(faces, o = {}) {
+    const dz = o.dz === undefined ? .0012 : o.dz, tilt = o.tilt === undefined ? .86 : o.tilt, s = o.scale || 100, sh = o.shear || 0, X = (p, z = 0) => [(p[0] + sh * p[1]) * s, -(p[1] * tilt + z) * s]; let t = '', B = [1e9, 1e9, -1e9, -1e9]; const see = q => { B = [Math.min(B[0], q[0]), Math.min(B[1], q[1]), Math.max(B[2], q[0]), Math.max(B[3], q[1])]; };
+    const S = faces.slice().sort((a, b) => a.layer - b.layer), top = Math.max(...S.map(f => f.layer)), pts = q => q.map(v => n2(v[0]) + ',' + n2(v[1])).join(' ');
+    S.forEach((f, i) => { const q = FO.world(f).map(p => X(p, f.layer * dz)); q.forEach(see); const shade = f.flipped ? ['#a9764a', '#b07d50', '#a27045', '#b5845a'][i % 4] : ['#f7eedb', '#f3e8d1', '#f9f2e3', '#efe3c9'][i % 4]; t += `<polygon points="${pts(q)}" fill="${o.shade ? shade : f.flipped ? COL.rear : COL.front}" stroke="${o.stroke || '#4b3423'}" stroke-width="${o.w || .5}" stroke-linejoin="round"/>`; if (o.creases !== false) f.paper.forEach((a, k) => { const g = f.tags[k]; if (!g || g.step === o.hide) return; const b = f.paper[(k + 1) % f.paper.length], A = X(G.apply(f.T, a), f.layer * dz), C = X(G.apply(f.T, b), f.layer * dz), kind = f.flipped ? FO.OTHER[g.kind] : g.kind; if (g.step === o.current) t += line(A, C, KIND[kind], (o.w || .5) * 1.7, f.flipped ? (kind === 'valley' ? '#d8ecff' : '#ffd9cc') : null); }); });
+    for (const d of o.decor || []) { const q = d.p.map(p => X(p, top * dz)); t += d.fill ? `<polygon points="${pts(q)}" fill="${d.fill}"${d.stroke ? ` stroke="${d.stroke}" stroke-width="${s * .005}"` : ''}/>` : `<polyline points="${pts(q)}" fill="none" stroke="${d.stroke}" stroke-width="${s * .008}" stroke-linecap="round"/>`; }
+    if (o.arrow) { const { from, to, kind } = o.arrow, a = X(from), b = X(to), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > s * .04) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - Math.max(l * .32, s * .08) * (kind === 'valley' ? 1 : -1)], u = G.mul(G.sub(b, m), 1 / G.dist(b, m)), h = s * .055, e = G.sub(b, G.mul(u, h * .7)), v = [-u[1], u[0]], c = o.arrowColor || '#1b1410'; [m, a, b].forEach(see); t += `<path d="M${pts([a])} Q${pts([m])} ${pts([e])}" fill="none" stroke="${c}" stroke-width="${s * .014}" ${kind === 'mountain' ? `stroke-dasharray="${s * .035} ${s * .02}"` : ''}/><polygon points="${pts([b, G.add(G.sub(b, G.mul(u, h)), G.mul(v, h * .5)), G.sub(G.sub(b, G.mul(u, h)), G.mul(v, h * .5))])}" fill="${kind === 'mountain' ? '#fff' : c}" stroke="${c}" stroke-width="${s * .009}"/>`; } }
+    for (const [name, p] of o.points || []) { const c = X(p, top * dz), m = o.center || [.5, .5], d = G.sub(c, X(m)), l = Math.hypot(...d) || 1, q = [c[0] + d[0] / l * s * .07, c[1] + d[1] / l * s * .07]; see([q[0] - s * .04, q[1] - s * .04]); see([q[0] + s * .04, q[1] + s * .04]); t += `<circle cx="${n2(c[0])}" cy="${n2(c[1])}" r="${s * .013}" fill="#fff" stroke="#1b1410" stroke-width="${s * .006}"/><text x="${n2(q[0])}" y="${n2(q[1] + s * .028)}" text-anchor="middle" font-size="${s * .085}" font-weight="700" fill="#1b1410" stroke="#fff" stroke-width="${s * .018}" paint-order="stroke" stroke-linejoin="round">${esc(name)}</text>`; }
+    return { svg: t, box: B };
+  }
+  const wrap = (r, pad, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(r.box[0] - pad)} ${n2(r.box[1] - pad)} ${n2(r.box[2] - r.box[0] + 2 * pad)} ${n2(r.box[3] - r.box[1] + 2 * pad)}" ${attrs}>${r.svg}</svg>`;
+
+  /* Kto się rusza i dokąd: strzałka kroku. Punkty z aksjomatu, a gdy ich nie ma, punkt move. */
+  function arrow(step, S) {
+    const tr = S.tr; if (!tr || tr.open) return null; const a = step.axiom || {}, names = [a.n === 2 ? a.p1 : a.n === 5 || a.n === 6 ? a.p1 : a.n === 7 ? a.p : null, a.n === 2 ? a.p2 : null, step.move].filter(Boolean);
+    for (const nm of names) { const p = S.points[nm]; for (let i = 0; i < tr.before.length; i++) if (tr.moving[i] && G.inside(tr.before[i].paper, p, -1e-9)) { const w = G.apply(tr.before[i].T, p); if (Math.abs(G.side(tr.L, w)) > 1e-6) return { name: nm, paper: p, i, from: w, to: G.apply(tr.after[i].T, p), kind: tr.kind }; } }
+    return null;
+  }
+  /* Punkty ważne w kroku, w położeniu dla podanych ścian */
+  function stepPoints(step) { const s = new Set(), a = step.axiom || {}, add = v => { for (const m of String(v).match(/[A-Z]/g) || []) s.add(m); }; for (const k of ['p', 'p1', 'p2']) if (a[k]) add(a[k]); for (const k of ['l', 'l1', 'l2']) if (a[k]) add(a[k].replace(/^k\d+/, '')); (step.newPoints || []).forEach(p => s.add(p.name)); if (step.question) for (const [k, v] of Object.entries(step.question.measure)) if (!['kind', 'of'].includes(k) && v !== 'max') add(v); else if (Array.isArray(v)) v.forEach(add); (step.segments || []).forEach(add); return [...s]; }
+
+  let kapiState = null; const kapiFaces = () => kapiState || (kapiState = FO.run(F.lessons.find(l => l.id === 'capybara')).at(-1).faces);
+  const kapi = (attrs = '') => wrap(fold3d(kapiFaces(), { tilt: 1, dz: 0, scale: 200, shade: true, creases: false, decor: DECOR.capybara, w: .9 }), 3, attrs);
+  F.draw = { COL, DASH, pattern, stateCreases, fold3d, wrap, arrow, stepPoints, DECOR, kapi, esc, n2, line };
+})(typeof window === 'undefined' ? globalThis.CFL : window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – teksty PL/EN. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const D = {
+    lessons: ['Lekcje', 'Lessons'], editor: ['Edytor wzoru', 'Pattern editor'], print: ['Druk', 'Print'], full: ['Pełny ekran', 'Full screen'], langName: ['English', 'Polski'], skip: ['Przejdź do treści', 'Skip to content'],
+    heroT: ['Zegnij, zmierz, uzasadnij', 'Fold, measure, explain'], heroP: ['Uczniowie składają kwadrat z kartki. Ekran pokazuje ten sam krok w 3D i liczy kąty, długości, pola i warstwy.', 'Students fold a paper square. The screen shows the same step in 3D and works out angles, lengths, areas and layers.'],
+    grade: ['Klasa', 'Grade'], all: ['Wszystkie', 'All'], hs: ['LO', '9–12'], hsLong: ['szkoła średnia', 'high school'], min: ['min', 'min'], stepsN: ['kroków', 'steps'], open: ['Otwórz lekcję', 'Open lesson'], printIt: ['Drukuj materiały', 'Print materials'], none: ['Brak lekcji dla tej klasy.', 'No lessons for this grade.'],
+    step: ['Krok', 'Step'], of: ['z', 'of'], start: ['Przygotowanie', 'Getting ready'], startT: ['Wytnij kwadrat i połóż go nadrukiem do góry. Róg A leży na dole po lewej.', 'Cut out the square and lay it printed side up. Corner A is at the bottom left.'], begin: ['Zacznij', 'Start'], axiom: ['Aksjomat', 'Axiom'], unfold: ['Rozłożenie kartki', 'Unfolding'], prev: ['Poprzedni krok', 'Previous step'], next: ['Następny krok', 'Next step'], play: ['Pokaż zgięcie jeszcze raz', 'Show the fold again'], pause: ['Zatrzymaj', 'Pause'], angleOfFold: ['Kąt zgięcia', 'Fold angle'], done: ['Koniec lekcji. Rozłóż model i obejrzyj wzór zgięć.', 'End of the lesson. Unfold the model and look at the crease pattern.'], goal: ['Cel lekcji', 'Lesson goal'],
+    valley: ['dolina', 'valley'], mountain: ['grzbiet', 'mountain'], helper: ['pomocnicza', 'helper'], valleyT: ['zgięcie do siebie', 'fold towards you'], mountainT: ['zgięcie od siebie', 'fold away from you'], pattern2d: ['Wzór zgięć', 'Crease pattern'], view: ['Widok', 'View'], vTop: ['Z góry', 'Top'], vSide: ['Z boku', 'Side'], vTilt: ['Ukośnie', 'Tilted'], xray: ['Przezroczyste warstwy', 'See-through layers'], xrayS: ['Prześwit', 'See-through'], spread: ['Rozsuń warstwy', 'Spread layers'], spreadS: ['Rozsuń', 'Spread'], zoomIn: ['Przybliż', 'Zoom in'], zoomOut: ['Oddal', 'Zoom out'], measure: ['Pomiar', 'Measure'],
+    mAngle: ['Kąt', 'Angle'], mLength: ['Długość', 'Length'], mArea: ['Pole ściany', 'Face area'], mOutline: ['Pole całości', 'Total area'], mPerim: ['Obwód', 'Perimeter'], mLayers: ['Warstwy', 'Layers'], mClear: ['Wyczyść', 'Clear'],
+    hAngle: ['Wskaż dwie krawędzie lub zagięcia.', 'Pick two edges or creases.'], hAngle2: ['Teraz wskaż drugą krawędź.', 'Now pick the second edge.'], hLength: ['Wskaż dwa punkty albo jedną krawędź.', 'Pick two points or one edge.'], hLength2: ['Teraz wskaż drugi punkt.', 'Now pick the second point.'], hArea: ['Wskaż ścianę papieru.', 'Pick a paper face.'], hLayers: ['Wskaż miejsce na modelu.', 'Pick a place on the model.'], hOutline: ['Pole całego obrysu jako część kwadratu.', 'Area of the whole outline as a part of the square.'], hPerim: ['Obwód obrysu. Bok kwadratu ma długość 1.', 'Perimeter of the outline. The side of the square is 1.'], noFlat: ['Najpierw dokończ zgięcie.', 'Finish the fold first.'],
+    ask: ['Kapi pyta', 'Kapi asks'], reveal: ['Odkryj odpowiedź', 'Reveal the answer'], hide: ['Ukryj odpowiedź', 'Hide the answer'], appSays: ['Pomiar aplikacji', 'App measurement'], mmPrint: ['mm na wydruku', 'mm on the printout'], ofSquare: ['pola kwadratu', 'of the square'], ofSide: ['boku', 'of the side'], layer1: ['warstwa', 'layer'], layer2: ['warstwy', 'layers'], layer5: ['warstw', 'layers'], face: ['ściana', 'face'], edge: ['krawędź', 'edge'], point: ['punkt', 'point'], save: ['Zapisz', 'Save'], savePng: ['Widok 3D jako PNG', '3D view as PNG'], saveSvg: ['Wzór zgięć jako SVG', 'Crease pattern as SVG'], saveFold: ['Wzór zgięć jako FOLD', 'Crease pattern as FOLD'], toEditor: ['Otwórz wzór w edytorze', 'Open pattern in the editor'], keys: ['Skróty klawiszy', 'Keyboard shortcuts'],
+    noGl: ['Widok 3D nie działa', '3D view is not available'], noGlD: ['Rysunek złożonej kartki', 'Drawing of the folded sheet'], noGlP: ['Ta przeglądarka nie ma włączonego WebGL. Lekcja działa dalej: obok widać wzór zgięć, a poniżej rysunek złożonej kartki. Włącz przyspieszanie grafiki albo użyj aktualnej przeglądarki Chrome, Edge, Firefox lub Safari.', 'WebGL is not enabled in this browser. The lesson still works, with the crease pattern on the side and a drawing of the folded sheet below. Turn on graphics acceleration or use a current version of Chrome, Edge, Firefox or Safari.'],
+    edT: ['Edytor wzoru zgięć', 'Crease pattern editor'], tool: ['Narzędzie', 'Tool'], tV: ['Dolina', 'Valley'], tM: ['Grzbiet', 'Mountain'], tF: ['Pomocnicza', 'Helper'], tZ: ['Zmień rodzaj', 'Change type'], tE: ['Usuń', 'Delete'], grid: ['Siatka', 'Grid'], undo: ['Cofnij', 'Undo'], redo: ['Ponów', 'Redo'], clear: ['Wyczyść', 'Clear'], imp: ['Wczytaj FOLD', 'Open FOLD'], expF: ['Zapisz FOLD', 'Save FOLD'], expS: ['Zapisz SVG', 'Save SVG'], prP: ['Drukuj wzór', 'Print pattern'], sample: ['Gotowe wzory', 'Ready patterns'], choose: ['Wybierz…', 'Choose…'], sCross: ['Zgięcie na cztery', 'Folded in quarters'], sFix: ['Zadanie: napraw wierzchołek', 'Task: fix the vertex'], sKite: ['Wierzchołek 22,5°', '22.5° vertex'],
+    edHint: ['Przeciągnij od punktu do punktu, żeby narysować zgięcie.', 'Drag from point to point to draw a crease.'], edHintZ: ['Kliknij zgięcie, żeby zmienić jego rodzaj.', 'Click a crease to change its type.'], edHintE: ['Kliknij zgięcie, żeby je usunąć.', 'Click a crease to delete it.'], edKeys: ['Klawiatura: strzałki przesuwają kursor, Enter zaczyna i kończy linię, Esc przerywa.', 'Keyboard: arrows move the cursor, Enter starts and ends a line, Esc cancels.'], verts: ['Wierzchołki', 'Vertices'], noVerts: ['Nie ma jeszcze wierzchołka wewnątrz kartki. Narysuj zgięcia, które się spotykają.', 'There is no vertex inside the sheet yet. Draw creases that meet.'], vOk: ['da się złożyć na płasko', 'folds flat'], vBad: ['nie da się złożyć na płasko', 'does not fold flat'], kaw: ['Kawasaki', 'Kawasaki'], mae: ['Maekawa', 'Maekawa'], kawT: ['Co drugi kąt ma się sumować do 180°.', 'Every other angle should add up to 180°.'], maeT: ['Liczba grzbietów i dolin ma się różnić o 2.', 'Mountain and valley counts should differ by 2.'], oddDeg: ['Liczba zgięć w wierzchołku jest nieparzysta.', 'The number of creases at the vertex is odd.'], mv: ['grzbiety', 'mountains'], vv: ['doliny', 'valleys'], np: ['Spełnione warunki we wszystkich wierzchołkach nie gwarantują, że cały wzór da się złożyć. Ogólne sprawdzenie jest bardzo trudne obliczeniowo (NP-trudne).', 'Meeting the conditions at every vertex does not guarantee that the whole pattern folds. The general check is computationally very hard (NP-hard).'], allOk: ['wierzchołków spełnia oba warunki', 'vertices meet both conditions'],
+    foldJson: ['To nie jest plik FOLD. Wybierz plik .fold albo .json z wzorem zgięć.', 'This is not a FOLD file. Choose a .fold or .json file with a crease pattern.'], foldEmpty: ['W pliku nie ma wzoru zgięć.', 'The file has no crease pattern.'], foldBad: ['Plik ma uszkodzone punkty lub krawędzie, więc nie został wczytany.', 'The file has damaged points or edges, so it was not opened.'], foldBig: ['Wzór jest za duży. Edytor przyjmuje do 3000 krawędzi.', 'The pattern is too large. The editor accepts up to 3000 edges.'], fold3d: ['Plik opisuje model 3D. Edytor wczytuje tylko płaskie wzory zgięć.', 'The file describes a 3D model. The editor only opens flat crease patterns.'], foldNotSquare: ['Kartka w pliku nie jest kwadratem. Jej obrys jest teraz linią pomocniczą.', 'The sheet in the file is not a square. Its outline is now a helper line.'], foldUnassigned: ['Linie bez rodzaju są teraz pomocnicze.', 'Lines without a type are now helper lines.'], loaded: ['Wczytano wzór.', 'Pattern opened.'], saved: ['Zapisano plik', 'File saved'], pngFail: ['Nie udało się zapisać obrazu. Spróbuj ponownie.', 'The image could not be saved. Try again.'],
+    prT: ['Materiały do druku', 'Printables'], sheet: ['Arkusz', 'Sheet'], shSquare: ['Kwadrat 180 mm', '180 mm square'], shCard: ['Karta zadań', 'Worksheet'], shTpl: ['Szablon do papieru 15 cm', 'Template for 15 cm paper'], variant: ['Linie na kwadracie', 'Lines on the square'], vBlank: ['Tylko obrys i rogi (odkrywczy)', 'Outline and corners only (discovery)'], vAll: ['Wszystkie zgięcia (prowadzony)', 'All creases (guided)'], vTo: ['Zgięcia do kroku', 'Creases up to step'], nums: ['Numery kroków przy liniach', 'Step numbers next to lines'], easy: ['Więcej rysunków, mniej tekstu', 'More pictures, less text'], doPrint: ['Drukuj', 'Print'], scaleNote: ['W oknie druku ustaw skalę 100% (rozmiar rzeczywisty). Odcinek kontrolny ma mieć 100 mm.', 'Set the scale to 100% (actual size) in the print window. The check line should be 100 mm long.'], check100: ['Odcinek kontrolny 100 mm', 'Check line: 100 mm'], name: ['Imię', 'Name'], klass: ['Klasa', 'Class'], date: ['Data', 'Date'], cut: ['Wytnij po obrysie', 'Cut along the outline'], hyp: ['Moja hipoteza', 'My guess'], prot: ['Mój pomiar', 'My measurement'], app: ['Pomiar aplikacji', 'App measurement'], why: ['Uzasadnienie', 'Explanation'], tplP: ['Połóż papier 15 × 15 cm na kwadracie i przenieś kreski z brzegów. Liczby to odległości w mm od rogu A lub B (w pionie) i od rogu A lub D (w poziomie).', 'Lay 15 × 15 cm paper on the square and copy the marks from the edges. Numbers are distances in mm from corner A or B (vertical) and from A or D (horizontal).'], fromEditor: ['Wzór z edytora', 'Pattern from the editor'], lesson: ['Lekcja', 'Lesson'], finished: ['Gotowe', 'Finished'], side1: ['bok = 1', 'side = 1'],
+    kNext: ['następny / poprzedni krok', 'next / previous step'], kPlay: ['pokaż zgięcie jeszcze raz', 'show the fold again'], kO: ['odkryj lub ukryj odpowiedź', 'reveal or hide the answer'], kM: ['pomiar', 'measure'], kT: ['widok z góry, z boku, ukośnie', 'top, side, tilted view'], kX: ['przezroczyste warstwy', 'see-through layers'], kPm: ['przybliż, oddal', 'zoom in, out'], kArr: ['obracanie modelu', 'rotate the model'], close: ['Zamknij', 'Close'], menu: ['Więcej', 'More'], licence: ['Licencja MIT', 'MIT licence']
+  };
+  let lang = 'pl'; try { const q = /[?&]lang=(pl|en)/.exec(location.search), s = localStorage.getItem('cappyfoldlab.lang'); lang = q ? q[1] : s || (/^pl/i.test(navigator.language || 'pl') ? 'pl' : 'en'); } catch (e) { /* brak pamięci przeglądarki */ } if (lang !== 'en') lang = 'pl';
+  F.t = k => D[k] ? D[k][lang === 'pl' ? 0 : 1] : k; F.tr = o => typeof o === 'string' ? o : o[lang]; F.dict = D;
+  Object.defineProperty(F, 'lang', { get: () => lang, set: v => { lang = v === 'en' ? 'en' : 'pl'; F.store.set('lang', lang); } });
+  F.store = { get(k, d) { try { const v = localStorage.getItem('cappyfoldlab.' + k); return v === null ? d : k === 'lang' ? v : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('cappyfoldlab.' + k, k === 'lang' ? v : JSON.stringify(v)); } catch (e) { /* pełna lub wyłączona pamięć */ } } };
+})(window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – własny mały renderer WebGL 1: papier z dwiema stronami, linie zgięć, mata z podziałką, cień. Bez bibliotek. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, FO = F.fold, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+  /* Kamera krążąca. pitch 90° to widok z góry. Zwraca macierz i funkcje rzutowania. */
+  function camera(c, w, h) {
+    const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch), cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), back = [sy * cp, -cy * cp, sp], right = [cy, sy, 0], up = crs(back, right), f = 1 / Math.tan(c.fov / 2), asp = w / h, top = c.top || 0, bot = c.bot || 0, vis = Math.max(.3, 1 - (top + bot) / h), sh = (bot - top) / h, d = c.dist * Math.max(1 / vis, 1 / asp), eye = c.target.map((v, i) => v + back[i] * d), n = Math.max(.02, d - 3), z = d + 6;
+    const V = p => { const q = sub(p, eye); return [dt(q, right), dt(q, up), dt(q, back)]; }, a = f / asp, A = -(z + n) / (z - n), B = -2 * z * n / (z - n), e = [dt(eye, right), dt(eye, up), dt(eye, back)];
+    const m = new Float32Array([a * right[0], f * up[0] - sh * back[0], A * back[0], -back[0], a * right[1], f * up[1] - sh * back[1], A * back[1], -back[1], a * right[2], f * up[2] - sh * back[2], A * back[2], -back[2], -a * e[0], -f * e[1] + sh * e[2], -A * e[2] + B, e[2]]);
+    const project = p => { const q = V(p); return [(a * q[0] / -q[2] + 1) / 2 * w, (1 - sh - f * q[1] / -q[2]) / 2 * h, -q[2]]; };
+    const ray = (x, y) => { const nx = (x / w * 2 - 1) / a, ny = (1 - y / h * 2 - sh) / f; return { o: eye, d: unit([0, 1, 2].map(i => right[i] * nx + up[i] * ny - back[i])) }; };
+    return { m, eye, back, right, up, project, ray };
+  }
+
+  const VS = `attribute vec3 p;attribute vec3 n;attribute vec4 q;uniform mat4 m;varying vec3 vn,vp;varying vec4 vq;void main(){vn=n;vp=p;vq=q;gl_Position=m*vec4(p,1.);}`;
+  /* q: papier – (x, y, 0, blask), linie – (długość, w poprzek 0…1, rodzaj, strona 0/1) */
+  const FS_PAPER = `precision highp float;varying vec3 vn,vp;varying vec4 vq;uniform vec3 eye,front,rear;uniform float alpha;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 n=normalize(vn),v=normalize(eye-vp);float s=dot(n,v);vec3 N=s<0.?-n:n;vec3 c=s<0.?rear:front;float l=.70+.30*max(0.,dot(N,normalize(vec3(-.45,.35,.85))));
+float g=ns(vq.xy*vec2(210.,34.))*.5+ns(vq.xy*vec2(46.,250.))*.5;c*=l*(.965+.07*g);c+=vq.w*vec3(.10,.09,.05);gl_FragColor=vec4(c*alpha,alpha);}`;
+  const FS_LINE = `precision highp float;varying vec3 vn,vp;varying vec4 vq;uniform float alpha,thick;uniform vec3 edge;
+void main(){float t=vq.z,a=1.;vec3 c=edge;float back=vq.w;float cur=step(9.5,t);t=mod(t,10.);
+if(t<.5){if(vq.y>.55)discard;}else if(t<1.5){if(mod(vq.x,.042)>.026)discard;c=back>.5?vec3(.80,.92,1.):vec3(.07,.33,.78);}else if(t<2.5){float x=mod(vq.x,.066);if((x>.030&&x<.039)||(x>.045&&x<.054)||x>.060)discard;c=back>.5?vec3(1.,.86,.80):vec3(.80,.16,.10);}
+if(cur<.5&&t>.5){if(vq.y>.62)discard;}gl_FragColor=vec4(c*alpha,alpha);}`;
+  const FS_MAT = `#ifdef GL_OES_standard_derivatives
+#extension GL_OES_standard_derivatives : enable
+#endif
+precision highp float;varying vec3 vn,vp;varying vec4 vq;uniform vec3 mat,ink,bg;
+float ln(vec2 p,float s,float w){vec2 q=p/s;vec2 d=abs(fract(q-.5)-.5);
+#ifdef GL_OES_standard_derivatives
+vec2 f=max(fwidth(q),vec2(1e-5));
+#else
+vec2 f=vec2(.02);
+#endif
+vec2 a=1.-smoothstep(vec2(w/s),vec2(w/s)+f*1.2,d);vec2 k=clamp(.35/f,0.,1.);a*=k;return max(a.x,a.y);}
+void main(){vec2 p=vp.xy;float r=length(p-vec2(.5));float a=ln(p,1./18.,.0006)*.20;a=max(a,ln(p,5./18.,.0012)*.42);vec3 c=mix(mat,ink,a);c=mix(c,bg,smoothstep(1.1,3.4,r));gl_FragColor=vec4(c,1.);}`;
+  const FS_SHADOW = `precision mediump float;varying vec3 vn,vp;varying vec4 vq;uniform float alpha;void main(){gl_FragColor=vec4(0.,.03,.03,1.)*alpha;}`;
+
+  const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255);
+  class Renderer {
+    constructor(canvas) {
+      this.c = canvas; const g = this.g = canvas.getContext('webgl', { antialias: true, alpha: false, stencil: true, powerPreference: 'low-power' }) || canvas.getContext('experimental-webgl', { antialias: true, alpha: false, stencil: true });
+      if (!g) throw new Error('webgl'); this.lost = false; this.setup();
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; }); canvas.addEventListener('webglcontextrestored', () => { this.setup(); this.lost = false; if (this.onrestore) this.onrestore(); });
+    }
+    setup() {
+      const g = this.g; g.getExtension('OES_standard_derivatives');
+      const prog = fs => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, fs]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS) && !g.isContextLost()) throw new Error('webgl: ' + g.getShaderInfoLog(h)); g.attachShader(p, h); } ['p', 'n', 'q'].forEach((n, i) => g.bindAttribLocation(p, i, n)); g.linkProgram(p); const u = {}; return { p, u: n => u[n] || (u[n] = g.getUniformLocation(p, n)) }; };
+      this.P = { paper: prog(FS_PAPER), line: prog(FS_LINE), mat: prog(FS_MAT), shadow: prog(FS_SHADOW) }; this.buf = g.createBuffer(); this.size = 0;
+    }
+    resize() { const r = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(this.c.clientWidth * r)), h = Math.max(2, Math.round(this.c.clientHeight * r)); if (this.c.width !== w || this.c.height !== h) { this.c.width = w; this.c.height = h; } }
+    /* mesh: {faces: [{poly3, paper, n, glow, tags, key}], links: [...]} – patrz build() */
+    draw(mesh, cam, o) {
+      if (this.lost) return; const g = this.g, w = this.c.width, h = this.c.height, C = camera(cam, w, h), th = o.theme, bg = hex(th.bg); g.viewport(0, 0, w, h); g.clearColor(...bg, 1); g.clearStencil(0); g.disable(g.CULL_FACE); g.depthMask(true); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.disable(g.BLEND);
+      const use = P => { g.useProgram(P.p); g.uniformMatrix4fv(P.u('m'), false, C.m); return P; }, send = a => { g.bindBuffer(g.ARRAY_BUFFER, this.buf); g.bufferData(g.ARRAY_BUFFER, a, g.DYNAMIC_DRAW);[3, 3, 4].reduce((off, k, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, k, g.FLOAT, false, 40, off); return off + k * 4; }, 0); return a.length / 10; };
+      const above = C.back[2] > .02;
+      if (above) {
+        let P = use(this.P.mat); g.uniform3fv(P.u('mat'), hex(th.mat)); g.uniform3fv(P.u('ink'), hex(th.ink)); g.uniform3fv(P.u('bg'), bg); const z = -.004, R = 6, q = [[-R, -R], [R, -R], [R, R], [-R, -R], [R, R], [-R, R]].flatMap(p => [p[0] + .5, p[1] + .5, z, 0, 0, 1, 0, 0, 0, 0]); g.drawArrays(g.TRIANGLES, 0, send(new Float32Array(q)));
+        /* cień: kilka rzutów z lekko przesuniętym światłem; szablon pilnuje, żeby nakładki nie ciemniały podwójnie */
+        P = use(this.P.shadow); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); g.enable(g.STENCIL_TEST); const N = 7; g.uniform1f(P.u('alpha'), .055);
+        for (let k = 0; k < N; k++) { const a = k * 2 * Math.PI / N, r = k ? 1 : 0, lx = .30 + r * .10 * Math.cos(a), ly = -.24 + r * .10 * Math.sin(a), ox = .006 * r * Math.cos(a) + .006, oy = .006 * r * Math.sin(a) - .005, v = []; for (const f of mesh.faces) for (let i = 1; i + 1 < f.p3.length; i++) for (const p of [f.p3[0], f.p3[i], f.p3[i + 1]]) v.push(p[0] + p[2] * lx + ox, p[1] + p[2] * ly + oy, -.0035, 0, 0, 1, 0, 0, 0, 0); g.stencilFunc(g.NOTEQUAL, k + 1, 255); g.stencilOp(g.KEEP, g.KEEP, g.REPLACE); g.drawArrays(g.TRIANGLES, 0, send(new Float32Array(v))); }
+        g.disable(g.STENCIL_TEST); g.disable(g.BLEND); g.depthMask(true);
+      }
+      const faces = mesh.faces, tri = (list, out) => { for (const f of list) for (let i = 1; i + 1 < f.p3.length; i++) for (const k of [0, i, i + 1]) { const p = f.p3[k], q = f.paper[k]; out.push(p[0], p[1], p[2], f.n[0], f.n[1], f.n[2], q[0], q[1], 0, f.glow || 0); } return new Float32Array(out); };
+      const paper = a => { const P = use(this.P.paper); g.uniform3fv(P.u('eye'), C.eye); g.uniform3fv(P.u('front'), hex(th.front)); g.uniform3fv(P.u('rear'), hex(th.rear)); g.uniform1f(P.u('alpha'), a); }, lines = a => { const P = use(this.P.line); g.uniform3fv(P.u('edge'), hex(th.edge)); g.uniform1f(P.u('alpha'), a); };
+      const links = mesh.links.flat().map(l => ({ p3: l, paper: [[0, 0], [1, 0], [1, 1], [0, 1]], n: unit(crs(sub(l[1], l[0]), sub(l[2], l[0]))) }));
+      if (!o.xray) { paper(1); g.drawArrays(g.TRIANGLES, 0, send(tri(faces.concat(links), []))); lines(1); g.drawArrays(g.TRIANGLES, 0, send(strips(faces, o))); }
+      else { /* przezroczyste warstwy: od najdalszej do najbliższej, bez zapisu głębokości */
+        g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.disable(g.DEPTH_TEST); const S = order(faces, C, mesh); for (const f of S) { paper(.30); g.drawArrays(g.TRIANGLES, 0, send(tri([f], []))); lines(.85); g.drawArrays(g.TRIANGLES, 0, send(strips([f], o))); } g.enable(g.DEPTH_TEST);
+      }
+      this.cam = C; return C;
+    }
+  }
+  /* Kolejność malowania: w obrębie części ruchomej i nieruchomej decydują warstwy, a między nimi rodzaj zgięcia */
+  function order(faces, C, mesh) {
+    const up = n => dt(n, C.back) >= 0 ? 1 : -1, still = faces.filter(f => !f.moving), mov = faces.filter(f => f.moving), srt = L => { if (!L.length) return L; const f = L[0], s = up(f.n) * (f.flipped ? -1 : 1); return L.slice().sort((a, b) => s * (a.layer - b.layer)); }, s = srt(still), m = srt(mov);
+    return (mesh.kind === 'mountain') === (C.back[2] >= 0) ? m.concat(s) : s.concat(m);
+  }
+  /* Linie jako paski w płaszczyźnie ściany, osobno po obu stronach papieru: dolina z przodu jest grzbietem z tyłu */
+  function strips(faces, o) {
+    const out = [], K = { valley: 1, mountain: 2 };
+    for (const f of faces) f.paper.forEach((a, i) => {
+      const j = (i + 1) % f.paper.length, b = f.paper[j], l = G.dist(a, b); if (l < 1e-6) return; const u = G.mul(G.sub(b, a), 1 / l), t = f.solid[i] || (o.thick && f.tags[i] && f.tags[i].step === o.current) ? null : f.tags[i], cur = t && t.step === o.current, w = (o.line || .0042) * (cur ? 1.5 : 1), inn = [-u[1] * w, u[0] * w], can = u[0] > 1e-9 || (Math.abs(u[0]) <= 1e-9 && u[1] > 0) ? u : G.mul(u, -1), sa = G.dot(a, can) + 9, sb = G.dot(b, can) + 9;
+      const P = [f.pos(a), f.pos(b), f.pos(G.add(b, inn)), f.pos(G.add(a, inn))];
+      for (const side of [0, 1]) { const k = (side ? -1 : 1) * o.eps * .22, ty = t ? K[side ? FO.OTHER[t.kind] : t.kind] + (cur ? 10 : 0) : 0, v = P.map(p => [p[0] + f.n[0] * k, p[1] + f.n[1] * k, p[2] + f.n[2] * k]), q = [[sa, 0], [sb, 0], [sb, 1], [sa, 1]]; for (const c of [0, 1, 2, 0, 2, 3]) out.push(v[c][0], v[c][1], v[c][2], f.n[0], f.n[1], f.n[2], q[c][0], q[c][1], ty, side); }
+    });
+    return new Float32Array(out);
+  }
+  /* Klatka modelu → siatka. Model jest podnoszony tak, żeby nic nie weszło w matę (przy grzbiecie kartkę unosi się ze stołu). */
+  function build(fr, eps, opt = {}) {
+    let lo = Infinity; const faces = fr.items.map(it => { const f = it.draw || it.f, p3 = f.paper.map(it.pos); for (const p of p3) lo = Math.min(lo, p[2]); return { it, f, p3, paper: f.paper, tags: f.tags, layer: it.f.layer, flipped: it.f.flipped, moving: !!it.moving, solid: [], glow: it.moving && opt.glow ? opt.glow : 0 }; });
+    for (const f of faces) { f.p3 = f.p3.map(p => [p[0], p[1], p[2] - lo]); f.pos = p => { const q = f.it.pos(p); return [q[0], q[1], q[2] - lo]; }; let n = [0, 0, 0]; const c = f.p3; for (let i = 1; i + 1 < c.length; i++) { const k = crs(sub(c[i], c[0]), sub(c[i + 1], c[0])); n = n.map((v, j) => v + k[j]); } f.n = unit(n); }
+    const links = [], src = faces.map(f => f.f); if (!src.edges || true) for (const e of cachedEdges(src)) { const [s, r] = e, a = faces[s.k], b = faces[r.k]; if (!G.sameT(a.it.f.T, b.it.f.T)) a.solid[s.i] = b.solid[r.i] = true; const n = a.paper.length, p = a.p3[s.i], q = a.p3[(s.i + 1) % n], x = b.pos(a.paper[s.i]), y = b.pos(a.paper[(s.i + 1) % n]); const gap = Math.max(Math.hypot(...sub(p, x)), Math.hypot(...sub(q, y))); if (gap > 1e-5) { /* grzbiet zgięcia wybrzuszony na zewnątrz: im więcej warstw obejmuje, tym dalej sięga, więc zagnieżdżone zgięcia się nie pokrywają */ const u = unit(sub(q, p)), oa = crs(u, a.n), ob = crs(u, b.n), h = .35 * gap / (1 + 5 * gap) / 2, m = (v, w) => v.map((c, j) => (c + w[j]) / 2 + (oa[j] - ob[j]) * h), mp = m(p, x), mq = m(q, y); links.push([[q, p, mp, mq], [mq, mp, x, y]]); } }
+    return { faces, links, kind: fr.kind, lift: -lo };
+  }
+  let memo = { src: null, list: null };
+  function cachedEdges(src) { if (memo.src && memo.src.length === src.length && src.every((f, i) => f === memo.src[i])) return memo.list; const no = new Map(src.map((f, i) => [f, i])); memo = { src, list: FO.edges(src).list.filter(e => e.sides.length === 2).map(e => e.sides.map(s => ({ k: no.get(s.f), i: s.i }))) }; return memo.list; }
+  /* Pierwsza trafiona ściana i punkt kartki */
+  function pick(mesh, ray) {
+    let best = null, n = 0; for (const f of mesh.faces) { const d = dt(ray.d, f.n); if (Math.abs(d) < 1e-9) continue; const t = dt(sub(f.p3[0], ray.o), f.n) / d; if (t < 0) continue; const h = ray.o.map((v, i) => v + ray.d[i] * t); const a = f.p3[0], e1 = unit(sub(f.p3[1], a)), e2 = crs(f.n, e1), Q = f.p3.map(p => { const v = sub(p, a); return [dt(v, e1), dt(v, e2)]; }), v = sub(h, a); if (!G.inside(Q, [dt(v, e1), dt(v, e2)])) continue; n++; if (!best || t < best.t) best = { t, f, h }; } if (best) best.count = n; return best;
+  }
+  F.gl = { Renderer, camera, build, pick, order, v3: { sub, crs, dt, unit } };
+})(window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – scena lekcji: kamera, klatki zgięcia, podpisy i pomiary nad widokiem 3D. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, FO = F.fold, ME = F.measure, D = F.draw, t = F.t, EPS = .002, NS = 'http://www.w3.org/2000/svg';
+  const THEME = { bg: '#0b3934', mat: '#12574e', ink: '#9fdccb', front: '#f8efdc', rear: '#ad7a4d', edge: '#3d291b' };
+  const VIEWS = { tilt: { yaw: -.10, pitch: 1.02 }, top: { yaw: 0, pitch: Math.PI / 2 }, side: { yaw: -.32, pitch: .10 } }, ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  class Stage {
+    constructor(root, canvas, svg) {
+      this.root = root; this.canvas = canvas; this.svg = svg; this.states = null; this.k = 0; this.u = 0; this.cam = { yaw: VIEWS.tilt.yaw, pitch: VIEWS.tilt.pitch, zoom: 1, pan: [0, 0] }; this.goal = null; this.xray = false; this.spread = 0; this.measuring = false; this.tool = 'angle'; this.marks = []; this.pend = null; this.answer = null; this.dirty = true; this.view = 'tilt'; this.inset = [58, 0]; this.pad = [58, 0]; this.onframe = null; this.onhint = null;
+      this.gl = new F.gl.Renderer(canvas); this.gl.onrestore = () => { this.dirty = true; }; this.bind(); this.ro = new ResizeObserver(() => { this.dirty = true; }); this.ro.observe(root); this.tick = this.tick.bind(this); this.alive = true; requestAnimationFrame(this.tick);
+    }
+    destroy() { this.alive = false; this.ro.disconnect(); }
+    load(lesson, states) { this.lesson = lesson; this.states = states; this.k = 0; this.u = 0; this.anim = null; this.clear(); }
+    get S() { return this.states[this.k]; } get step() { return this.k ? this.lesson.steps[this.k - 1] : null; }
+    end(k = this.k) { const tr = this.states[k].tr; return tr && tr.back ? 2 : 1; }
+    get finished() { return !this.S.tr || this.u >= this.end(); }
+    clear() { this.marks = []; this.pend = null; this.answer = null; this.dirty = true; this.hint(); }
+    go(k, animate) { this.k = clamp(k, 0, this.states.length - 1); this.clear(); if (animate && this.S.tr) this.play(); else { this.anim = null; this.u = this.end(); } this.dirty = true; }
+    play() { const tr = this.S.tr; if (!tr) return; this.clear(); this.u = 0; this.anim = { t0: null, wait: tr.open ? 250 : 750, dur: tr.open ? clamp(tr.seq.length * 800, 1200, 2600) : 1500 }; this.dirty = true; }
+    pause() { if (this.anim) { this.anim = null; this.dirty = true; } }
+    set(u) { this.anim = null; if (this.u !== u) { this.u = u; this.clear(); } }
+    look(v) { this.view = v; const V = VIEWS[v]; this.goal = { from: Object.assign({}, this.cam), to: { yaw: V.yaw, pitch: V.pitch, zoom: 1, pan: [0, 0] }, t0: null }; const d = this.goal.from.yaw - V.yaw; this.goal.from.yaw = V.yaw + Math.atan2(Math.sin(d), Math.cos(d)); this.dirty = true; }
+    zoom(f) { this.goal = null; this.cam.zoom = clamp(this.cam.zoom * f, .5, 6); this.dirty = true; }
+    turn(dx, dy) { this.goal = null; this.view = ''; this.cam.yaw -= dx; this.cam.pitch = clamp(this.cam.pitch + dy, -Math.PI / 2, Math.PI / 2); this.dirty = true; }
+    tick(now) {
+      if (!this.alive) return; requestAnimationFrame(this.tick); if (!this.states || !this.canvas.clientWidth) return;
+      if (this.anim) { const a = this.anim, tr = this.S.tr; if (a.t0 === null) a.t0 = now; const x = now - a.t0 - a.wait; if (x <= 0) this.u = 0; else if (x < a.dur) this.u = tr.open ? x / a.dur : ease(x / a.dur); else if (!tr.back) this.finish(); else if (x < a.dur + 550) this.u = 1; else if (x < a.dur + 1650) this.u = 1 + ease((x - a.dur - 550) / 1100); else this.finish(); this.dirty = true; }
+      if (this.goal) { const g = this.goal; if (g.t0 === null) g.t0 = now; const x = Math.min(1, (now - g.t0) / 550), e = ease(x), m = (a, b) => a + (b - a) * e; this.cam = { yaw: m(g.from.yaw, g.to.yaw), pitch: m(g.from.pitch, g.to.pitch), zoom: m(g.from.zoom, g.to.zoom), pan: [m(g.from.pan[0], g.to.pan[0]), m(g.from.pan[1], g.to.pan[1])] }; if (x >= 1) this.goal = null; this.dirty = true; }
+      const p = this.pad, I = this.inset, dt = Math.min(1, (now - (this.last || now)) / 130); this.last = now; for (const i of [0, 1]) if (p[i] !== I[i]) { p[i] = Math.abs(I[i] - p[i]) < 1 ? I[i] : p[i] + (I[i] - p[i]) * dt; this.dirty = true; }
+      if (this.dirty) { this.dirty = false; this.render(); }
+    }
+    finish() { this.u = this.end(); this.anim = null; if (this.ondone) this.ondone(); }
+    /* Wspólny kadr: środek i promień modelu przed zgięciem i po nim, płynnie przechodzące w trakcie ruchu */
+    fit() {
+      const box = faces => { if (faces.fit) return faces.fit; const w = faces.flatMap(FO.world), x = w.map(p => p[0]), y = w.map(p => p[1]), a = [Math.min(...x), Math.min(...y)], b = [Math.max(...x), Math.max(...y)]; return faces.fit = { c: G.mid(a, b), r: Math.max(.34, Math.hypot(b[0] - a[0], b[1] - a[1]) / 2) }; };
+      const tr = this.S.tr, b = box(this.S.faces); if (!tr) return b; const a = box(tr.before), x = tr.back ? 0 : clamp(this.u, 0, 1), e = ease(x), B = tr.back ? a : b; return { c: G.lerp(a.c, B.c, e), r: a.r + (B.r - a.r) * e };
+    }
+    camera() { const f = this.fit(), c = this.cam, fov = .5, w = this.canvas.clientWidth, h = this.canvas.clientHeight; return { yaw: c.yaw, pitch: c.pitch, fov, dist: f.r * .9 / Math.tan(fov / 2) / c.zoom, target: [f.c[0] + c.pan[0], f.c[1] + c.pan[1], Math.max(.03, this.spread ? this.tall * this.eps / 2 : 0)], w, h, top: this.pad[0], bot: this.pad[1] }; }
+    /* Oddalenie, przy którym uniesiony papier mieści się w kadrze; liczone dla zbliżenia 1, więc nie walczy z przyciskami + i − */
+    roomy(cam) { const z = this.cam.zoom, base = Object.assign({}, cam, { dist: cam.dist * z }), C = F.gl.camera(base, cam.w, cam.h), top = cam.top + 26, bot = cam.h - cam.bot - 22, cy = (cam.top + cam.h - cam.bot) / 2, cx = cam.w / 2; let r = 1; for (const f of this.mesh.faces) for (const p of f.p3) { const q = C.project([p[0] + this.cam.pan[0], p[1] + this.cam.pan[1], p[2]]); r = Math.max(r, Math.abs(q[0] - cx) / (cx - 30), q[1] < cy ? (cy - q[1]) / Math.max(40, cy - top) : (q[1] - cy) / Math.max(40, bot - cy)); } return Object.assign({}, cam, { dist: cam.dist * Math.min(r, 2.2) }); }
+    get tall() { return 1 + Math.max(...this.S.faces.map(f => f.layer)); }
+    get eps() { return EPS + this.spread * Math.max(0, Math.min(.034, .34 / this.tall) - EPS); }
+    frame(eps) { const fr = FO.frame(this.states, this.k, this.u, eps); fr.kind = this.S.tr ? this.S.tr.kind : null; return fr; }
+    render() {
+      this.gl.resize(); const fr = this.frame(this.eps), mesh = this.mesh = F.gl.build(fr, this.eps, { glow: fr.flat ? 0 : .5 }), cam = this.roomy(this.camera()); this.fr = fr; this.gl.draw(mesh, cam, { theme: THEME, eps: this.eps, xray: this.xray, current: this.k, thick: !fr.flat && Math.max(...fr.items.map(i => i.f.layer)) > 1, line: .0042 }); this.C = F.gl.camera(cam, cam.w, cam.h); this.overlay(); if (this.onframe) this.onframe();
+    }
+
+    /* --- Podpisy, strzałka, pomiary: SVG nad obrazem --- */
+    where(paper, mesh = this.mesh) { let b = null; for (const f of mesh.faces) if (G.inside(f.paper, paper, -1e-7)) { if (!b || f.layer > b.layer) b = f; } return b && { p: b.pos(paper), f: b }; }
+    overlay() {
+      const C = this.C, P = p => C.project(p), W = this.canvas.clientWidth, H = this.canvas.clientHeight, u = this.u, tr = this.S.tr, n = v => v.toFixed(1), big = clamp(W / 46, 15, 30); let s = '';
+      this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const poly = q => q.map(p => { const v = P(p); return n(v[0]) + ',' + n(v[1]); }).join(' ');
+      const step = this.step, fold = this.fr.flat;
+      if (step && step.decor && this.finished && C.back[2] > .15) { const z = Math.max(...this.mesh.faces.map(f => f.p3[0][2])) + .001; for (const d of D.DECOR[step.decor]) s += d.fill ? `<polygon points="${poly(d.p.map(p => [p[0], p[1], z]))}" fill="${d.fill}"/>` : `<polyline points="${poly(d.p.map(p => [p[0], p[1], z]))}" fill="none" stroke="${d.stroke}" stroke-width="${n(big / 7)}" stroke-linecap="round"/>`; }
+      if (this.pickable()) s += this.targets(P, n);
+      /* równe odcinki po odkryciu odpowiedzi */
+      const marks = this.marks.concat(this.answer || []);
+      if (this.answer && step && step.segments) { const L = step.segments.map(q => q.match(/[A-Z]/g).map(x => this.where(this.S.points[x]).p)), len = L.map(q => Math.hypot(...F.gl.v3.sub(q[0], q[1]))), grp = []; L.forEach((q, i) => { let g = grp.findIndex(v => Math.abs(v - len[i]) < .02); if (g < 0) { grp.push(len[i]); g = grp.length - 1; } const a = P(q[0]), b = P(q[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; s += `<line class="seg" x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}"/>`; for (let j = 0; j <= g && g < 4; j++) { const o = (j - g / 2) * 8; s += `<line class="tick" x1="${n(m[0] + d[0] * o - d[1] * 10)}" y1="${n(m[1] + d[1] * o + d[0] * 10)}" x2="${n(m[0] + d[0] * o + d[1] * 10)}" y2="${n(m[1] + d[1] * o - d[0] * 10)}"/>`; } }); }
+      if (tr && !tr.open && u < .12) { const A = D.arrow(step, this.S); if (A) { const q = []; for (let i = 0; i <= 30; i++) { const p = FO.poseIn(tr, A.i, 180 * i / 30, 0)(A.paper); p[2] = p[2] * .62 + this.mesh.lift; q.push(p); } const v = q.map(P), e = v[30], b = v[27], l = Math.hypot(e[0] - b[0], e[1] - b[1]) || 1, d = [(e[0] - b[0]) / l, (e[1] - b[1]) / l], h = big * .95, op = 1 - u / .12, pts = v.slice(0, 29).map(p => n(p[0]) + ',' + n(p[1])).join(' '); s += `<g class="arrow ${tr.kind}" opacity="${n(op)}"><polyline class="halo" points="${pts}"/><polyline points="${pts}"/><polygon points="${n(e[0])},${n(e[1])} ${n(e[0] - d[0] * h - d[1] * h * .5)},${n(e[1] - d[1] * h + d[0] * h * .5)} ${n(e[0] - d[0] * h + d[1] * h * .5)},${n(e[1] - d[1] * h - d[0] * h * .5)}"/></g>`; } }
+      /* podpisy punktów, zebrane, gdy leżą w tym samym miejscu */
+      const show = step ? D.stepPoints(step) : Object.keys(this.S.points), fresh = new Set(step ? (step.newPoints || []).map(p => p.name) : []), G2 = [], mid = P([...this.fit().c, 0]);
+      for (const x of show) { const p = this.S.points[x]; if (!p || (fresh.has(x) && u < 1 && !(tr && tr.open))) continue; const w = this.where(p); if (!w) continue; const v = P(w.p); let hid = false; if (fold && C.back[2] > .3 && !this.xray) { const xy = [w.p[0], w.p[1]]; hid = this.mesh.faces.some(f => f.layer > w.f.layer && G.inside(f.p3, xy, 1e-6)); } const g = G2.find(g => Math.hypot(g.v[0] - v[0], g.v[1] - v[1]) < 7); if (g) { g.t.push(x); g.hid = g.hid && hid; } else G2.push({ v, t: [x], hid }); }
+      const put = []; for (const g of G2) { const l = Math.hypot(g.v[0] - mid[0], g.v[1] - mid[1]) || 1, txt = g.t.sort().join(', '), r = big * (.85 + .28 * (txt.length - 1)); let q = [g.v[0] + (g.v[0] - mid[0]) / l * r, g.v[1] + (g.v[1] - mid[1]) / l * big * .95]; if (l < 12) q = [g.v[0] + big * .8, g.v[1] - big * .7]; for (let i = 0; i < 5 && put.some(o => Math.abs(o[0] - q[0]) < big * .9 && Math.abs(o[1] - q[1]) < big * .95); i++) q = [q[0], q[1] - big * .95]; q = [clamp(q[0], big, W - big), clamp(q[1], big, H - big * .6)]; put.push(q); s += `<g class="pt${g.hid ? ' hid' : ''}"><circle cx="${n(g.v[0])}" cy="${n(g.v[1])}" r="${n(big / 5)}"/><text x="${n(q[0])}" y="${n(q[1] + big * .35)}" font-size="${n(big)}">${txt}</text></g>`; }
+      for (const m of marks) s += this.mark(m, P, poly, n, big, W, H);
+      const foc = this.svg.contains(document.activeElement) ? document.activeElement.dataset.i : null; this.svg.innerHTML = s; if (foc) { const e = this.svg.querySelector(`[data-i="${foc}"]`); if (e) e.focus(); }
+    }
+    mark(m, P, poly, n, big, W, H) {
+      const now = () => m.at.map(a => this.mesh.faces[a.fi].pos(a.paper)); let s = '', c;
+      const pts = m.at ? now() : [];
+      if (m.kind === 'angle') { const [o, a, b] = pts, V = F.gl.v3, ua = V.unit(V.sub(a, o)), ub = V.unit(V.sub(b, o)), la = Math.hypot(...V.sub(a, o)), lb = Math.hypot(...V.sub(b, o)), r = Math.min(.16, la * .7, lb * .7) || .1, w = m.value * Math.PI / 180, sn = Math.sin(w) || 1, q = []; for (let i = 0; i <= 24; i++) { const x = i / 24, k1 = sn > 1e-6 ? Math.sin((1 - x) * w) / sn : 1 - x, k2 = sn > 1e-6 ? Math.sin(x * w) / sn : x; q.push(o.map((v, j) => v + r * (ua[j] * k1 + ub[j] * k2))); } s += `<polygon class="fill" points="${poly([o, ...q])}"/><polyline class="ray" points="${poly([a, o, b])}"/><polyline class="arc" points="${poly(q)}"/>`; c = P(o.map((v, j) => v + r * 1.75 * (q[12][j] - v) / r)); }
+      else if (m.kind === 'length') { s += `<polyline class="ray" points="${poly(pts)}"/>`; for (const p of pts) { const v = P(p); s += `<circle class="dot" cx="${n(v[0])}" cy="${n(v[1])}" r="6"/>`; } c = P(pts[0].map((v, j) => (v + pts[1][j]) / 2)); const a = P(pts[0]), b = P(pts[1]), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, o = P([...this.fit().c, 0]); let d = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; if (d[0] * (c[0] - o[0]) + d[1] * (c[1] - o[1]) < 0) d = [-d[0], -d[1]]; const bw = big * (1 + Math.max(m.text.length, (m.sub || '').length * .62) * .28), names = Object.keys(this.S.points).map(x => P(this.where(this.S.points[x]).p)), online = [0, .25, .5, .75, 1].map(k => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]), near = (L, q, e) => L.filter(v => Math.abs(v[0] - q[0]) < bw + e && Math.abs(v[1] - q[1]) < big * 1.2 + e).length; let best = Infinity, c0 = c; for (let i = 0; i < 16; i++) for (const g of [2, 3.5, 5, 7]) { const w = i * Math.PI / 8, e = [Math.cos(w), Math.sin(w)], q = [c0[0] + e[0] * (big * g + bw * Math.abs(e[0])), c0[1] + e[1] * big * g], out = q[0] < bw + 8 || q[0] > W - bw - 8 || q[1] < this.pad[0] + big * 1.3 || q[1] > H - this.pad[1] - big * 1.3; const z = (out ? 90 : 0) + near(names, q, big * .9) * 12 + near(online, q, 3) * 12 + g + 2.5 * (1 - e[0] * d[0] - e[1] * d[1]); if (z < best) { best = z; c = q; } } } /* dymek obok odcinka, na zewnątrz modelu */
+      else if (m.kind === 'area') { s += `<polygon class="fill" points="${poly(pts)}"/><polygon class="ray" points="${poly(pts)}"/>`; c = P(pts[0].map((_, j) => pts.reduce((a, p) => a + p[j], 0) / pts.length)); }
+      else if (m.kind === 'outline' || m.kind === 'perimeter') { const z = Math.max(...this.mesh.faces.flatMap(f => f.p3.map(p => p[2]))); for (const L of m.loops) { const q = poly(L.map(p => [...p, z])); s += (m.kind === 'outline' ? `<polygon class="fill" points="${q}"/>` : '') + `<polygon class="ray" points="${q}"/>`; } const f = this.fit(); c = P([...f.c, z]); }
+      else { const v = P(pts[0]); s += `<circle class="dot" cx="${n(v[0])}" cy="${n(v[1])}" r="8"/>`; c = [v[0], v[1] - big * 2.4]; }
+      const w = Math.max(m.text.length, (m.sub || '').length * .62) * big * .56 + big * 1.1, h = big * (m.sub ? 2.35 : 1.6), x = clamp(c[0] - w / 2, 6, Math.max(6, W - w - 6)), y = clamp(c[1] - h / 2, 6, Math.max(6, H - h - 6));
+      return `<g class="mark">${s}<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(big * .3)}"/><text x="${n(x + w / 2)}" y="${n(y + big * 1.15)}" font-size="${n(big)}">${m.text}</text>${m.sub ? `<text class="sub" x="${n(x + w / 2)}" y="${n(y + big * 1.95)}" font-size="${n(big * .62)}">${m.sub}</text>` : ''}</g>`;
+    }
+
+    /* --- Pomiar wskazaniem --- */
+    pickable() { return this.measuring && !this.anim && ['angle', 'length', 'area', 'layers'].includes(this.tool); }
+    exact() { return F.gl.build(this.frame(0), 0); }
+    names(p) { const o = []; for (const [k, q] of Object.entries(this.S.points)) { const w = this.where(q); if (w && Math.hypot(...F.gl.v3.sub(w.p, p)) < .012 + this.eps * 20) o.push(k); } return o[0] || ''; }
+    targets(P, n) {
+      const M = this.mesh, C = this.C, V = F.gl.v3, seen = [], T = this.tgt = []; let s = ''; const vis = p => { if (this.xray) return true; const q = C.project(p), h = F.gl.pick(M, C.ray(q[0], q[1])); if (!h) return true; const d = Math.hypot(...V.sub(p, C.eye)); return h.t > d - .012 - this.eps * 2; };
+      const add = (o, label, html) => { const i = T.push(o) - 1; s += `<g class="tg ${o.type}${this.pend && this.pend.key === o.key ? ' on' : ''}" tabindex="0" role="button" data-i="${i}" aria-label="${label}">${html}</g>`; };
+      if (this.tool === 'area' || this.tool === 'layers') { const L = F.gl.order(M.faces, C, M); L.forEach(f => { const fi = M.faces.indexOf(f), c = f.pos(G.centroid(f.paper)); if (!vis(c) && !this.fr.flat) return; add({ type: 'f', fi, key: 'f' + fi }, t('face') + ' ' + (fi + 1), `<polygon points="${f.p3.map(p => { const v = P(p); return n(v[0]) + ',' + n(v[1]); }).join(' ')}"/>`); }); }
+      else {
+        const E = []; M.faces.forEach((f, fi) => f.paper.forEach((a, i) => { const b = f.paper[(i + 1) % f.paper.length], p = f.pos(a), q = f.pos(b), m = V.sub(p, q).map((v, j) => q[j] + v / 2); if (Math.hypot(...V.sub(p, q)) < .004 || !vis(m)) return; if (E.some(e => (Math.hypot(...V.sub(e.p, p)) + Math.hypot(...V.sub(e.q, q)) < .02 + this.eps * 40) || (Math.hypot(...V.sub(e.p, q)) + Math.hypot(...V.sub(e.q, p)) < .02 + this.eps * 40))) return; E.push({ p, q, fi, a, b }); }));
+        for (const e of E) { const a = P(e.p), b = P(e.q), key = 'e' + [e.fi, e.a, e.b].join(), l = `x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}"`; add({ type: 'e', key, e }, t('edge') + ' ' + this.names(e.p) + this.names(e.q), `<line class="hit" ${l}/><line class="see" ${l}/>`); }
+        if (this.tool === 'length') { const pt = []; const put = (paper, fi, p) => { if (pt.some(q => Math.hypot(...V.sub(q, p)) < .012 + this.eps * 20) || !vis(p)) return; pt.push(p); const v = P(p); add({ type: 'v', key: 'v' + paper + fi, at: { paper, fi } }, t('point') + ' ' + this.names(p), `<circle class="hit" cx="${n(v[0])}" cy="${n(v[1])}" r="14"/><circle class="see" cx="${n(v[0])}" cy="${n(v[1])}" r="6"/>`); }; for (const q of Object.values(this.S.points)) { const w = this.where(q); if (w) put(q, M.faces.indexOf(w.f), w.p); } M.faces.forEach((f, fi) => f.paper.forEach(a => put(a, fi, f.pos(a)))); }
+      }
+      return s;
+    }
+    hit(i, xy) {
+      const T = this.tgt[i]; if (!T) return; const X = this.exact(), pos = a => X.faces[a.fi].pos(a.paper), lang = F.lang, push = m => { this.marks.push(m); if (this.marks.length > 4) this.marks.shift(); this.pend = null; if (this.onmeasure) this.onmeasure(m); };
+      if (T.type === 'f') {
+        if (this.tool === 'area') { const f = this.mesh.faces[T.fi], v = Math.abs(G.area(f.paper)); push({ kind: 'area', at: f.paper.map(p => ({ paper: p, fi: T.fi })), text: ME.text('area', v, lang), sub: t('ofSquare') }); }
+        else { const f = this.mesh.faces[T.fi]; let paper = G.centroid(f.paper), k; if (xy) { const h = F.gl.pick(this.mesh, this.C.ray(xy[0], xy[1])); if (h) { const g = h.f, a = g.p3[0], b = g.p3[1], c = g.p3[g.p3.length - 1], V = F.gl.v3, e1 = V.sub(b, a), e2 = V.sub(c, a), v = V.sub(h.h, a), d11 = V.dt(e1, e1), d12 = V.dt(e1, e2), d22 = V.dt(e2, e2), r1 = V.dt(v, e1), r2 = V.dt(v, e2), D0 = d11 * d22 - d12 * d12, x = (r1 * d22 - r2 * d12) / D0, y = (r2 * d11 - r1 * d12) / D0, p0 = g.paper[0]; paper = G.add(p0, G.add(G.mul(G.sub(g.paper[1], p0), x), G.mul(G.sub(g.paper[g.paper.length - 1], p0), y))); T.fi = this.mesh.faces.indexOf(g); k = h.count; } }
+          if (this.fr.flat) { const w = X.faces[T.fi].pos(paper); k = X.faces.filter(g => G.inside(g.p3.map(p => [p[0], p[1]]), [w[0], w[1]], 0)).length; } push({ kind: 'layers', at: [{ paper, fi: T.fi }], text: k + ' ' + F.plural(k) }); }
+      } else if (this.tool === 'length') {
+        const done = (a, b) => { const v = ME.length(pos(a), pos(b)), nm = this.names(this.mesh.faces[a.fi].pos(a.paper)) + this.names(this.mesh.faces[b.fi].pos(b.paper)); push({ kind: 'length', at: [a, b], text: (nm.length === 2 ? nm + ' = ' : '') + ME.text('length', v, lang), sub: ME.dec(v * 180, 1, lang) + ' ' + t('mmPrint') }); };
+        if (T.type === 'e') done({ paper: T.e.a, fi: T.e.fi }, { paper: T.e.b, fi: T.e.fi }); else if (!this.pend) this.pend = T; else if (this.pend.key !== T.key) done(this.pend.at, T.at); else this.pend = null;
+      } else {
+        const e = T.e, a = P2(this.C.project(e.p)), b = P2(this.C.project(e.q)); let x = .5; if (xy) { const d = G.sub(b, a); x = clamp(G.dot(G.sub(xy, a), d) / (G.dot(d, d) || 1), .05, .95); } T.x = x;
+        if (!this.pend) this.pend = T; else if (this.pend.key === T.key) this.pend = null; else { const m = this.angleOf(this.pend, T, X); if (m) push(m); else this.pend = T; }
+      }
+      this.hint(); this.dirty = true;
+    }
+    /* Kąt między dwiema krawędziami: wierzchołek w miejscu ich przecięcia, ramiona w stronę wskazanych miejsc */
+    angleOf(A, B, X) {
+      const V = F.gl.v3, g = T => { const f = X.faces[T.e.fi]; return { p: f.pos(T.e.a), q: f.pos(T.e.b), T }; }, a = g(A), b = g(B), da = V.sub(a.q, a.p), db = V.sub(b.q, b.p), r = V.sub(a.p, b.p), aa = V.dt(da, da), bb = V.dt(db, db), ab = V.dt(da, db), D0 = aa * bb - ab * ab; if (D0 < 1e-10 * aa * bb) return null;
+      const s = (ab * V.dt(db, r) - bb * V.dt(da, r)) / D0, t2 = (aa * V.dt(db, r) - ab * V.dt(da, r)) / D0, at = a.p.map((v, i) => v + da[i] * s), on = b.p.map((v, i) => v + db[i] * t2); if (Math.hypot(...V.sub(at, on)) > 1e-6) return null;
+      const arm = (g, s0) => g.T.x > s0 ? 1 : 0, pa = arm(a, s) ? a.q : a.p, pb = arm(b, t2) ? b.q : b.p, v = ME.angle(at, pa, pb), pp = (T, s0) => ({ fi: T.e.fi, paper: G.lerp(T.e.a, T.e.b, s0) }); return { kind: 'angle', value: v, at: [pp(A, s), pp(A, arm(a, s)), pp(B, arm(b, t2))], text: ME.text('angle', v, F.lang) };
+    }
+    whole(kind) { if (!this.fr || !this.fr.flat) { if (this.onhint) this.onhint(t('noFlat')); return; } const X = this.exact(), o = G.outline(X.faces.map(f => f.p3.map(p => [p[0], p[1]]))); this.marks = this.marks.filter(m => m.kind !== 'outline' && m.kind !== 'perimeter'); this.marks.push(kind === 'outline' ? { kind, loops: o.loops, text: ME.text('area', o.area, F.lang), sub: t('ofSquare') } : { kind, loops: o.loops, text: ME.text('length', o.perimeter, F.lang), sub: ME.dec(o.perimeter * 180, 1, F.lang) + ' ' + t('mmPrint') }); this.dirty = true; }
+    hint() { if (this.onhint) this.onhint(this.tool === 'angle' ? t(this.pend ? 'hAngle2' : 'hAngle') : this.tool === 'length' ? t(this.pend ? 'hLength2' : 'hLength') : t({ area: 'hArea', layers: 'hLayers', outline: 'hOutline', perimeter: 'hPerim' }[this.tool])); }
+    /* Odpowiedź do pytania w kroku, zmierzona na modelu */
+    reveal(on) {
+      const q = this.step && this.step.question; if (!on || !q) { this.answer = null; this.dirty = true; return; } const m = q.measure, v = ME.spec(m, this.S), S = this.S, mesh = this.mesh || F.gl.build(this.frame(this.eps), this.eps), at = n => { const w = this.where(S.points[n], mesh); return { paper: S.points[n], fi: mesh.faces.indexOf(w.f) }; }, text = ME.text(m.kind, v, F.lang), nm = s => s.join('');
+      const A = m.kind === 'angle' ? { kind: 'angle', value: v, at: [at(m.at), at(m.from), at(m.to)], text } : m.kind === 'length' ? { kind: 'length', at: [at(m.p1), at(m.p2)], text: nm([m.p1, m.p2]) + ' = ' + text, sub: ME.dec(v * 180, 1, F.lang) + ' ' + t('mmPrint') } : m.kind === 'area' ? (m.of === 'outline' ? { kind: 'outline', loops: ME.outline(S.faces).loops, text, sub: t('ofSquare') } : { kind: 'area', at: m.of.map(at), text, sub: t('ofSquare') }) : null;
+      if (m.kind === 'layers') { let fi = 0, w; if (m.at === 'max') w = G.centroid(FO.world(S.faces.slice().sort((a, b) => b.layer - a.layer)[0])); else w = m.at.split(' ').map(x => FO.place(S.faces, S.points[x]).p).reduce((s, p, _, a) => G.add(s, G.mul(p, 1 / a.length)), [0, 0]); const top = S.faces.filter(f => G.inside(FO.world(f), w)).sort((a, b) => b.layer - a.layer)[0]; fi = this.mesh.faces.findIndex(f => f.f === top || f.it.f === top || G.inside(f.paper, G.centroid(top.paper))); this.answer = [{ kind: 'layers', at: [{ fi, paper: G.apply(G.invert(top.T), w) }], text: v + ' ' + F.plural(v) }]; } else this.answer = [A];
+      this.dirty = true;
+    }
+
+    bind() {
+      const el = this.root, ptr = new Map(); let moved = 0, pinch = 0, target = null; const xy = e => { const r = this.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      el.addEventListener('pointerdown', e => { if (e.target.closest('button,input,select,.bubble,.tools')) return; ptr.set(e.pointerId, xy(e)); moved = 0; target = e.target.closest('.tg'); try { el.setPointerCapture(e.pointerId); } catch (x) { /* syntetyczne zdarzenia */ } el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => { const a = ptr.get(e.pointerId); if (!a) return; const b = xy(e), d = [b[0] - a[0], b[1] - a[1]]; moved += Math.abs(d[0]) + Math.abs(d[1]); if (moved < 5) return; ptr.set(e.pointerId, b);
+        if (ptr.size === 2) { const q = [...ptr.values()], l = G.dist(q[0], q[1]); if (pinch) this.zoom(l / pinch); pinch = l; return; }
+        if (e.buttons === 2 || e.shiftKey) { this.goal = null; const k = this.camera().dist * .5 / this.canvas.clientHeight, c = this.cam, dx = -d[0] * k, dy = d[1] * k; c.pan = [c.pan[0] + dx * Math.cos(c.yaw) - dy * Math.sin(c.yaw), c.pan[1] + dx * Math.sin(c.yaw) + dy * Math.cos(c.yaw)]; this.dirty = true; } else this.turn(d[0] * .008, d[1] * .008); });
+      const up = e => { if (!ptr.delete(e.pointerId)) return; pinch = 0; if (!ptr.size) el.classList.remove('drag'); if (moved < 5 && target && e.type === 'pointerup') { this.hit(+target.dataset.i, xy(e)); } target = null; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => { if (!e.target.closest('.bubble')) e.preventDefault(); });
+      el.addEventListener('wheel', e => { if (e.target.closest('.bubble')) return; e.preventDefault(); this.zoom(Math.exp(-e.deltaY * (e.deltaMode ? .04 : .0014))); }, { passive: false });
+      this.svg.addEventListener('keydown', e => { const g = e.target.closest('.tg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); this.hit(+g.dataset.i, null); } });
+    }
+    /* PNG: obraz WebGL i nałożone podpisy */
+    async png(css) {
+      this.render(); const W = this.canvas.width, H = this.canvas.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(this.canvas, 0, 0);
+      const s = this.svg.cloneNode(true); s.querySelectorAll('.tg').forEach(e => e.remove()); s.setAttribute('xmlns', NS); s.setAttribute('width', W); s.setAttribute('height', H); const st = document.createElementNS(NS, 'style'); st.textContent = css; s.prepend(st);
+      const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('svg')); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s)); }); x.drawImage(im, 0, 0, W, H); return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
+    }
+  }
+  const P2 = p => [p[0], p[1]];
+  F.plural = k => F.lang === 'en' ? t(k === 1 ? 'layer1' : 'layer2') : k === 1 ? t('layer1') : k % 10 > 1 && k % 10 < 5 && (k % 100 < 10 || k % 100 > 20) ? t('layer2') : t('layer5');
+  F.Stage = Stage;
+})(window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – edytor wzoru zgięć: siatka, dorysowywanie, warunki w wierzchołkach. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, CP = F.pattern, D = F.draw, t = F.t, R = 1000, M = 90, X = p => [M + p[0] * R, M + (1 - p[1]) * R], n = v => (+v).toFixed(1), K = { V: D.COL.valley, M: D.COL.mountain, F: '#6b7a76' }, DASH = { V: '26 13', M: '36 9 5 9 5 9', F: '2 11' };
+  class Editor {
+    constructor(svg, change) { this.svg = svg; this.change = change; this.segs = []; this.tool = 'V'; this.grid = 8; this.undoS = []; this.redoS = []; this.cur = [.5, .5]; this.from = null; this.to = null; this.sel = null; this.kbd = false; const s = F.store.get('editor', null); if (s && Array.isArray(s.segs)) { try { this.segs = CP.segments(CP.graph(s.segs.filter(q => q && Array.isArray(q.a) && Array.isArray(q.b) && 'MVF'.includes(q.k) && [...q.a, ...q.b].every(Number.isFinite)))); } catch (e) { this.segs = []; } if ([4, 8, 16, 22.5].includes(s.grid)) this.grid = s.grid; } this.bind(); this.refresh(); }
+    get divs() { return this.grid === 22.5 ? 8 : this.grid; }
+    commit(segs) { this.undoS.push(this.segs); if (this.undoS.length > 100) this.undoS.shift(); this.redoS = []; this.segs = segs; this.sel = null; this.refresh(); }
+    load(segs) { this.commit(CP.simplify(segs)); }
+    undo() { if (this.undoS.length) { this.redoS.push(this.segs); this.segs = this.undoS.pop(); this.sel = null; this.refresh(); } }
+    redo() { if (this.redoS.length) { this.undoS.push(this.segs); this.segs = this.redoS.pop(); this.sel = null; this.refresh(); } }
+    refresh() { this.g = CP.graph(this.segs); this.rep = CP.check(this.g); F.store.set('editor', { segs: this.segs.map(s => ({ a: s.a, b: s.b, k: s.k })), grid: this.grid }); this.draw(); if (this.change) this.change(); }
+    /* Punkt zaczepienia początku: siatka albo istniejący wierzchołek */
+    snap(p) { const c = this.g.verts.slice(), d = this.divs; c.push([Math.round(p[0] * d) / d, Math.round(p[1] * d) / d].map(v => Math.max(0, Math.min(1, v)))); let b = null, m = Infinity; for (const q of c) { const l = G.dist(p, q); if (l < m - 1e-9) { m = l; b = q; } } return b; }
+    /* Koniec linii. W trybie 22,5° kierunek jest wielokrotnością 22,5°, a linia kończy się na przecięciu z inną linią lub siatką boków. */
+    aim(p) {
+      if (this.grid !== 22.5) return this.snap(p); const o = this.from, v = G.sub(p, o); if (G.len(v) < .015) return o; const a = Math.round(Math.atan2(v[1], v[0]) / (Math.PI / 8)) * Math.PI / 8, u = [Math.cos(a), Math.sin(a)], w = G.dot(v, u); let best = null;
+      for (const e of this.g.edges) { const q = this.g.verts[e.u], r = this.g.verts[e.v], d = G.sub(r, q), c = G.cross(u, d); if (Math.abs(c) < 1e-9) continue; const f = G.sub(q, o), s = G.cross(f, d) / c, z = G.cross(f, u) / c; if (s > 1e-6 && z > -1e-7 && z < 1 + 1e-7 && (best === null || Math.abs(s - w) < Math.abs(best - w))) best = s; }
+      return best === null ? o : G.add(o, G.mul(u, best)).map(v => Math.abs(v) < 1e-9 ? 0 : Math.abs(v - 1) < 1e-9 ? 1 : v);
+    }
+    finish(q) { const o = this.from; this.from = this.to = null; if (o && q && G.dist(o, q) > 1e-4) this.commit(CP.simplify([...this.segs, { a: o, b: q, k: this.tool }])); else this.draw(); }
+    near(p) { let b = null, m = .035; this.g.edges.forEach((e, i) => { if (e.k === 'B') return; const a = this.g.verts[e.u], c = this.g.verts[e.v], d = G.sub(c, a), x = Math.max(0, Math.min(1, G.dot(G.sub(p, a), d) / G.dot(d, d))), l = G.dist(p, G.lerp(a, c, x)); if (l < m) { m = l; b = i; } }); return b; }
+    act(p) { const i = this.near(p); if (i === null) return; const E = this.g.edges, e = E[i]; if (this.tool === 'E') this.commit(CP.simplify(CP.segments({ verts: this.g.verts, edges: E.filter(x => x !== e) }))); else if (this.tool === 'Z') this.commit(CP.segments({ verts: this.g.verts, edges: E.map(x => x === e ? { u: x.u, v: x.v, k: { V: 'M', M: 'F', F: 'V' }[x.k] } : x) })); }
+    get drawing() { return 'VMF'.includes(this.tool); }
+    draw() {
+      const d = this.divs; let s = `<rect class="sheet" x="${M}" y="${M}" width="${R}" height="${R}"/>`;
+      for (let i = 1; i < d; i++) { const a = X([i / d, 0]), b = X([i / d, 1]), c = X([0, i / d]), e = X([1, i / d]); s += `<path class="gr${i * 2 === d ? ' half' : ''}" d="M${a}L${b}M${c}L${e}"/>`; }
+      if (this.grid !== 22.5) for (let i = 0; i <= d; i++) for (let j = 0; j <= d; j++) { const p = X([i / d, j / d]); s += `<circle class="gp" cx="${n(p[0])}" cy="${n(p[1])}" r="4.5"/>`; }
+      if (this.from && this.grid === 22.5) for (let i = 0; i < 16; i++) { const c = CP.clip(this.from, G.add(this.from, [2 * Math.cos(i * Math.PI / 8), 2 * Math.sin(i * Math.PI / 8)])); if (c) s += `<path class="fan" d="M${X(c[0]).map(n)}L${X(c[1]).map(n)}"/>`; }
+      for (const e of this.g.edges) { if (e.k === 'B') continue; const a = X(this.g.verts[e.u]), b = X(this.g.verts[e.v]); s += `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="${K[e.k]}" stroke-width="${e.k === 'F' ? 5 : 7}" stroke-dasharray="${DASH[e.k]}" ${e.k === 'F' ? 'stroke-linecap="round"' : ''}/>`; }
+      s += `<rect class="rim" x="${M}" y="${M}" width="${R}" height="${R}"/>`;
+      const S = this.sel === null ? null : this.rep.find(r => r.v === this.sel);
+      if (S) { const N = CP.star(this.g)[S.v].filter(x => x.k !== 'F'), c = X(S.p); N.forEach((x, i) => { const a0 = x.a, w = S.angles[i] * Math.PI / 180, r = 78 + (i % 2) * 10, q = []; for (let j = 0; j <= 20; j++) { const a = a0 + w * j / 20; q.push([c[0] + r * Math.cos(a), c[1] - r * Math.sin(a)].map(n)); } const m = a0 + w / 2; s += `<polygon class="wedge w${N.length % 2 ? 2 : i % 2}" points="${n(c[0])},${n(c[1])} ${q.join(' ')}"/><text class="deg" x="${n(c[0] + 125 * Math.cos(m))}" y="${n(c[1] - 125 * Math.sin(m) + 12)}">${F.measure.text('angle', S.angles[i], F.lang)}</text>`; }); }
+      this.rep.forEach((r, i) => { const c = X(r.p); s += r.ok ? `<g class="vx ok" data-v="${r.v}"><circle cx="${n(c[0])}" cy="${n(c[1])}" r="20"/><path d="M${n(c[0] - 9)} ${n(c[1])}l6 7l12 -14"/><text x="${n(c[0] + 27)}" y="${n(c[1] - 18)}">${i + 1}</text></g>` : `<g class="vx bad" data-v="${r.v}"><rect x="${n(c[0] - 18)}" y="${n(c[1] - 18)}" width="36" height="36"/><path d="M${n(c[0] - 8)} ${n(c[1] - 8)}l16 16m0 -16l-16 16"/><text x="${n(c[0] + 27)}" y="${n(c[1] - 18)}">${i + 1}</text></g>`; });
+      if (this.from) { const a = X(this.from), b = X(this.to || this.from); s += `<line x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}" stroke="${K[this.tool]}" stroke-width="9" stroke-opacity=".55"/><circle class="hot" cx="${n(a[0])}" cy="${n(a[1])}" r="13"/><circle class="hot" cx="${n(b[0])}" cy="${n(b[1])}" r="13"/>`; }
+      if (this.kbd || (this.hover && this.drawing && !this.from)) { const c = X(this.kbd ? this.cur : this.hover); s += `<circle class="cur" cx="${n(c[0])}" cy="${n(c[1])}" r="18"/>`; }
+      this.svg.innerHTML = s;
+    }
+    bind() {
+      const S = this.svg, at = e => { const r = S.getBoundingClientRect(), k = Math.min(r.width, r.height) / (R + 2 * M), x = (e.clientX - r.left - (r.width - k * (R + 2 * M)) / 2) / k, y = (e.clientY - r.top - (r.height - k * (R + 2 * M)) / 2) / k; return [(x - M) / R, 1 - (y - M) / R]; }; S.setAttribute('viewBox', `0 0 ${R + 2 * M} ${R + 2 * M}`);
+      S.addEventListener('pointerdown', e => { if (e.button) return; this.kbd = false; const v = e.target.closest('.vx'), p = at(e); if (this.drawing) { this.from = this.snap(p); this.to = this.from; this.down = { v: v && +v.dataset.v, p }; try { S.setPointerCapture(e.pointerId); } catch (x) { /* syntetyczne zdarzenia */ } this.draw(); } else if (v && this.near(p) === null) { this.pick(+v.dataset.v); } else this.act(p); });
+      S.addEventListener('pointermove', e => { const p = at(e); if (this.from && this.down) { this.to = this.aim(p); this.draw(); } else if (this.drawing) { const h = this.snap(p); if (!this.hover || !G.same(h, this.hover)) { this.hover = h; this.draw(); } } });
+      S.addEventListener('pointerup', e => { if (!this.down) return; const d = this.down, p = at(e); this.down = null; if (G.dist(d.p, p) < .012) { this.from = this.to = null; if (d.v || d.v === 0) this.pick(d.v); else this.draw(); } else this.finish(this.aim(p)); });
+      S.addEventListener('pointercancel', () => { this.down = null; this.from = this.to = null; this.draw(); }); S.addEventListener('pointerleave', () => { if (!this.from) { this.hover = null; this.draw(); } });
+      S.addEventListener('blur', () => { this.kbd = false; this.from = this.down ? this.from : null; this.draw(); });
+      S.addEventListener('keydown', e => {
+        const A = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        if (A) { e.preventDefault(); this.kbd = true; const d = this.divs, P = this.grid === 22.5 ? this.g.verts.concat(this.from ? this.reach() : []) : []; let q = null; if (this.grid === 22.5) { let m = Infinity; for (const p of P) { const w = G.sub(p, this.cur), f = G.dot(w, A), o = Math.abs(G.cross(A, w)); if (f > 1e-4 && o <= f * 1.01 && f + 2 * o < m) { m = f + 2 * o; q = p; } } } if (!q) q = [0, 1].map(i => Math.max(0, Math.min(1, (A[i] ? (A[i] > 0 ? Math.floor(this.cur[i] * d + 1e-6) : Math.ceil(this.cur[i] * d - 1e-6)) + A[i] : Math.round(this.cur[i] * d)) / d))); this.cur = q; if (this.from) this.to = this.grid === 22.5 ? this.aim(q) : q; this.draw(); this.say(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.kbd = true; if (!this.drawing) this.act(this.cur); else if (!this.from) { this.from = this.snap(this.cur); this.to = this.from; this.draw(); } else this.finish(this.to); }
+        else if (e.key === 'Escape' && this.from) { e.stopPropagation(); this.from = this.to = null; this.draw(); }
+      });
+    }
+    reach() { const o = []; for (let i = 0; i < 16; i++) { const u = [Math.cos(i * Math.PI / 8), Math.sin(i * Math.PI / 8)]; for (const e of this.g.edges) { const q = this.g.verts[e.u], d = G.sub(this.g.verts[e.v], q), c = G.cross(u, d); if (Math.abs(c) < 1e-9) continue; const f = G.sub(q, this.from), s = G.cross(f, d) / c, z = G.cross(f, u) / c; if (s > 1e-6 && z > -1e-7 && z < 1 + 1e-7) o.push(G.add(this.from, G.mul(u, s))); } } return o; }
+    pick(v) { this.sel = this.sel === v ? null : v; this.draw(); if (this.change) this.change(); }
+    say() { if (this.onsay) this.onsay(this.cur.map(v => F.measure.nice(v) || F.measure.dec(v, 3, F.lang)).join(' ; ')); }
+  }
+  const ray = (d, k, o = [.5, .5]) => ({ a: o, b: G.add(o, [2 * Math.cos(d * Math.PI / 180), 2 * Math.sin(d * Math.PI / 180)]), k });
+  F.samples = { cross: () => [ray(0, 'V'), ray(90, 'V'), ray(180, 'V'), ray(270, 'M')], kite: () => [ray(0, 'V'), ray(67.5, 'V'), ray(112.5, 'M'), ray(225, 'V')].map(r => r), fix: () => [ray(0, 'V'), ray(90, 'V'), ray(180, 'M'), ray(270, 'M'), ray(45, 'F')] };
+  F.Editor = Editor;
+})(window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – arkusze A4: kwadrat 180 mm, karta zadań, szablon 15 cm. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const G = F.geom, FO = F.fold, D = F.draw, t = F.t, tr = F.tr, esc = D.esc, n = D.n2, INK = '#1b1410';
+  const page = (inner, cls = '') => `<section class="page ${cls}">${inner}</section>`, svg = s => `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Helvetica, sans-serif">${s}</svg>`;
+  const txt = (x, y, s, f = 4, o = '') => `<text x="${n(x)}" y="${n(y)}" font-size="${f}" fill="${INK}" ${o}>${esc(s)}</text>`;
+  const scissors = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${INK}" stroke-width=".45"><circle cx="0" cy="1.7" r="1.25"/><circle cx="0" cy="-1.7" r="1.25"/><path d="M1.1 1.1L6.5 -1.9M1.1 -1.1L6.5 1.9"/></g>`;
+  const ruler = (x, y) => `<path d="M${x} ${y}H${x + 100}M${x} ${y - 2}v4M${x + 50} ${y - 1.2}v2.4M${x + 100} ${y - 2}v4" stroke="${INK}" stroke-width=".3" fill="none"/>` + txt(x + 103, y + 1.3, t('check100'), 3.4) + txt(15, y + 7, t('scaleNote'), 3);
+  const lines = (s, max) => { const o = []; let l = ''; for (const w of s.split(' ')) { if ((l + ' ' + w).length > max && l) { o.push(l); l = w; } else l = l ? l + ' ' + w : w; } o.push(l); return o; };
+  const legend = (x, y, ks) => { const N = { V: t('valley') + ' (' + t('valleyT') + ')', M: t('mountain') + ' (' + t('mountainT') + ')', F: t('helper') }; let s = ''; for (const k of ks) { s += D.line([x, y - 1], [x + 14, y - 1], k, k === 'F' ? .25 : .4) + txt(x + 16, y, N[k], 3.1); y += 5; } return s; };
+
+  /* Kwadrat do składania. o: {variant: 'blank' | 'all' | 'to', to, nums} */
+  function square(lesson, o, custom) {
+    const S = lesson && FO.run(lesson), N = lesson ? o.variant === 'all' ? lesson.steps.length : o.variant === 'to' ? o.to : 0 : 0, st = S && S[N]; let list = custom ? custom.map(c => ({ a: c.a, b: c.b, k: c.k })) : N ? D.stateCreases(st.faces, N) : [];
+    const pts = custom ? {} : Object.assign({}, N ? st.points : lesson.points), fig = D.pattern(list, pts, { x: 15, y: 20, size: 180, w: .4, border: .5, numbers: o.nums && !custom, labelsIn: true, dot: 1, font: 5 }), ks = [...new Set(list.map(c => c.k))].sort((a, b) => 'VMF'.indexOf(a) - 'VMF'.indexOf(b)), title = custom ? t('fromEditor') : tr(lesson.title);
+    let s = txt(105, 13, t('cut'), 3.4, 'text-anchor="middle"') + scissors(8, 24) + fig + `<rect x="15" y="205" width="180" height="60" fill="none" stroke="${INK}" stroke-width=".25" stroke-dasharray="1 1"/>` + txt(20, 216, title, 6.2, 'font-weight="700"') + txt(20, 223.5, custom ? '' : N ? t('step') + ': ' + (o.variant === 'all' ? '1–' + N : N) : t('step') + ': ______', 4) + txt(20, 239, t('name') + ': ______________________________', 4.2) + txt(20, 250, t('klass') + ': ____________   ' + t('date') + ': ____________', 4.2) + legend(120, 222, ks) + txt(20, 260.5, 'CappyFoldLab · © 2026 CappySoft.pl', 3) + ruler(15, 277);
+    return page(svg(s));
+  }
+  /* Szablon: kreski na brzegach tam, gdzie zagięcia dochodzą do boku. Wymiary przeliczone na 150 mm. */
+  function template(lesson) {
+    const S = FO.run(lesson).at(-1), L = D.stateCreases(S.faces), x0 = 30, y0 = 38, s = 150; let o = `<rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="${INK}" stroke-width=".5"/>`; const seen = [];
+    for (const c of L) for (const p of [c.a, c.b]) { if (seen.some(q => G.same(p, q, 1e-5))) continue; const e = p[0] < 1e-6 ? [-1, 0] : p[0] > 1 - 1e-6 ? [1, 0] : p[1] < 1e-6 ? [0, 1] : p[1] > 1 - 1e-6 ? [0, -1] : null; if (!e || (Math.min(p[0], 1 - p[0]) < 1e-6 && Math.min(p[1], 1 - p[1]) < 1e-6)) continue; const side = seen.filter(q => q.e + '' === e + ''), pos = e[0] ? p[1] : p[0], far = side.some(q => Math.abs((e[0] ? q[1] : q[0]) - pos) < .035 && !q.far) ? 9 : 0, m = [p[0], p[1]]; m.e = e; m.far = far; seen.push(m); const X = [x0 + p[0] * s, y0 + (1 - p[1]) * s], l = 6 + far, v = F.measure.dec(pos * 150, 1, F.lang).replace(/[,.]0$/, ''); o += `<path d="M${n(X[0])} ${n(X[1])}l${e[0] * l} ${e[1] * l}" stroke="${INK}" stroke-width=".35"/>` + txt(X[0] + e[0] * (l + 1.2), X[1] + e[1] * (l + (e[1] < 0 ? 1.2 : 4)) + (e[0] ? 1.2 : 0), v, 3.4, `text-anchor="${e[0] < 0 ? 'end' : e[0] ? 'start' : 'middle'}"`); }
+    for (const [k, p] of Object.entries({ A: [0, 0], B: [1, 0], C: [1, 1], D: [0, 1] })) o += txt(x0 + p[0] * s + (p[0] ? 3 : -3), y0 + (1 - p[1]) * s + (p[1] ? -2 : 5), k, 5.5, `font-weight="700" text-anchor="${p[0] ? 'start' : 'end'}"`);
+    o += txt(105, 14, t('shTpl'), 6, 'text-anchor="middle" font-weight="700"') + txt(105, 21, tr(lesson.title), 4.4, 'text-anchor="middle"'); lines(t('tplP'), 84).forEach((l, i) => { o += txt(30, 212 + i * 5.6, l, 4); }); return page(svg(o + ruler(15, 277)));
+  }
+  /* Rysunek kroku: stan przed zgięciem, linia i strzałka; przy rozkładaniu stan po */
+  function diagram(lesson, S, k) { const st = lesson.steps[k - 1], s = S[k], T = s.tr, faces = T.open ? s.faces : T.before, A = D.arrow(st, s), prev = S[k - 1].points, w = faces.flatMap(FO.world), names = T.open ? D.stepPoints(st) : [...new Set(D.stepPoints(Object.assign({}, st, { question: null, segments: null, newPoints: [] })))], seen = new Map(); for (const x of names) { const p = (T.open ? s.points : prev)[x]; if (!p) continue; const q = FO.place(faces, p).p, key = q.map(v => v.toFixed(3)).join(); if (seen.has(key)) seen.get(key)[0] += ',' + x; else seen.set(key, [x, q]); } const c = w.reduce((a, p) => G.add(a, G.mul(p, 1 / w.length)), [0, 0]); return D.wrap(D.fold3d(faces, { current: k, arrow: A, shade: false, w: .55, points: [...seen.values()], center: c }), 4); }
+  function card(lesson, easy) {
+    const S = FO.run(lesson), N = lesson.steps.length, head = `<header><div><b>${esc(tr(lesson.title))}</b><span>CappyFoldLab · ${t('shCard')}</span></div><p>${t('name')}: <i></i> ${t('klass')}: <i class="s"></i> ${t('date')}: <i class="s"></i></p></header>`, foot = '<footer>© 2026 CappySoft.pl · CappyFoldLab</footer>';
+    const figs = lesson.steps.map((s, i) => `<figure><div>${diagram(lesson, S, i + 1)}</div><figcaption><b>${i + 1}</b> <span>${esc(easy ? short(tr(s.text)) : tr(s.text))}</span></figcaption></figure>`), last = lesson.steps[N - 1], end = `<figure class="end"><div>${D.wrap(D.fold3d(S[N].faces, { w: .55, decor: last.decor ? D.DECOR[last.decor] : null }), 4)}</div><figcaption><b>✓</b> <span>${t('finished')}</span></figcaption></figure>`;
+    const qs = lesson.steps.map((s, i) => [s, i + 1]).filter(([s]) => s.question), Q = qs.map(([s, k]) => `<div class="q"><p><b>${t('step')} ${k}.</b> ${esc(tr(s.question))}</p><div class="f"><span>${t('hyp')}</span><span>${t('prot')}</span><span>${t('app')}</span></div>${easy ? '' : `<div class="w"><span>${t('why')}:</span></div>`}</div>`).join('');
+    if (!easy) return page(head + `<div class="figs c${N + 1 > 6 ? 5 : 4}">${figs.join('')}${end}</div><div class="qs">${Q}</div>` + foot, 'card'); return page(head + `<div class="figs c3">${figs.join('')}${end}</div>` + foot, 'card easy') + page(head + `<div class="qs">${Q}</div>` + foot, 'card easy');
+  }
+  const short = s => (s.match(/^.*?[.:](?= |$)/) || [s])[0].replace(/:$/, '.');
+  F.print = { square, template, card };
+})(window.CFL);
+
+</script>
+<script>
+/* CappyFoldLab – ekrany, nawigacja, klawiatura. © 2026 CappySoft.pl, MIT */
+(function (F) {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), t = F.t, tr = F.tr, D = F.draw, FO = F.fold, CP = F.pattern, L = F.lessons, esc = D.esc, main = () => $('#main');
+  const RUN = {}, run = l => RUN[l.id] || (RUN[l.id] = FO.run(l)); let stage = null, editor = null, gl = null, cur = null, S = {}, filter = F.store.get('grade', 0);
+  const hasGl = () => { if (gl === null) { try { if (/[?&]nogl/.test(location.search)) throw 0; const c = document.createElement('canvas'); gl = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { gl = false; } } return gl; };
+  const I = { prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', play: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5', pause: 'M8 5v14M16 5v14', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', print: 'M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z', rule: 'M3 15L15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2', save: 'M12 4v11M7 11l5 5 5-5M5 20h14', undo: 'M4 9h10a6 6 0 0 1 0 12H9M4 9l4-4M4 9l4 4', redo: 'M20 9H10a6 6 0 0 0 0 12h5M20 9l-4-4M20 9l-4 4', x: 'M6 6l12 12M18 6L6 18', key: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8', layers: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5' };
+  const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`, btn = (a, label, o = {}) => `<button type="button" data-a="${a}" class="${o.c || ''}" ${o.t ? `title="${o.t}" aria-label="${o.t}"` : ''} ${o.p !== undefined ? `aria-pressed="${!!o.p}"` : ''} ${o.x || ''}>${label}</button>`;
+  const grade = l => l.grade[0] >= 9 ? t('hs') : l.grade.join('–');
+
+  /* --- ekrany --- */
+  function shell() {
+    document.documentElement.lang = F.lang; const r = route()[0]; $('#nav').innerHTML = [['lekcje', 'lessons'], ['edytor', 'editor'], ['druk', 'print']].map(([h, k]) => `<a href="#${h}" ${r === h || (r === 'lekcja' && h === 'lekcje') ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + btn('lang', t('langName'), { c: 'ghost' }) + (document.fullscreenEnabled ? btn('full', ic('full'), { c: 'ghost sq', t: t('full') }) : ''); $('#skip').textContent = t('skip'); $('#lic').textContent = t('licence');
+  }
+  const route = () => { const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); return ['lekcja', 'edytor', 'druk'].includes(p[0]) ? p : ['lekcje']; };
+  function go() {
+    if (stage) { stage.destroy(); stage = null; } editor = null; cur = null; const p = route(); document.body.className = 'r-' + p[0]; shell(); document.title = 'CappyFoldLab'; if (p[0] === 'lekcja') { const l = L.find(l => l.id === p[1]); if (l) return lesson(l, +p[2] || 0); location.replace('#lekcje'); return; } ({ lekcje: library, edytor: edit, druk: () => printer(p[1]) })[p[0]](); scrollTo(0, 0);
+  }
+
+  function library() {
+    const G = [4, 5, 6, 7, 8, 9], list = L.filter(l => !filter || (filter === 9 ? l.grade[1] >= 9 : l.grade[0] <= filter && l.grade[1] >= filter)); main().innerHTML = `<div class="lib"><section class="hero"><div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div><div class="kapi">${D.kapi('aria-hidden="true"')}</div></section>
+    <div class="filter" role="group" aria-label="${t('grade')}"><span>${t('grade')}</span>${btn('grade:0', t('all'), { p: !filter })}${G.map(g => btn('grade:' + g, g === 9 ? t('hs') : g, { p: filter === g })).join('')}</div>
+    <div class="cards">${list.map(l => `<article class="cardL" data-l="${l.id}"><a href="#lekcja/${l.id}" class="thumb" tabindex="-1" aria-hidden="true">${thumb(l, l.steps.length)}</a><div class="body"><h2><a href="#lekcja/${l.id}">${tr(l.title)}</a></h2><p class="meta"><b>${l.grade[0] >= 9 ? t('hsLong') : t('grade').toLowerCase() + ' ' + grade(l)}</b><span>${l.time} ${t('min')}</span><span>${l.steps.length} ${stepsWord(l.steps.length)}</span></p><p>${tr(l.goal)}</p><div class="act"><a class="b go" href="#lekcja/${l.id}">${t('open')}</a><a class="b" href="#druk/${l.id}">${ic('print')} ${t('printIt')}</a></div></div></article>`).join('') || `<p>${t('none')}</p>`}</div></div>`;
+    document.querySelectorAll('.cardL').forEach(c => { let i = 0, h = null; const l = L.find(x => x.id === c.dataset.l), el = $('.thumb', c), N = l.steps.length, stop = () => { clearInterval(h); h = null; if (el.isConnected) el.innerHTML = thumb(l, N); }; c.addEventListener('pointerenter', () => { if (h) return; i = 0; el.innerHTML = thumb(l, 0); h = setInterval(() => { if (!el.isConnected) return clearInterval(h); i++; if (i > N + 1) i = 0; el.innerHTML = thumb(l, Math.min(i, N)); }, 520); }); c.addEventListener('pointerleave', stop); });
+  }
+  const stepsWord = n => F.lang === 'en' ? 'steps' : n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'kroki' : 'kroków';
+  function thumb(l, k) { const s = run(l)[k], last = k === l.steps.length && l.steps[k - 1].decor, r = D.fold3d(s.faces, { shade: true, tilt: .8, w: .6, decor: last ? D.DECOR[last] : null, creases: false }), c = [(r.box[0] + r.box[2]) / 2, (r.box[1] + r.box[3]) / 2], z = Math.max(80, r.box[2] - r.box[0] + 16, (r.box[3] - r.box[1] + 14) * 1.55); return `<svg viewBox="${c[0] - z / 2} ${c[1] - z / 3.1} ${z} ${z / 1.55}">${r.svg}</svg>`; }
+
+  /* --- lekcja --- */
+  function lesson(l, k0) {
+    const st = run(l), N = l.steps.length, G3 = hasGl(); cur = { l, st, N, ans: false }; S = { k: Math.max(0, Math.min(N, k0)) }; document.title = tr(l.title) + ' – CappyFoldLab'; F.store.set('last', l.id);
+    main().innerHTML = `<div class="les${G3 ? '' : ' nogl'}"><section class="stage" id="stage" aria-label="${t('view')} 3D">${G3 ? `<canvas id="cv"></canvas><svg id="ov" class="ov"></svg>
+      <div class="tools top"><div class="grp" role="group" aria-label="${t('view')}">${['top', 'tilt', 'side'].map(v => btn('view:' + v, t({ top: 'vTop', tilt: 'vTilt', side: 'vSide' }[v]), { p: v === 'tilt' })).join('')}</div><div class="grp">${btn('zoom:-', ic('minus'), { c: 'sq', t: t('zoomOut') })}${btn('zoom:+', ic('plus'), { c: 'sq', t: t('zoomIn') })}</div><div class="grp">${btn('xray', ic('layers') + ' ' + t('xrayS'), { p: false, t: t('xray') })}<label class="spread" title="${t('spread')}"><span>${t('spreadS')}</span><input type="range" aria-label="${t('spread')}" id="spread" min="0" max="1" step=".02" value="0"></label></div>${btn('measure', ic('rule') + ' ' + t('measure'), { c: 'mbtn', p: false })}</div>
+      <div class="tools mt" id="mt" hidden><div class="grp">${['angle', 'length', 'area', 'layers', 'outline', 'perimeter'].map(k => btn('mt:' + k, t({ angle: 'mAngle', length: 'mLength', area: 'mArea', layers: 'mLayers', outline: 'mOutline', perimeter: 'mPerim' }[k]), { p: k === 'angle' })).join('')}${btn('mclear', t('mClear'))}</div><p id="mh" role="status"></p></div>` : `<div class="warn"><h2>${t('noGl')}</h2><p>${t('noGlP')}</p></div><div class="bigcp" id="bigcp"></div>`}
+      <div class="guide" id="guide"><div class="bubble" id="bubble" hidden></div><button type="button" class="kp" data-a="kapi" aria-label="Kapi">${D.kapi('aria-hidden="true"')}</button></div></section>
+      <aside class="side"><div class="ins" aria-live="polite"><p class="num" id="num"></p><p class="txt" id="txt"></p><p class="ax" id="ax"></p></div><div class="cp"><div class="cph"><h2>${t('pattern2d')}</h2><p class="leg">${['V', 'M'].map(k => `<span><svg viewBox="0 0 34 6" width="34" height="6">${D.line([1, 3], [33, 3], k, 1.6)}</svg>${t(k === 'V' ? 'valley' : 'mountain')}</span>`).join('')}</p><details class="menu"><summary>${ic('save')} ${t('save')}</summary><div>${G3 ? btn('png', t('savePng')) : ''}${btn('svg', t('saveSvg'))}${btn('fold', t('saveFold'))}${btn('toEd', t('toEditor'))}</div></details></div><div id="cp"></div></div></aside>
+      <section class="bar">${btn('prev', ic('prev'), { c: 'big', t: t('prev') + ' (←)' })}<ol class="dots" id="dots">${Array.from({ length: N + 1 }, (_, i) => `<li><button type="button" data-a="k:${i}" aria-label="${i ? t('step') + ' ' + i : t('start')}">${i || '▢'}</button></li>`).join('')}</ol><div class="slide">${btn('play', ic('play'), { c: 'sq', t: t('play') })}<label><span>${t('angleOfFold')}</span><input type="range" id="ang" min="0" max="180" step="1" value="0"></label><output id="angv">0°</output></div>${btn('next', `<span id="nextl">${t('next')}</span>${ic('next')}`, { c: 'big go', x: `title="${t('next')} (→)"` })}</section></div>`;
+    if (G3) { try { stage = new F.Stage($('#stage'), $('#cv'), $('#ov')); } catch (e) { gl = false; console.warn(e); return lesson(l, k0); } stage.load(l, st); stage.onframe = sync; stage.ondone = () => sync(true); stage.onhint = h => { const m = $('#mh'); if (m) m.textContent = h; }; stage.go(S.k, false); $('#spread').oninput = e => { stage.spread = +e.target.value; stage.dirty = true; }; }
+    $('#ang').oninput = e => { const T = st[S.k].tr; if (!T) return; const v = +e.target.value; setU(T.open ? 1 - v / 180 : v / 180); }; show();
+  }
+  const setU = u => { if (stage) stage.set(u); else { S.u = u; sync(); } hideAnswer(); }, hideAnswer = () => { if (cur.ans) { cur.ans = false; if (stage) stage.reveal(false); bubble(); } };
+  function step(k, anim) { const { N } = cur; if (k < 0 || k > N) return; const same = k === S.k; S.k = k; cur.ans = false; if (stage) stage.go(k, anim && !same); else S.u = 2; history.replaceState(null, '', '#lekcja/' + cur.l.id + (k ? '/' + k : '')); show(); }
+  function show() {
+    const { l, N } = cur, k = S.k, s = k ? l.steps[k - 1] : null; $('#num').textContent = k ? `${t('step')} ${k} ${t('of')} ${N}` : t('start'); const x = $('#txt'); x.textContent = s ? tr(s.text) : t('startT'); x.classList.remove('in'); void x.offsetWidth; x.classList.add('in');
+    $('#ax').innerHTML = s ? (s.open ? `<span class="chip">${t('unfold')}</span>` : `<span class="chip"><b>${t('axiom')} ${s.axiom.n}</b> ${tr(F.axiomNames[s.axiom.n])}</span><span class="chip ${s.kind}">${t(s.kind)}: ${t(s.kind + 'T')}</span>`) : `<span class="goal"><b>${t('goal')}:</b> ${tr(l.goal)}</span>`;
+    document.querySelectorAll('#dots button').forEach((b, i) => { b.classList.toggle('past', i < k); if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); $('[data-a=prev]').disabled = !k; $('[data-a=next]').disabled = k === N; $('#nextl').textContent = t(k ? 'next' : 'begin'); $('#ang').disabled = !s; $('[data-a=play]').disabled = !s || !stage; S.sig = ''; sync();
+  }
+  /* Wzór 2D, suwak i dymek idą za stanem sceny */
+  function sync() {
+    if (!cur) return; const { l, st } = cur, k = S.k, T = st[k].tr, u = stage ? stage.u : S.u === undefined ? 2 : S.u, fin = !T || (stage ? stage.finished : true), ang = !T ? 0 : T.open ? 180 * (1 - Math.min(1, u)) : 180 * (u <= 1 ? u : T.back ? 2 - u : 1); const a = $('#ang'); if (document.activeElement !== a || (stage && stage.anim) || fin) a.value = ang; $('#angv').textContent = Math.round(ang) + '°'; a.setAttribute('aria-valuetext', Math.round(ang) + '°'); a.style.setProperty('--p', ang / 1.8 + '%');
+    const pb = $('[data-a=play]'), an = !!(stage && stage.anim); if (pb.dataset.on !== String(an)) { pb.dataset.on = an; pb.innerHTML = ic(an ? 'pause' : 'play'); pb.title = t(an ? 'pause' : 'play'); pb.setAttribute('aria-label', pb.title); }
+    const mv = T && !T.open && !fin, sig = [k, mv, F.lang, T && T.open ? fin : ''].join(); if (sig !== S.sig) { S.sig = sig; const svg = cpSvg(mv); $('#cp').innerHTML = svg; const b = $('#bigcp'); if (b) { const last = k === l.steps.length && l.steps[k - 1].decor; b.innerHTML = D.wrap(D.fold3d(st[k].faces, { shade: true, w: .6, decor: last ? D.DECOR[last] : null }), 6, `role="img" aria-label="${t('noGlD')}"`); } } if (S.fin !== fin + '|' + k) { S.fin = fin + '|' + k; bubble(); }
+  }
+  function cpSvg(mv) { const s = cur.st[S.k], T = s.tr, list = D.stateCreases(s.faces), P = {}, stp = S.k ? cur.l.steps[S.k - 1] : null; for (const x of new Set(['A', 'B', 'C', 'D', ...(stp ? D.stepPoints(stp) : [])])) if (s.points[x]) P[x] = s.points[x]; for (const x of Object.keys(cur.l.points)) P[x] = s.points[x]; return `<svg viewBox="-17 -17 214 215" role="img" aria-label="${t('pattern2d')}">${D.pattern(list, P, { x: 0, y: 0, size: 180, w: 1.15, border: 1, font: 11, dot: 2.6, fill: '#fffdf7', current: S.k, halo: '#fffdf7', under: X => mv ? T.before.map((f, i) => T.moving[i] ? `<polygon points="${f.paper.map(p => X(p).map(D.n2).join(',')).join(' ')}" fill="#ffd873" fill-opacity=".45"/>` : '').join('') : '' })}</svg>`; }
+  function bubble() {
+    const b = $('#bubble'), g = $('#guide'); if (!b) return; const s = S.k ? cur.l.steps[S.k - 1] : null, q = s && s.question, fin = stage ? stage.finished : true; if (!q || !fin || S.mute) { b.hidden = true; inset(); g.classList.remove('talk'); g.classList.toggle('has', !!(q && fin)); return; }
+    let a = ''; if (cur.ans) { const m = q.measure, v = F.measure.spec(m, cur.st[S.k]), x = F.measure.text(m.kind, v, F.lang); a = `<p class="ans"><span>${t('appSays')}</span><b>${x}${m.kind === 'layers' ? ' ' + F.plural(v) : ''}</b></p><p class="why">${tr(q.why)}</p>`; }
+    b.innerHTML = `<div class="qr"><p class="q">${tr(q)}</p>${btn('answer', t(cur.ans ? 'hide' : 'reveal') + ' <kbd>O</kbd>', { c: cur.ans ? '' : 'go' })}</div>${a ? `<div class="ar">${a}</div>` : ''}`; if (b.hidden) { b.hidden = false; g.classList.add('talk'); } g.classList.add('has'); inset();
+  }
+  /* Model przesuwa się tak, żeby dymek go nie zasłaniał */
+  const inset = () => { if (stage) { const b = $('#bubble'), m = $('#mt'); stage.inset = [58 + (m && !m.hidden ? 52 : 0), b.hidden ? ($('#stage').clientWidth < $('#stage').clientHeight * 1.25 ? 74 : 0) : b.offsetHeight + 26]; stage.dirty = true; } };
+  function answer() { const s = S.k ? cur.l.steps[S.k - 1] : null; if (!s || !s.question || (stage && !stage.finished)) return; S.mute = false; cur.ans = !cur.ans; if (stage) stage.reveal(cur.ans); bubble(); }
+  function measure(on) { stage.measuring = on; stage.clear(); $('#mt').hidden = !on; $('[data-a=measure]').setAttribute('aria-pressed', on); $('#stage').classList.toggle('meas', on); if (on) tool(stage.tool); inset(); }
+  function tool(k) { stage.tool = k; stage.pend = null; stage.dirty = true; document.querySelectorAll('[data-a^="mt:"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === 'mt:' + k)); stage.hint(); if (k === 'outline' || k === 'perimeter') stage.whole(k); }
+
+  /* --- edytor --- */
+  function edit() {
+    main().innerHTML = `<div class="ed"><section class="board"><svg id="bd" tabindex="0" role="application" aria-label="${t('edT')}. ${t('edKeys')}"></svg></section><aside class="edp"><h1>${t('edT')}</h1>
+      <div class="row tl" role="group" aria-label="${t('tool')}">${[['V', 'tV'], ['M', 'tM'], ['F', 'tF'], ['Z', 'tZ'], ['E', 'tE']].map(([k, n]) => btn('tool:' + k, ('VMF'.includes(k) ? `<svg viewBox="0 0 34 6" width="34" height="6">${D.line([1, 3], [33, 3], k, 1.8)}</svg>` : '') + t(n), { p: k === 'V' })).join('')}</div><p class="hint" id="eh" role="status"></p>
+      <div class="row"><label>${t('grid')} <select id="grid">${[4, 8, 16].map(g => `<option value="${g}">${g} × ${g}</option>`).join('')}<option value="22.5">${F.lang === 'en' ? '22.5°' : '22,5°'}</option></select></label>${btn('undo', ic('undo'), { c: 'sq', t: t('undo') + ' (Ctrl+Z)' })}${btn('redo', ic('redo'), { c: 'sq', t: t('redo') + ' (Ctrl+Y)' })}${btn('eclear', t('clear'))}<label>${t('sample')} <select id="smp"><option value="">${t('choose')}</option><option value="s:cross">${t('sCross')}</option><option value="s:kite">${t('sKite')}</option><option value="s:fix">${t('sFix')}</option>${L.filter(l => l.id !== 'trisection').map(l => `<option value="l:${l.id}">${tr(l.title)}</option>`).join('')}</select></label></div>
+      <div class="vs" id="vs" aria-live="polite"></div><div class="row io"><label class="b file">${t('imp')}<input type="file" id="fin" accept=".fold,.json,application/json"></label>${btn('efold', t('expF'))}${btn('esvg', t('expS'))}${btn('eprint', ic('print') + ' ' + t('prP'))}</div><p class="small">${t('edKeys')}</p></aside></div>`;
+    editor = new F.Editor($('#bd'), verts); editor.onsay = s => { $('#eh').textContent = s; }; verts(); $('#grid').value = String(editor.grid); hintE();
+    $('#grid').onchange = e => { editor.grid = +e.target.value; editor.refresh(); }; $('#smp').onchange = e => { const [k, v] = e.target.value.split(':'); if (k === 's') { if (v === 'kite') { editor.grid = 22.5; $('#grid').value = '22.5'; } editor.load(F.samples[v]()); } else if (k === 'l') editor.load(lessonSegs(L.find(l => l.id === v), 99)); e.target.value = ''; };
+    $('#fin').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readFold(f); }; const b = $('.board'); b.ondragover = e => e.preventDefault(); b.ondrop = e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFold(e.dataTransfer.files[0]); };
+  }
+  const hintE = () => { $('#eh').textContent = t(editor.tool === 'Z' ? 'edHintZ' : editor.tool === 'E' ? 'edHintE' : 'edHint'); };
+  async function readFold(f) { try { if (f.size > 5e6) throw Object.assign(new Error(), { code: 'foldBig' }); const r = CP.fromFold(await f.text()); editor.load(r.segs); toast([t('loaded'), ...r.notes.map(t)].join(' ')); } catch (e) { toast(t(e.code || 'foldJson'), true); } }
+  function verts() {
+    const b = $('#vs'); if (!b || !editor) return; const R = editor.rep, A = d => F.measure.text('angle', d, F.lang), ok = R.filter(r => r.ok).length; $('[data-a=undo]').disabled = !editor.undoS.length; $('[data-a=redo]').disabled = !editor.redoS.length;
+    b.innerHTML = `<h2>${t('verts')}</h2>` + (R.length ? `<p class="sum">${ok} / ${R.length} ${t('allOk')}</p><ul>${R.slice(0, 60).map((r, i) => `<li class="${r.ok ? 'ok' : 'bad'}"><button type="button" data-a="vx:${r.v}" aria-expanded="${editor.sel === r.v}"><i>${r.ok ? '✓' : '✕'}</i><b>${i + 1}</b> ${t(r.ok ? 'vOk' : 'vBad')}</button>${editor.sel === r.v || (!r.ok && R.length < 4) ? `<dl><dt class="${r.kawasaki ? 'y' : 'n'}">${t('kaw')} ${r.kawasaki ? '✓' : '✕'}</dt><dd>${r.angles.length % 2 ? t('oddDeg') + ' (' + r.degree + ')' : r.angles.filter((_, j) => j % 2 === 0).map(A).join(' + ') + ' = ' + A(r.odd) + '<br>' + r.angles.filter((_, j) => j % 2).map(A).join(' + ') + ' = ' + A(r.even)}${r.kawasaki ? '' : `<br><em>${t('kawT')}</em>`}</dd><dt class="${r.maekawa ? 'y' : 'n'}">${t('mae')} ${r.maekawa ? '✓' : '✕'}</dt><dd>${t('mv')}: ${r.M}, ${t('vv')}: ${r.V}${r.maekawa ? '' : `<br><em>${t('maeT')}</em>`}</dd></dl>` : ''}</li>`).join('')}</ul><p class="small">${t('np')}</p>` : `<p>${t('noVerts')}</p>`);
+  }
+  const lessonSegs = (l, k) => { const st = run(l); return CP.fromFaces(FO.creases(st[Math.min(k, st.length - 1)].faces)); };
+
+  /* --- druk --- */
+  function printer(id) {
+    const P = S.pr = Object.assign({ l: F.store.get('last', 'halves'), sheet: 'square', variant: 'all', to: 1, nums: true, easy: false }, F.store.get('print', {})); if (id === 'edytor') P.sheet = 'editor'; else { if (id) P.l = id; if (P.sheet === 'editor') P.sheet = 'square'; } if (!L.some(l => l.id === P.l)) P.l = L[0].id;
+    main().innerHTML = `<div class="prn"><aside class="prp"><h1>${t('prT')}</h1><label>${t('lesson')}<select id="pl">${L.map(l => `<option value="${l.id}">${tr(l.title)}</option>`).join('')}</select></label><fieldset><legend>${t('sheet')}</legend>${[['square', 'shSquare'], ['card', 'shCard'], ['tpl', 'shTpl'], ['editor', 'fromEditor']].map(([v, k]) => `<label class="rad"><input type="radio" name="sh" value="${v}"> ${t(k)}</label>`).join('')}</fieldset><fieldset id="pv"><legend>${t('variant')}</legend>${[['blank', 'vBlank'], ['all', 'vAll'], ['to', 'vTo']].map(([v, k]) => `<label class="rad"><input type="radio" name="va" value="${v}"> ${t(k)}${v === 'to' ? ' <select id="pto" aria-label="' + t('step') + '"></select>' : ''}</label>`).join('')}<label class="rad"><input type="checkbox" id="pn"> ${t('nums')}</label></fieldset><label class="rad" id="pe"><input type="checkbox" id="pez"> ${t('easy')}</label><button type="button" class="go big" data-a="print">${ic('print')} ${t('doPrint')}</button><p class="small">${t('scaleNote')}</p></aside><section class="prev" aria-label="A4"><div id="sheets"></div></section></div>`;
+    const u = () => { const l = L.find(x => x.id === P.l); P.to = Math.min(P.to, l.steps.length); $('#pl').value = P.l; $('#pl').disabled = P.sheet === 'editor'; $(`[name=sh][value=${P.sheet}]`).checked = true; $(`[name=va][value=${P.variant}]`).checked = true; $('#pto').innerHTML = l.steps.map((_, i) => `<option ${i + 1 === P.to ? 'selected' : ''}>${i + 1}</option>`).join(''); $('#pn').checked = P.nums; $('#pn').disabled = P.variant === 'blank'; $('#pez').checked = P.easy; $('#pv').hidden = P.sheet !== 'square'; $('#pe').hidden = P.sheet !== 'card'; F.store.set('print', P); const ed = () => { const s = F.store.get('editor', null); return s && Array.isArray(s.segs) ? CP.segments(CP.graph(s.segs)) : []; }; $('#sheets').innerHTML = P.sheet === 'square' ? F.print.square(l, P) : P.sheet === 'card' ? F.print.card(l, P.easy) : P.sheet === 'tpl' ? F.print.template(l) : F.print.square(null, P, ed()); };
+    $('.prp').onchange = e => { const x = e.target; if (x.id === 'pl') P.l = x.value; if (x.name === 'sh') P.sheet = x.value; if (x.name === 'va') P.variant = x.value; if (x.id === 'pto') { P.to = +x.value; P.variant = 'to'; } if (x.id === 'pn') P.nums = x.checked; if (x.id === 'pez') P.easy = x.checked; u(); }; u();
+  }
+
+  /* --- pliki i komunikaty --- */
+  function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); F.lastSave = { blob, name }; toast(t('saved') + ': ' + name); }
+  function toast(m, bad) { const b = $('#toast'); b.textContent = m; b.className = 'on' + (bad ? ' bad' : ''); clearTimeout(toast.h); toast.h = setTimeout(() => { b.className = ''; }, bad ? 7000 : 3500); }
+  const svgFile = (list, pts) => new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="200mm" viewBox="0 0 200 200" font-family="Arial, sans-serif"><title>CappyFoldLab</title>${D.pattern(list, pts, { x: 10, y: 10, size: 180, w: .4, font: 5 })}</svg>`], { type: 'image/svg+xml' }), foldFile = (segs, meta) => new Blob([JSON.stringify(CP.toFold(segs, meta), null, 1)], { type: 'application/json' });
+  const OVCSS = () => $('#ovcss').textContent;
+  function keys() { const d = $('#dlg'); d.innerHTML = `<h2>${t('keys')}</h2><dl>${[['← →', 'kNext'], [F.lang === 'en' ? 'Space' : 'Spacja', 'kPlay'], ['O', 'kO'], ['M', 'kM'], ['T S U', 'kT'], ['X', 'kX'], ['+ −', 'kPm'], ['Shift + ← → ↑ ↓', 'kArr']].map(([k, v]) => `<dt><kbd>${k}</kbd></dt><dd>${t(v)}</dd>`).join('')}</dl>${btn('close', t('close'), { c: 'go' })}`; d.showModal(); }
+
+  const ACT = {
+    lang() { const s = stage && { k: S.k }; F.lang = F.lang === 'pl' ? 'en' : 'pl'; if (s) { shell(); const k = S.k; lesson(cur.l, k); } else go(); }, full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => { }); }, grade(g) { filter = +g; F.store.set('grade', filter); library(); $(`[data-a="grade:${g}"]`).focus(); },
+    prev() { step(S.k - 1, false); }, next() { step(S.k + 1, true); }, k(k) { step(+k, +k === S.k + 1); }, play() { if (!stage || !S.k) return; if (stage.anim) stage.pause(); else { hideAnswer(); stage.play(); } }, answer, kapi() { if (!cur) return; if ($('#guide').classList.contains('has')) { S.mute = !$('#bubble').hidden; bubble(); } else { $('#guide').classList.remove('hop'); void $('#guide').offsetWidth; $('#guide').classList.add('hop'); } },
+    view(v) { stage.look(v); marks(v); }, zoom(z) { stage.zoom(z === '+' ? 1.25 : .8); }, xray() { stage.xray = !stage.xray; stage.dirty = true; $('[data-a=xray]').setAttribute('aria-pressed', stage.xray); }, measure() { measure(!stage.measuring); }, mt: tool, mclear() { stage.clear(); if (['outline', 'perimeter'].includes(stage.tool)) tool('angle'); },
+    async png() { try { save(await stage.png(OVCSS()), `CappyFoldLab-${cur.l.id}-${S.k}.png`); } catch (e) { toast(t('pngFail'), true); } }, svg() { save(svgFile(D.stateCreases(cur.st[S.k].faces), cur.st[S.k].points), `CappyFoldLab-${cur.l.id}-${S.k}.svg`); }, fold() { save(foldFile(lessonSegs(cur.l, S.k), { title: tr(cur.l.title), steps: cur.l.steps.slice(0, S.k) }), `CappyFoldLab-${cur.l.id}-${S.k}.fold`); }, toEd() { const s = lessonSegs(cur.l, S.k); location.hash = '#edytor'; const h = () => { removeEventListener('hashchange', h); editor.load(s); }; addEventListener('hashchange', h); },
+    tool(k) { editor.tool = k; editor.from = null; document.querySelectorAll('[data-a^="tool:"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === 'tool:' + k)); hintE(); editor.draw(); }, undo() { editor.undo(); }, redo() { editor.redo(); }, eclear() { if (editor.segs.length) editor.commit([]); }, vx(v) { editor.pick(+v); const b = $(`[data-a="vx:${v}"]`); if (b) b.focus(); }, efold() { save(foldFile(editor.segs, { title: 'CappyFoldLab' }), 'CappyFoldLab-wzor.fold'); }, esvg() { save(svgFile(editor.segs, {}), 'CappyFoldLab-wzor.svg'); }, eprint() { location.hash = '#druk/edytor'; }, print() { window.print(); }, keys, close() { $('#dlg').close(); }
+  };
+  const marks = v => document.querySelectorAll('[data-a^="view:"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === 'view:' + v));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'), m = $('details.menu[open]'); if (m && !e.target.closest('details.menu summary')) m.open = false; if (!b || b.disabled) return; const [a, ...x] = b.dataset.a.split(':'); if (ACT[a]) ACT[a](x.join(':')); });
+  document.addEventListener('keydown', e => {
+    if ($('#dlg').open) return; const f = e.target, typing = f.matches && f.matches('input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea'), k = e.key; if (typing) return;
+    if (editor && (e.ctrlKey || e.metaKey) && /^[zy]$/i.test(k)) { e.preventDefault(); if (/y/i.test(k) || e.shiftKey) editor.redo(); else editor.undo(); return; } if (e.ctrlKey || e.metaKey || e.altKey) return; if (k === '?') { keys(); return; } if (!cur) return;
+    const A = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[k]; if (e.shiftKey && A && stage) { e.preventDefault(); stage.turn(-A[0], A[1]); marks(''); return; } if (f.type === 'range' && A) return;
+    const M = { ArrowRight: 'next', ArrowLeft: 'prev', PageDown: 'next', PageUp: 'prev', o: 'answer', O: 'answer' }, G3 = { m: 'measure', x: 'xray', t: 'view:top', s: 'view:side', u: 'view:tilt', '+': 'zoom:+', '=': 'zoom:+', '-': 'zoom:-', ' ': 'play' }; let a = M[k] || (stage && G3[k.toLowerCase()]); if (k === ' ' && f.closest && f.closest('button,a,summary,.tg')) a = null; if (k === 'Escape' && stage && stage.measuring) a = 'measure'; if (a) { e.preventDefault(); const [n, x] = a.split(':'); ACT[n](x); }
+  });
+  addEventListener('hashchange', () => { const p = route(); if (cur && p[0] === 'lekcja' && p[1] === cur.l.id) { if ((+p[2] || 0) !== S.k) step(+p[2] || 0, false); return; } go(); });
+  F.app = { get stage() { return stage; }, get editor() { return editor; }, get S() { return S; }, get cur() { return cur; }, act: ACT, go }; go();
+})(window.CFL);
+
+</script>
+</body>
+</html>

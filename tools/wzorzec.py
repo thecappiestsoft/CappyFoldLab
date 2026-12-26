@@ -70,13 +70,15 @@ def odb(p, a, b):
 S4, K4 = odb(Sk, N, W), odb(K3, N, W)
 cw = lambda p, q, k=.25: (p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k)
 
+U = lambda u, v: (.5 + (u + v) / 2, .5 + (v - u) / 2)  # układ przekątnych: u wzdłuż DB, v wzdłuż AC, jednostka to pół przekątnej
+ucho = 3 / 8 * math.sin(2 * math.atan2(5 / 8 - 1 / 3, 2 / 3)) / 2  # połowa wysokości czubka ucha nad DB
 lekcje = {
     'halves': [((0, .5), (1, .5), D), ((.5, 0), (.5, 1), B), ((.5, 0), (0, .5), A), 'rozloz', (A, C, B), (B, D, A)],
     'diagonal': [(B, D, A, R), (A, C, B, R), (B, (0, t), A), (B, (1 - t, 1), C), (B, D, (.9, .9))],
     'equilateral': [((.5, 0), (.5, 1), B, R), (A, (1, 1 / s3), B), 'rozloz', (A, P, D), (B, P, C), (A, P, (0, 1))],
     'haga': [((.5, 0), (.5, 1), D, R), ((0, 5 / 8), (1, 1 / 8), A), 'rozloz', ((0, 1 / 3), (1, 1 / 3), A), ((0, 2 / 3), (1, 2 / 3), C)],
-    'capybara': [((0, .5), (1, .5), D, R), ((.5, 0), (.5, 1), B), ((0, 9 / 16), (.5, 13 / 16), D), (N, W, (.1, .9)), ((0, 3 / 16), (1, 3 / 16), A),
-                 ((0, 3 / 8), cw(N, W), N), (cw(S4, W), cw(S4, K4), S4), ((0, 9 / 32), (1 / 8, 3 / 16), (0, 3 / 16))],
+    'capybara': [(A, C, B, R), (D, B, C), (U(5 / 8, 0), U(1 / 3, -2 / 3), U(.9, 0)), (U(-5 / 8, 0), U(-1 / 3, -2 / 3), U(-.9, 0)), (U(-1, -3 / 4), U(1, -3 / 4), A),
+                 (U(-1, ucho), U(1, ucho), U(0, 1)), (U(.5, -1), U(.5, 1), U(.6, 0)), (U(-.5, -1), U(-.5, 1), U(-.6, 0))],
     'trisection': [(A, (1 / s3, 1), D, R), ((0, .5), (1, .5), D, R), ((0, .25), (1, .25), A, R), (m, (m[0] - Ap[1], m[1] + Ap[0]), A, R), (A, (1, math.tan(g20)), B, R), (A, (1, math.tan(g40)), B, R)],
 }
 wynik = {k: lekcja(v) for k, v in lekcje.items()}
@@ -86,7 +88,7 @@ assert bl(wynik['halves'][3]['poleObrysu'], 1 / 8) and bl(wynik['equilateral'][6
 assert bl(wynik['diagonal'][4]['poleObrysu'], 2 - s2) and bl(wynik['haga'][5]['poleObrysu'], 1 / 3) and bl(wynik['haga'][2]['poleObrysu'], 61 / 96)
 wynik['pomiary'] = {  # odpowiedzi policzone wzorami
     'halves': {'1': 1 / 2, '2': 1 / 4, '3': 8, '4': 1 / 8, '6': 1 / 4}, 'diagonal': {'1': 45, '2': 90, '3': 22.5, '4': s2 - 1, '5': 45},
-    'equilateral': {'3': 60, '6': s3 / 4}, 'haga': {'2': 2 / 3, '3': 1 / 3, '5': 1 / 3}, 'capybara': {'4': 90, '8': 2}, 'trisection': {'1': 60, '5': 20, '6': 20}}
+    'equilateral': {'3': 60, '6': s3 / 4}, 'haga': {'2': 2 / 3, '3': 1 / 3, '5': 1 / 3}, 'capybara': {'3': 45, '8': 2}, 'trisection': {'1': 60, '5': 20, '6': 20}}
 plik = os.path.join(os.path.dirname(__file__), '..', 'tests', 'wzorzec.json')
 json.dump(wynik, open(plik, 'w', encoding='utf8'), indent=1); print('zapisano', os.path.normpath(plik))
 for k in lekcje: print(k, [(s['sciany'], s['warstwy'], round(s['poleObrysu'], 4)) for s in wynik[k]])

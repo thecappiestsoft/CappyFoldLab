@@ -201,57 +201,57 @@
    "sciany": 2,
    "poleScian": 1.0,
    "poleObrysu": 1.0000000004,
-   "obwod": 4.0000000008,
+   "obwod": 4.000000001600001,
    "warstwy": 1
   },
   {
    "sciany": 4,
    "poleScian": 0.9999999999999999,
-   "poleObrysu": 0.5000000003000001,
-   "obwod": 3.0000000008,
+   "poleObrysu": 0.5000000003414214,
+   "obwod": 3.414213563938781,
    "warstwy": 2
   },
   {
    "sciany": 6,
-   "poleScian": 1.0,
-   "poleObrysu": 0.36718750025590174,
-   "obwod": 2.559016995355494,
+   "poleScian": 0.9999999999999999,
+   "poleObrysu": 0.45577146204387176,
+   "obwod": 3.26934206984544,
    "warstwy": 4
   },
   {
-   "sciany": 10,
-   "poleScian": 1.0,
-   "poleObrysu": 0.29965134321086717,
-   "obwod": 2.3566034576954595,
-   "warstwy": 8
+   "sciany": 8,
+   "poleScian": 0.9999999999999999,
+   "poleObrysu": 0.41154292374632184,
+   "obwod": 3.1244705757520994,
+   "warstwy": 4
   },
   {
    "sciany": 12,
    "poleScian": 0.9999999999999999,
-   "poleObrysu": 0.205901343173367,
-   "obwod": 1.9816034576954598,
+   "poleObrysu": 0.3802929237316771,
+   "obwod": 2.9780239663110577,
+   "warstwy": 4
+  },
+  {
+   "sciany": 16,
+   "poleScian": 0.9999999999999999,
+   "poleObrysu": 0.3711571928459669,
+   "obwod": 2.7056091277495735,
+   "warstwy": 4
+  },
+  {
+   "sciany": 20,
+   "poleScian": 0.9999999999999998,
+   "poleObrysu": 0.35800156827199137,
+   "obwod": 2.652533445445775,
    "warstwy": 8
   },
   {
-   "sciany": 22,
-   "poleScian": 1.0,
-   "poleObrysu": 0.19691696816705223,
-   "obwod": 1.9184553650491287,
-   "warstwy": 16
-  },
-  {
    "sciany": 24,
-   "poleScian": 1.0,
-   "poleObrysu": 0.19618454628987336,
-   "obwod": 1.8966671041291783,
-   "warstwy": 16
-  },
-  {
-   "sciany": 28,
-   "poleScian": 1.0,
-   "poleObrysu": 0.19032517128362336,
-   "obwod": 1.8341671045125116,
-   "warstwy": 16
+   "poleScian": 0.9999999999999999,
+   "poleObrysu": 0.34484594369801563,
+   "obwod": 2.5994577631419764,
+   "warstwy": 8
   }
  ],
  "trisection": [
@@ -330,7 +330,7 @@
    "5": 0.3333333333333333
   },
   "capybara": {
-   "4": 90,
+   "3": 45,
    "8": 2
   },
   "trisection": {

@@ -18,7 +18,9 @@
   /* atan2 zamiast samego arcus cosinusa: ta sama wartość, a przy 0° i 180° bez utraty cyfr */
   function angle(at, p, q) { const u = v3(at, p), w = v3(at, q), c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; return Math.atan2(Math.sqrt(d3(c, c)), d3(u, w)) * 180 / Math.PI; }
   const outline = faces => G.outline(faces.map(F.fold.world));
-  const layers = (faces, w) => faces.filter(f => G.inside(F.fold.world(f), w, 1e-9)).length;
+  /* Punkt może leżeć dokładnie na zagięciu, między dwiema ścianami tej samej warstwy, więc liczymy tuż obok niego z czterech stron */
+  const stack = (polys, w) => Math.max(...[.4, 1.97, 3.54, 5.11].map(a => { const q = [w[0] + 1e-6 * Math.cos(a), w[1] + 1e-6 * Math.sin(a)]; return polys.filter(p => G.inside(p, q, 1e-9)).length; }));
+  const layers = (faces, w) => stack(faces.map(F.fold.world), w);
   const maxLayers = faces => Math.max(...faces.map(f => layers(faces, G.centroid(F.fold.world(f)))), ...samples(faces).map(p => layers(faces, p)));
   function* cuts(P) { for (let i = 0; i < P.length; i++) yield [P[i], P[(i + 1) % P.length]]; }
   function samples(faces) { /* najgrubsze miejsce: sprawdzane są punkty tuż obok wszystkich przecięć krawędzi */
@@ -44,5 +46,5 @@
     if (kind === 'angle') { const a = niceAngle(v); return a === null ? dec(v, 2, lang) + '°' : dec(a, Number.isInteger(a) ? 0 : a * 2 % 1 ? 2 : 1, lang).replace(/(,|\.)(\d)0$/, '$1$2') + '°'; }
     const n = nice(v); if (n && /^−?\d+$/.test(n)) return n; const d = dec(v, 3, lang); return n ? d + ' = ' + n : d;
   }
-  F.measure = { nice, niceAngle, length, angle, outline, layers, maxLayers, spec, dec, text };
+  F.measure = { nice, niceAngle, length, angle, outline, stack, layers, maxLayers, spec, dec, text };
 })(typeof window === 'undefined' ? globalThis.CFL : window.CFL);

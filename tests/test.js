@@ -63,6 +63,8 @@ for (const l of lessons) {
 }
 throws(() => FO.fold(FO.sheet(), G.line([2, 0], [2, 1]), 1, 'valley', 1), 'zgięcie poza kartką zgłasza błąd');
 
+{ const S = FO.run(lessons.find(l => l.id === 'capybara')), on = [.5 - .2, .5 - .2]; ok(ME.layers(S[0].faces, [.5, .5]) === 1 && ME.layers(S[8].faces, on) === 2 && ME.layers(S[1].faces, [.5, .5]) === 1, 'warstwy w punkcie na zagięciu'); const R = FO.world, X = S[8].faces.flatMap(R), u = p => (p[0] - p[1]) * Math.SQRT1_2; near(Math.max(...X.map(u)), -Math.min(...X.map(u)), 'głowa kapibary jest symetryczna'); }
+
 H('„ładna” postać');
 for (const [v, t] of [[1 / 3, '1/3'], [r3 / 2, '√3/2'], [r2 - 1, '√2 − 1'], [.5, '1/2'], [2, '2'], [0, '0'], [-.25, '−1/4'], [1 + r2, '1 + √2'], [(1 + Math.sqrt(5)) / 2, '(1 + √5)/2'], [2 - r2, '2 − √2'], [r3 / 4, '√3/4'], [63 / 64, '63/64'], [Math.sqrt(6) / 3, '√6/3'], [1 - r3 / 3, '(3 − √3)/3']]) ok(ME.nice(v) === t, `${v} → ${ME.nice(v)} zamiast ${t}`);
 for (const [v, t] of [[60, '60°'], [22.5, '22,5°'], [59.99999999, '60°'], [67.25, '67,25°'], [100 / 3, '33,33°']]) ok(ME.text('angle', v, 'pl') === t, `kąt ${v} → ${ME.text('angle', v, 'pl')} zamiast ${t}`);

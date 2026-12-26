@@ -11,7 +11,7 @@
       this.gl = new F.gl.Renderer(canvas); this.gl.onrestore = () => { this.dirty = true; }; this.bind(); this.ro = new ResizeObserver(() => { this.dirty = true; }); this.ro.observe(root); this.tick = this.tick.bind(this); this.alive = true; requestAnimationFrame(this.tick);
     }
     destroy() { this.alive = false; this.ro.disconnect(); }
-    load(lesson, states) { this.lesson = lesson; this.states = states; this.k = 0; this.u = 0; this.anim = null; this.clear(); }
+    load(lesson, states) { this.lesson = lesson; this.cam.yaw = VIEWS.tilt.yaw + (lesson.turn || 0); this.states = states; this.k = 0; this.u = 0; this.anim = null; this.clear(); }
     get S() { return this.states[this.k]; } get step() { return this.k ? this.lesson.steps[this.k - 1] : null; }
     end(k = this.k) { const tr = this.states[k].tr; return tr && tr.back ? 2 : 1; }
     get finished() { return !this.S.tr || this.u >= this.end(); }
@@ -20,7 +20,7 @@
     play() { const tr = this.S.tr; if (!tr) return; this.clear(); this.u = 0; this.anim = { t0: null, wait: tr.open ? 250 : 750, dur: tr.open ? clamp(tr.seq.length * 800, 1200, 2600) : 1500 }; this.dirty = true; }
     pause() { if (this.anim) { this.anim = null; this.dirty = true; } }
     set(u) { this.anim = null; if (this.u !== u) { this.u = u; this.clear(); } }
-    look(v) { this.view = v; const V = VIEWS[v]; this.goal = { from: Object.assign({}, this.cam), to: { yaw: V.yaw, pitch: V.pitch, zoom: 1, pan: [0, 0] }, t0: null }; const d = this.goal.from.yaw - V.yaw; this.goal.from.yaw = V.yaw + Math.atan2(Math.sin(d), Math.cos(d)); this.dirty = true; }
+    look(v) { this.view = v; const V = { yaw: VIEWS[v].yaw + (this.lesson && this.lesson.turn || 0), pitch: VIEWS[v].pitch }; this.goal = { from: Object.assign({}, this.cam), to: { yaw: V.yaw, pitch: V.pitch, zoom: 1, pan: [0, 0] }, t0: null }; const d = this.goal.from.yaw - V.yaw; this.goal.from.yaw = V.yaw + Math.atan2(Math.sin(d), Math.cos(d)); this.dirty = true; }
     zoom(f) { this.goal = null; this.cam.zoom = clamp(this.cam.zoom * f, .5, 6); this.dirty = true; }
     turn(dx, dy) { this.goal = null; this.view = ''; this.cam.yaw -= dx; this.cam.pitch = clamp(this.cam.pitch + dy, -Math.PI / 2, Math.PI / 2); this.dirty = true; }
     tick(now) {
@@ -97,7 +97,7 @@
       if (T.type === 'f') {
         if (this.tool === 'area') { const f = this.mesh.faces[T.fi], v = Math.abs(G.area(f.paper)); push({ kind: 'area', at: f.paper.map(p => ({ paper: p, fi: T.fi })), text: ME.text('area', v, lang), sub: t('ofSquare') }); }
         else { const f = this.mesh.faces[T.fi]; let paper = G.centroid(f.paper), k; if (xy) { const h = F.gl.pick(this.mesh, this.C.ray(xy[0], xy[1])); if (h) { const g = h.f, a = g.p3[0], b = g.p3[1], c = g.p3[g.p3.length - 1], V = F.gl.v3, e1 = V.sub(b, a), e2 = V.sub(c, a), v = V.sub(h.h, a), d11 = V.dt(e1, e1), d12 = V.dt(e1, e2), d22 = V.dt(e2, e2), r1 = V.dt(v, e1), r2 = V.dt(v, e2), D0 = d11 * d22 - d12 * d12, x = (r1 * d22 - r2 * d12) / D0, y = (r2 * d11 - r1 * d12) / D0, p0 = g.paper[0]; paper = G.add(p0, G.add(G.mul(G.sub(g.paper[1], p0), x), G.mul(G.sub(g.paper[g.paper.length - 1], p0), y))); T.fi = this.mesh.faces.indexOf(g); k = h.count; } }
-          if (this.fr.flat) { const w = X.faces[T.fi].pos(paper); k = X.faces.filter(g => G.inside(g.p3.map(p => [p[0], p[1]]), [w[0], w[1]], 0)).length; } push({ kind: 'layers', at: [{ paper, fi: T.fi }], text: k + ' ' + F.plural(k) }); }
+          if (this.fr.flat) { const w = X.faces[T.fi].pos(paper); k = ME.stack(X.faces.map(g => g.p3.map(p => [p[0], p[1]])), w); } push({ kind: 'layers', at: [{ paper, fi: T.fi }], text: k + ' ' + F.plural(k) }); }
       } else if (this.tool === 'length') {
         const done = (a, b) => { const v = ME.length(pos(a), pos(b)), nm = this.names(this.mesh.faces[a.fi].pos(a.paper)) + this.names(this.mesh.faces[b.fi].pos(b.paper)); push({ kind: 'length', at: [a, b], text: (nm.length === 2 ? nm + ' = ' : '') + ME.text('length', v, lang), sub: ME.dec(v * 180, 1, lang) + ' ' + t('mmPrint') }); };
         if (T.type === 'e') done({ paper: T.e.a, fi: T.e.fi }, { paper: T.e.b, fi: T.e.fi }); else if (!this.pend) this.pend = T; else if (this.pend.key !== T.key) done(this.pend.at, T.at); else this.pend = null;
@@ -117,6 +117,7 @@
     hint() { if (this.onhint) this.onhint(this.tool === 'angle' ? t(this.pend ? 'hAngle2' : 'hAngle') : this.tool === 'length' ? t(this.pend ? 'hLength2' : 'hLength') : t({ area: 'hArea', layers: 'hLayers', outline: 'hOutline', perimeter: 'hPerim' }[this.tool])); }
     /* Odpowiedź do pytania w kroku, zmierzona na modelu */
     reveal(on) {
+      if (on && this.dirty) { this.answer = null; this.dirty = false; this.render(); } /* krok zmienił się przed chwilą: najpierw aktualna siatka */
       const q = this.step && this.step.question; if (!on || !q) { this.answer = null; this.dirty = true; return; } const m = q.measure, v = ME.spec(m, this.S), S = this.S, mesh = this.mesh || F.gl.build(this.frame(this.eps), this.eps), at = n => { const w = this.where(S.points[n], mesh); return { paper: S.points[n], fi: mesh.faces.indexOf(w.f) }; }, text = ME.text(m.kind, v, F.lang), nm = s => s.join('');
       const A = m.kind === 'angle' ? { kind: 'angle', value: v, at: [at(m.at), at(m.from), at(m.to)], text } : m.kind === 'length' ? { kind: 'length', at: [at(m.p1), at(m.p2)], text: nm([m.p1, m.p2]) + ' = ' + text, sub: ME.dec(v * 180, 1, F.lang) + ' ' + t('mmPrint') } : m.kind === 'area' ? (m.of === 'outline' ? { kind: 'outline', loops: ME.outline(S.faces).loops, text, sub: t('ofSquare') } : { kind: 'area', at: m.of.map(at), text, sub: t('ofSquare') }) : null;
       if (m.kind === 'layers') { let fi = 0, w; if (m.at === 'max') w = G.centroid(FO.world(S.faces.slice().sort((a, b) => b.layer - a.layer)[0])); else w = m.at.split(' ').map(x => FO.place(S.faces, S.points[x]).p).reduce((s, p, _, a) => G.add(s, G.mul(p, 1 / a.length)), [0, 0]); const top = S.faces.filter(f => G.inside(FO.world(f), w)).sort((a, b) => b.layer - a.layer)[0]; fi = this.mesh.faces.findIndex(f => f.f === top || f.it.f === top || G.inside(f.paper, G.centroid(top.paper))); this.answer = [{ kind: 'layers', at: [{ fi, paper: G.apply(G.invert(top.T), w) }], text: v + ' ' + F.plural(v) }]; } else this.answer = [A];

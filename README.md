@@ -54,3 +54,9 @@ Nie sprawdzono: składania z prawdziwej kartki, drukarki, słabego szkolnego lap
 An origami geometry lab for grades 4–12. Students fold a real paper square while the screen shows the same step in 3D, draws the crease pattern and measures angles, lengths, areas and layers. Six lessons, a crease pattern editor with Kawasaki and Maekawa checks, FOLD import and export, SVG and PNG export, and A4 worksheets. Works offline in one HTML file, with no account. Simple folds only.
 
 © 2026 CappySoft.pl · Licencja MIT
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyFoldLab/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.

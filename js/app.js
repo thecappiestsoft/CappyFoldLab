@@ -1,6 +1,7 @@
 /* CappyFoldLab – ekrany, nawigacja, klawiatura. © 2026 CappySoft.pl, MIT */
 (function (F) {
   'use strict';
+  const TYTUL = document.title;
   const $ = (s, r = document) => r.querySelector(s), t = F.t, tr = F.tr, D = F.draw, FO = F.fold, CP = F.pattern, L = F.lessons, esc = D.esc, main = () => $('#main');
   const RUN = {}, run = l => RUN[l.id] || (RUN[l.id] = FO.run(l)); let stage = null, editor = null, gl = null, cur = null, S = {}, filter = F.store.get('grade', 0);
   const hasGl = () => { if (gl === null) { try { if (/[?&]nogl/.test(location.search)) throw 0; const c = document.createElement('canvas'); gl = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { gl = false; } } return gl; };
@@ -14,7 +15,7 @@
   }
   const route = () => { const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); return ['lekcja', 'edytor', 'druk'].includes(p[0]) ? p : ['lekcje']; };
   function go() {
-    if (stage) { stage.destroy(); stage = null; } editor = null; cur = null; const p = route(); document.body.className = 'r-' + p[0]; shell(); document.title = 'CappyFoldLab'; if (p[0] === 'lekcja') { const l = L.find(l => l.id === p[1]); if (l) return lesson(l, +p[2] || 0); location.replace('#lekcje'); return; } ({ lekcje: library, edytor: edit, druk: () => printer(p[1]) })[p[0]](); scrollTo(0, 0);
+    if (stage) { stage.destroy(); stage = null; } editor = null; cur = null; const p = route(); document.body.className = 'r-' + p[0]; shell(); document.title = F.lang === 'en' ? 'CappyFoldLab' : TYTUL; if (p[0] === 'lekcja') { const l = L.find(l => l.id === p[1]); if (l) return lesson(l, +p[2] || 0); location.replace('#lekcje'); return; } ({ lekcje: library, edytor: edit, druk: () => printer(p[1]) })[p[0]](); scrollTo(0, 0);
   }
 
   function library() {
